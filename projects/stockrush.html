@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>StockRush — Project Case Study</title>
-  <meta name="description" content="Case study: StockRush iOS app by Kwok Ming Jonathan Lee." />
+  <meta name="description" content="Case study: StockRush iOS trading diary — Expo, Firebase, Cloud Functions, Apple IAP by Kwok Ming Jonathan Lee." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -17,6 +17,7 @@
       <nav aria-label="Primary">
         <ul class="nav-links">
           <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#ai">AI expertise</a></li>
           <li><a href="../index.html#skills">Skills</a></li>
           <li><a href="../index.html#contact">Contact</a></li>
         </ul>
@@ -28,19 +29,19 @@
     <a class="back-link" href="../index.html#projects">← Back to projects</a>
 
     <header class="case-hero">
-      <p class="eyebrow">1. Project Overview</p>
+      <p class="eyebrow">Featured mobile product</p>
       <h1>StockRush</h1>
       <p class="summary">
-        Built and launched StockRush, an iOS application. StockRush is a private trading diary: log buys and sells, track performance metrics, set goals, and use private squads — without connecting to a broker.
+        Private stock diary for iPhone. Traders log buys and sells; the app matches sells to open buys with FIFO, keeps dollar P&amp;L and notes private, and shows percent leaderboards inside small groups — without connecting a broker. Published on the App Store as StockRush (bundle id <code>com.stockbattle.app</code>).
       </p>
       <div class="case-meta">
         <a class="btn btn-primary" href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>
-        <a class="btn btn-ghost" href="https://github.com/Jonathan-kmjl/stockrush-legal" target="_blank" rel="noopener">Privacy policy repo</a>
+        <a class="btn btn-ghost" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub profile</a>
       </div>
     </header>
 
     <section class="case-section">
-      <h2>2. Screenshots / Demo</h2>
+      <h2>Screenshots</h2>
       <div class="shot-grid">
         <figure class="shot phone">
           <img
@@ -64,62 +65,97 @@
           />
         </figure>
       </div>
-      <ul style="margin-top:1rem">
-        <li>App Store: <a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">StockRush</a></li>
-        <li>Privacy policy: <a href="https://github.com/Jonathan-kmjl/stockrush-legal" target="_blank" rel="noopener">Jonathan-kmjl/stockrush-legal</a></li>
-      </ul>
+      <p style="margin-top:1rem">Install: <a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>. App source stays private. Public legal docs: <a href="https://github.com/Jonathan-kmjl/stockrush-legal" target="_blank" rel="noopener">stockrush-legal</a>.</p>
     </section>
 
     <section class="case-section">
-      <h2>3. Problem</h2>
+      <h2>Problem</h2>
       <p>
-        Traders often need a private place to journal trades and review performance without linking a broker account or sharing full balances.
+        Traders often need a private place to journal trades and review performance without linking a broker account or exposing full balances. Group accountability should share percent metrics only, not dollar P&amp;L.
       </p>
     </section>
 
     <section class="case-section">
-      <h2>4. Solution</h2>
+      <h2>Solution</h2>
       <p>
-        Built and launched StockRush on the App Store. Users log their own trades; journal data is stored on device and synced to a Firebase account when signed in. Optional StockRush Pro is available through Apple In-App Purchase.
+        Built StockRush with Expo / React Native (TypeScript). Five tabs: Overview, Log, Goals, Board, Settings. Auth via email/password, Sign in with Apple on iOS, optional Google. Diary data syncs through Firebase. Optional StockRush Pro via Apple In-App Purchase on iOS (yearly product); Stripe Checkout for non-iOS paths through Cloud Functions.
       </p>
     </section>
 
     <section class="case-section">
-      <h2>5. Tech Stack</h2>
-      <div class="badges">
-        <span class="badge">iOS</span>
-        <span class="badge">Firebase</span>
-        <span class="badge">Sign in with Apple / Google</span>
-        <span class="badge">Apple In-App Purchase</span>
+      <h2>Architecture</h2>
+      <div class="arch-box">
+        <p class="arch-title">Client + backend</p>
+        <ul class="arch-pipe" aria-label="Architecture flow">
+          <li>iPhone</li>
+          <li class="pipe">→</li>
+          <li>Expo / RN</li>
+          <li class="pipe">→</li>
+          <li>Firebase Auth</li>
+          <li class="pipe">→</li>
+          <li>Firestore</li>
+          <li class="pipe">→</li>
+          <li>Cloud Functions</li>
+        </ul>
+        <ol class="arch-flow" style="margin-top:1rem">
+          <li><strong>Expo iOS app</strong> — journal UI, FIFO matching, entitlements</li>
+          <li><strong>Firestore</strong> — trades, goals, groups, percent-only public stats</li>
+          <li><strong>Cloud Functions</strong> — Apple receipt verify, Stripe, retention rollup, stats refresh</li>
+          <li><strong>EAS + Fastlane</strong> — production builds and App Store assets</li>
+        </ol>
       </div>
     </section>
 
     <section class="case-section">
-      <h2>6. Key Features</h2>
+      <h2>Tech stack</h2>
+      <div class="badges">
+        <span class="badge">TypeScript</span>
+        <span class="badge">Expo ~54</span>
+        <span class="badge">React Native</span>
+        <span class="badge">React Navigation</span>
+        <span class="badge">Firebase Auth</span>
+        <span class="badge">Cloud Firestore</span>
+        <span class="badge">Firebase Cloud Functions</span>
+        <span class="badge">Apple Sign In</span>
+        <span class="badge">Apple IAP (expo-iap)</span>
+        <span class="badge">Stripe</span>
+        <span class="badge">EAS Build</span>
+        <span class="badge">Fastlane</span>
+        <span class="badge">Jest</span>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Key features</h2>
       <ul>
         <li>Private trading journal (buys, sells, notes, tags, emotions)</li>
+        <li>FIFO sell matching against open buy lots (<code>fifo.ts</code> with unit tests)</li>
         <li>Overview stats from logged trades (invested cost, cash profit, ROI, win rate)</li>
-        <li>Personal goals</li>
-        <li>Private squads and leaderboards</li>
-        <li>Multi-currency support</li>
-        <li>Account sign-in and cloud sync via Firebase</li>
+        <li>Personal goals (cash, ROI, or win-rate targets)</li>
+        <li>Private squads with percent-only leaderboards and optional proof images</li>
+        <li>i18n: English, Traditional Chinese, Simplified Chinese</li>
+        <li>14-day soft trial pinned server-side; paywall after trial without subscription</li>
+        <li>Account deletion Cloud Function; Firestore + Storage security rules</li>
       </ul>
     </section>
 
     <section class="case-section">
-      <h2>7. Challenges &amp; Learning</h2>
+      <h2>Challenges</h2>
       <ul>
-        <li>Completed App Store launch, including privacy policy and terms links.</li>
-        <li>Implemented authentication and cloud sync with Firebase.</li>
-        <li>Added optional subscription via Apple In-App Purchase.</li>
+        <li>Correct FIFO matching and editable-open-trade rules with test coverage</li>
+        <li>Entitlement gating across tabs after trial expiry without locking Settings / restore</li>
+        <li>Apple IAP vs Stripe paths without mixing store policies</li>
+        <li>Trial pin on Apple id / email so new accounts cannot reset free trial</li>
+        <li>App Store launch: privacy policy, terms, EAS production build, Fastlane screenshots</li>
       </ul>
     </section>
 
     <section class="case-section">
-      <h2>8. Results</h2>
+      <h2>Results</h2>
       <ul>
         <li>Published on the App Store as StockRush by Kwok Ming Jonathan Lee</li>
-        <li>App Store listing: <a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">apps.apple.com/us/app/stockrush/id6806779020</a></li>
+        <li>Listing: <a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">apps.apple.com/us/app/stockrush/id6806779020</a></li>
+        <li>Public legal docs: <a href="https://github.com/Jonathan-kmjl/stockrush-legal" target="_blank" rel="noopener">Jonathan-kmjl/stockrush-legal</a></li>
       </ul>
     </section>
   </main>

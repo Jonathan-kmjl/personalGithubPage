@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kwok Ming Jonathan Lee — Software & AI Developer</title>
-  <meta name="description" content="Portfolio of Kwok Ming Jonathan Lee: junior Software / AI Application Developer based in Hong Kong. Projects include Secret Treehole and StockRush." />
+  <title>Kwok Ming Jonathan Lee — AI Application Developer</title>
+  <meta name="description" content="AI Application Developer portfolio: Secret Treehole (Google Gemini) and StockRush (Expo + Firebase). Hong Kong." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -16,8 +16,8 @@
       <a class="brand" href="#top">Jonathan Lee</a>
       <nav aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#ai">AI</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -28,19 +28,195 @@
   <main id="top">
     <section class="hero">
       <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Tsuen Wan, Hong Kong</p>
-          <h1>Kwok Ming Jonathan Lee</h1>
-          <p class="role">Junior Software Developer · AI Application Developer</p>
-          <p class="lead" id="about">
-            Healthcare and commercial professional with a science background, now building a career in software development and AI applications. Independently designed, built and launched web and mobile projects, including an AI-assisted counselling web application, an iOS app and an Android app on Google Play, gaining hands-on experience in prompt engineering, conversational AI design, cloud deployment and AI-assisted development workflows.
+        <div class="hero-copy">
+          <div class="identity">
+            <img
+              class="avatar"
+              src="https://avatars.githubusercontent.com/u/62861978?v=4"
+              alt="Kwok Ming Jonathan Lee"
+              width="88"
+              height="88"
+            />
+            <div>
+              <p class="eyebrow">Hong Kong · Open to hire</p>
+              <h1>Jonathan Lee</h1>
+              <p class="role">AI Application Developer</p>
+              <p class="tagline">LLM apps · Mobile products · AI agents</p>
+            </div>
+          </div>
+
+          <p class="lead">
+            Production AI apps with Google Gemini, prompt systems, Firebase, and Expo. Shipped Secret Treehole and StockRush solo.
           </p>
+
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn btn-ghost" href="#projects">View projects</a>
+            <a class="btn btn-primary" href="#projects">View projects</a>
+            <a class="btn btn-ghost" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-ghost" href="mailto:jonathan22222001428337@gmail.com">Email</a>
           </div>
         </div>
 
+        <aside class="featured-panel" aria-label="Featured project">
+          <p class="featured-label">Featured project</p>
+          <a class="featured-shot" href="https://secret-treehole.com/" target="_blank" rel="noopener">
+            <img
+              src="https://secret-treehole.com/landing-forest.webp"
+              alt="Secret Treehole product screenshot"
+              width="1200"
+              height="750"
+            />
+          </a>
+          <div class="featured-meta">
+            <h2>Secret Treehole</h2>
+            <p>AI counselling web app — Gemini, React, Express, Firestore, Cloud Run</p>
+            <div class="cta-row featured-actions">
+              <a class="btn btn-primary" href="https://secret-treehole.com/" target="_blank" rel="noopener">Live Demo</a>
+              <a class="btn btn-ghost" href="projects/secret-treehole.html">Case study</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Projects</h2>
+          <p>Shipped products. App source stays private — try the live builds.</p>
+        </div>
+
+        <div class="project-list">
+          <article class="showcase reveal">
+            <div class="showcase-media">
+              <img
+                src="https://secret-treehole.com/landing-forest.webp"
+                alt="Secret Treehole landing"
+                width="1200"
+                height="750"
+                loading="lazy"
+              />
+            </div>
+            <div class="showcase-body">
+              <p class="showcase-kicker">AI product</p>
+              <h3>Secret Treehole</h3>
+              <p class="showcase-desc">
+                Workplace AI sanctuary. Gemini chat, multi-mode prompts, Firestore memory, Stripe billing. Live in production.
+              </p>
+              <div class="badges">
+                <span class="badge">Google Gemini</span>
+                <span class="badge">Prompt engineering</span>
+                <span class="badge">Conversation memory</span>
+                <span class="badge">React 19</span>
+                <span class="badge">Express</span>
+                <span class="badge">Cloud Run</span>
+              </div>
+              <div class="cta-row showcase-actions">
+                <a class="btn btn-primary" href="https://secret-treehole.com/" target="_blank" rel="noopener">Live Demo</a>
+                <a class="btn btn-ghost" href="projects/secret-treehole.html">Case study</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase reveal">
+            <div class="showcase-media showcase-media-phone">
+              <img
+                src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3c/48/48/3c484897-6f8c-a485-a771-034354ba940d/iphone67-01.png/1290x2796bb.jpg"
+                alt="StockRush App Store screenshot"
+                width="645"
+                height="1398"
+                loading="lazy"
+              />
+            </div>
+            <div class="showcase-body">
+              <p class="showcase-kicker">Mobile product</p>
+              <h3>StockRush</h3>
+              <p class="showcase-desc">
+                App Store trading diary. Expo / React Native, Firebase, Cloud Functions, Apple IAP. FIFO matching and private squads.
+              </p>
+              <div class="badges">
+                <span class="badge">Expo</span>
+                <span class="badge">React Native</span>
+                <span class="badge">TypeScript</span>
+                <span class="badge">Firebase</span>
+                <span class="badge">Cloud Functions</span>
+                <span class="badge">Apple IAP</span>
+              </div>
+              <div class="cta-row showcase-actions">
+                <a class="btn btn-primary" href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>
+                <a class="btn btn-ghost" href="projects/stockrush.html">Case study</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ai">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>AI expertise</h2>
+          <p>What I actually build — not “I use ChatGPT”.</p>
+        </div>
+        <ul class="ai-checks reveal">
+          <li>LLM application development (Google Gemini API)</li>
+          <li>Prompt engineering &amp; multi-mode conversational design</li>
+          <li>Conversation memory in Firestore + server-side orchestration</li>
+          <li>Streaming chat UX (SSE)</li>
+          <li>AI voice / SMS agent prototypes (Twilio · Telnyx · Cloud Run)</li>
+          <li>Cloud deploy for AI backends (Docker · Cloud Run · Firebase Hosting)</li>
+          <li>MCP / AI-assisted development workflows</li>
+          <li>Mobile products with cloud backends (Expo + Firebase)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Skills</h2>
+          <p>Verified from shipped apps and private builds. No unverified stack names.</p>
+        </div>
+        <div class="skill-cloud reveal" aria-label="Skills">
+          <span>Google Gemini API</span>
+          <span>Prompt Engineering</span>
+          <span>Conversational AI</span>
+          <span>TypeScript</span>
+          <span>JavaScript</span>
+          <span>Python</span>
+          <span>React</span>
+          <span>Vite</span>
+          <span>Node.js</span>
+          <span>Express</span>
+          <span>Expo</span>
+          <span>React Native</span>
+          <span>Firebase Auth</span>
+          <span>Cloud Firestore</span>
+          <span>Cloud Functions</span>
+          <span>Cloud Run</span>
+          <span>Docker</span>
+          <span>GitHub Actions</span>
+          <span>Stripe</span>
+          <span>Apple IAP</span>
+          <span>Twilio</span>
+          <span>MCP</span>
+          <span>Kotlin</span>
+          <span>Flutter</span>
+          <span>Jest</span>
+          <span>Git</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-about" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <div class="section-head">
+            <h2>About</h2>
+          </div>
+          <p class="about-text">
+            Healthcare and commercial background with a science foundation. Now focused on AI application development and full-stack product shipping in Hong Kong.
+          </p>
+        </div>
         <aside class="contact-block" id="contact">
           <h2>Contact</h2>
           <div class="contact-item">
@@ -52,118 +228,14 @@
             <a href="tel:+85295553993">95553993</a>
           </div>
           <div class="contact-item">
-            <span>Location</span>
-            <p>Tsuen Wan, Hong Kong</p>
-          </div>
-          <div class="contact-item">
             <span>GitHub</span>
             <a href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">github.com/Jonathan-kmjl</a>
           </div>
+          <div class="contact-item">
+            <span>Location</span>
+            <p>Tsuen Wan, Hong Kong</p>
+          </div>
         </aside>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Projects</h2>
-          <p>Selected shipped work from concept through launch.</p>
-        </div>
-
-        <div class="project-grid project-grid-2">
-          <a class="project-card reveal" href="projects/secret-treehole.html">
-            <div class="project-media">
-              <img src="https://secret-treehole.com/icon-192.png" alt="Secret Treehole app icon" class="app-icon" width="192" height="192" />
-            </div>
-            <div class="project-body">
-              <h3>Secret Treehole</h3>
-              <p>AI-assisted counselling mental health web application, designed and developed from concept to deployment as a solo developer.</p>
-              <div class="badges">
-                <span class="badge">Web application</span>
-                <span class="badge">Prompt Engineering</span>
-                <span class="badge">Conversational AI</span>
-                <span class="badge">Cloud deployment</span>
-              </div>
-              <div class="card-links">
-                <span>Case study →</span>
-              </div>
-            </div>
-          </a>
-
-          <a class="project-card reveal" href="projects/stockrush.html">
-            <div class="project-media">
-              <img
-                src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/22/5a/d3/225ad3a4-2940-1c27-1481-7e0b76acf2b6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
-                alt="StockRush app icon"
-                class="app-icon"
-                width="512"
-                height="512"
-              />
-            </div>
-            <div class="project-body">
-              <h3>StockRush</h3>
-              <p>iOS trading diary app for logging trades, tracking performance, and private squad leaderboards — published on the App Store.</p>
-              <div class="badges">
-                <span class="badge">iOS</span>
-                <span class="badge">Firebase</span>
-                <span class="badge">App Store</span>
-              </div>
-              <div class="card-links">
-                <span>Case study →</span>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="skills">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Skills</h2>
-          <p>From CV technical skills.</p>
-        </div>
-        <div class="skills-grid">
-          <div class="skill-group reveal">
-            <h3>Programming</h3>
-            <ul>
-              <li>JavaScript</li>
-              <li>TypeScript</li>
-              <li>Python</li>
-              <li>HTML / CSS</li>
-            </ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3>Web &amp; Mobile</h3>
-            <ul>
-              <li>React</li>
-              <li>Node.js</li>
-              <li>Flutter</li>
-              <li>iOS and Android app development</li>
-              <li>App publishing (Google Play, iOS)</li>
-            </ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3>AI &amp; Automation</h3>
-            <ul>
-              <li>Prompt Engineering</li>
-              <li>Generative AI / LLM Applications</li>
-              <li>Conversational AI</li>
-              <li>AI-Assisted Development</li>
-            </ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3>Cloud &amp; Tools</h3>
-            <ul>
-              <li>Google Cloud Platform (GCP)</li>
-              <li>Firebase</li>
-              <li>Cloud deployment of web applications</li>
-              <li>Git / GitHub</li>
-              <li>Gemini and other AI coding assistants</li>
-              <li>Testing and debugging</li>
-            </ul>
-          </div>
-        </div>
       </div>
     </section>
   </main>
@@ -171,7 +243,10 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>© <span id="year"></span> Kwok Ming Jonathan Lee</p>
-      <p>Seeking a junior Software Developer or AI Application Developer role.</p>
+      <p>
+        <a href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub</a>
+        · Open to AI Application Developer roles
+      </p>
     </div>
   </footer>
 
