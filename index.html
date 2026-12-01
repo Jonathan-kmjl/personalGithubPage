@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="zh-Hant" href="zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -60,8 +60,12 @@
             Secret Treehole · StockRush · AI voice / SMS agents
           </p>
 
+          <pre class="hero-term" aria-label="Highlights"><code><span class="term-line"><span class="term-prompt">&gt;</span> shipped_products = <span class="term-val">2</span></span>
+<span class="term-line"><span class="term-prompt">&gt;</span> personal_projects = <span class="term-val">10+</span></span>
+<span class="term-line"><span class="term-prompt">&gt;</span> years_building = <span class="term-val">3</span></span></code></pre>
+
           <p class="hero-note">
-            10+ personal projects in the past 3 years (mostly private / personal use). This site highlights the two public production launches.
+            Most personal builds stay private. This site highlights the two public production launches — try the live demos.
           </p>
 
           <div class="cta-row">
@@ -71,24 +75,46 @@
           </div>
         </div>
 
-        <aside class="featured-panel" aria-label="Featured project">
-          <p class="featured-label">Featured project</p>
-          <a class="featured-shot" href="https://secret-treehole.com/" target="_blank" rel="noopener">
-            <img
-              src="https://secret-treehole.com/landing-forest.webp"
-              alt="Secret Treehole product screenshot"
-              width="1200"
-              height="750"
-            />
-          </a>
-          <div class="featured-meta">
-            <h2>Secret Treehole</h2>
-            <p>AI counselling web app — Gemini, React, Express, Firestore, Cloud Run</p>
-            <div class="cta-row featured-actions">
-              <a class="btn btn-primary" href="https://secret-treehole.com/" target="_blank" rel="noopener">Live Demo</a>
-              <a class="btn btn-ghost" href="projects/secret-treehole.html">Case study</a>
+        <aside class="featured-stack" aria-label="Featured projects">
+          <p class="featured-label">Featured projects</p>
+
+          <article class="feature-card">
+            <a class="feature-card-media" href="https://secret-treehole.com/" target="_blank" rel="noopener">
+              <img
+                src="https://secret-treehole.com/landing-forest.webp"
+                alt="Secret Treehole"
+                width="1200"
+                height="750"
+              />
+            </a>
+            <div class="feature-card-body">
+              <h2>Secret Treehole</h2>
+              <p>AI counselling web app — Gemini, React, Express, Firestore, Cloud Run</p>
+              <div class="cta-row featured-actions">
+                <a class="btn btn-primary" href="https://secret-treehole.com/" target="_blank" rel="noopener">Live Demo</a>
+                <a class="btn btn-ghost" href="projects/secret-treehole.html">Case study</a>
+              </div>
             </div>
-          </div>
+          </article>
+
+          <article class="feature-card">
+            <a class="feature-card-media feature-card-media-logo" href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">
+              <img
+                src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/22/5a/d3/225ad3a4-2940-1c27-1481-7e0b76acf2b6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+                alt="StockRush"
+                width="512"
+                height="512"
+              />
+            </a>
+            <div class="feature-card-body">
+              <h2>StockRush</h2>
+              <p>App Store trading diary — Expo, React Native, Firebase, Cloud Functions, Apple IAP</p>
+              <div class="cta-row featured-actions">
+                <a class="btn btn-primary" href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>
+                <a class="btn btn-ghost" href="projects/stockrush.html">Case study</a>
+              </div>
+            </div>
+          </article>
         </aside>
       </div>
     </section>
@@ -96,8 +122,8 @@
     <section class="section section-tight" id="projects">
       <div class="wrap">
         <div class="section-head">
-          <h2>Projects</h2>
-          <p>Two production products shown here. 10+ personal builds over 3 years stay private — try the live demos.</p>
+          <h2>Featured projects</h2>
+          <p>Two production products. Live demos beat screenshots — try the builds.</p>
         </div>
 
         <div class="project-list">
@@ -166,11 +192,34 @@
       </div>
     </section>
 
+    <section class="section section-tight" id="architecture">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Architecture</h2>
+          <p>Secret Treehole production path — verified from the live stack.</p>
+        </div>
+        <div class="arch-box reveal arch-animate">
+          <p class="arch-title">Request path</p>
+          <ul class="arch-pipe" aria-label="Architecture flow">
+            <li>User</li>
+            <li class="pipe" aria-hidden="true">→</li>
+            <li>React / Vite</li>
+            <li class="pipe" aria-hidden="true">→</li>
+            <li>Express API</li>
+            <li class="pipe" aria-hidden="true">→</li>
+            <li>Google Gemini</li>
+            <li class="pipe" aria-hidden="true">→</li>
+            <li>Firestore</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="ai">
       <div class="wrap">
         <div class="section-head">
           <h2>AI expertise</h2>
-          <p>Concrete skills from shipped Gemini apps and voice / SMS agent prototypes — not “I use ChatGPT”.</p>
+          <p>Skills from shipped AI products and production prototypes.</p>
         </div>
         <div class="skill-cloud reveal" aria-label="AI expertise">
           <span>Prompt Engineering</span>
@@ -205,39 +254,54 @@
           <h2>Skills</h2>
           <p>Verified from shipped apps and private builds only.</p>
         </div>
-        <div class="skill-cloud reveal" aria-label="Skills">
-          <span>TypeScript</span>
-          <span>JavaScript</span>
-          <span>Python</span>
-          <span>Node.js</span>
-          <span>React</span>
-          <span>Vite</span>
-          <span>React Router</span>
-          <span>Tailwind CSS</span>
-          <span>Express</span>
-          <span>Expo</span>
-          <span>React Native</span>
-          <span>React Navigation</span>
-          <span>Flutter</span>
-          <span>Dart</span>
-          <span>Kotlin</span>
-          <span>Firebase Auth</span>
-          <span>Cloud Firestore</span>
-          <span>Cloud Functions</span>
-          <span>Firebase Hosting</span>
-          <span>Firebase Admin</span>
-          <span>Cloud Run</span>
-          <span>Docker</span>
-          <span>GitHub Actions</span>
-          <span>EAS Build</span>
-          <span>Stripe</span>
-          <span>Apple IAP</span>
-          <span>Apple Sign In</span>
-          <span>Twilio</span>
-          <span>Telnyx</span>
-          <span>Jest</span>
-          <span>Git</span>
-          <span>MCP</span>
+        <div class="skill-groups reveal">
+          <div class="skill-group">
+            <h3>Frontend</h3>
+            <div class="skill-cloud" aria-label="Frontend skills">
+              <span>React</span>
+              <span>TypeScript</span>
+              <span>Expo</span>
+              <span>React Native</span>
+              <span>Vite</span>
+              <span>Tailwind CSS</span>
+              <span>Flutter</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Backend</h3>
+            <div class="skill-cloud" aria-label="Backend skills">
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>Firebase Auth</span>
+              <span>Cloud Firestore</span>
+              <span>Cloud Functions</span>
+              <span>Firebase Admin</span>
+              <span>Python</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>AI</h3>
+            <div class="skill-cloud" aria-label="AI skills">
+              <span>Google Gemini</span>
+              <span>Prompt Engineering</span>
+              <span>Conversation Design</span>
+              <span>MCP</span>
+              <span>Twilio</span>
+              <span>Telnyx</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Cloud</h3>
+            <div class="skill-cloud" aria-label="Cloud skills">
+              <span>Cloud Run</span>
+              <span>Docker</span>
+              <span>Firebase Hosting</span>
+              <span>GitHub Actions</span>
+              <span>EAS Build</span>
+              <span>Stripe</span>
+              <span>Apple IAP</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -249,7 +313,7 @@
             <h2>About</h2>
           </div>
           <p class="about-text">
-            Science-trained builder turned AI application developer. Shipping production products with Gemini, React, Firebase, and mobile stacks in Hong Kong.
+            Independent AI application developer who designs, builds, and deploys production AI products end-to-end — from prompt architecture and backend APIs to cloud deploy and mobile apps. Based in Hong Kong.
           </p>
         </div>
         <aside class="contact-block" id="contact">
