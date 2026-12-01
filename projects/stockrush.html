@@ -19,7 +19,7 @@
       <nav aria-label="Primary">
         <ul class="nav-links">
           <li><a href="../index.html#projects">Projects</a></li>
-          <li><a href="../index.html#ai">What I build</a></li>
+          <li><a href="../index.html#ai">Capabilities</a></li>
           <li><a href="../index.html#skills">Skills</a></li>
           <li><a href="../index.html#contact">Contact</a></li>
           <li class="lang-switch" aria-label="Language">
@@ -35,7 +35,7 @@
     <a class="back-link" href="../index.html#projects">← Back to projects</a>
 
     <header class="case-hero">
-      <p class="eyebrow">Featured product</p>
+      <p class="eyebrow">Recently launched · iOS</p>
       <h1>StockRush</h1>
       <p class="summary">
         A gamified investing learning platform for beginners. Goal tracking, friend competition groups, and decision journaling help users build investing discipline, stay motivated to learn, and review their growth over time. Solo from product through UI, backend, and App Store (bundle id <code>com.stockbattle.app</code>).
@@ -45,6 +45,32 @@
         <a class="btn btn-ghost" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub profile</a>
       </div>
     </header>
+
+    <section class="case-section">
+      <h2>Architecture</h2>
+      <div class="arch-box">
+        <p class="arch-title">System flow</p>
+        <ul class="arch-pipe" aria-label="Architecture flow">
+          <li>iPhone</li>
+          <li class="pipe" aria-hidden="true">↓</li>
+          <li>Expo / RN</li>
+          <li class="pipe" aria-hidden="true">↓</li>
+          <li>Firebase Auth</li>
+          <li class="pipe" aria-hidden="true">↓</li>
+          <li>Firestore</li>
+          <li class="pipe" aria-hidden="true">↓</li>
+          <li>Cloud Functions</li>
+          <li class="pipe" aria-hidden="true">↓</li>
+          <li>Apple IAP</li>
+        </ul>
+        <ol class="arch-flow" style="margin-top:1rem">
+          <li><strong>Expo iOS app</strong> — decision journal, goal tracking, competition-group UI; FIFO cost matching and subscription entitlement management</li>
+          <li><strong>Firestore</strong> — decision records, investing goals, competition groups; percent-only public stats</li>
+          <li><strong>Cloud Functions</strong> — Apple receipt verify, Stripe, usage rollup, stats refresh</li>
+          <li><strong>EAS + Fastlane</strong> — production builds and App Store publishing assets</li>
+        </ol>
+      </div>
+    </section>
 
     <section class="case-section">
       <h2>Screenshots</h2>
@@ -86,30 +112,6 @@
       <p>
         StockRush is not a stock logging tool — it is an investing growth platform for beginners. Users set investing goals, journal trading decisions, join friend competition groups, and build motivation for continuous learning and disciplined investing through leaderboards and progress tracking. The product does not give investment advice; it helps users build long-term investing habits and a sustained learning environment. Built with Expo / React Native (TypeScript): Overview, Log, Goals, Board, Settings; Firebase sync; optional StockRush Pro (Apple IAP on iOS; Stripe Checkout via Cloud Functions elsewhere). No broker account connection required.
       </p>
-    </section>
-
-    <section class="case-section">
-      <h2>Architecture</h2>
-      <div class="arch-box">
-        <p class="arch-title">Client + backend</p>
-        <ul class="arch-pipe" aria-label="Architecture flow">
-          <li>iPhone</li>
-          <li class="pipe">→</li>
-          <li>Expo / RN</li>
-          <li class="pipe">→</li>
-          <li>Firebase Auth</li>
-          <li class="pipe">→</li>
-          <li>Firestore</li>
-          <li class="pipe">→</li>
-          <li>Cloud Functions</li>
-        </ul>
-        <ol class="arch-flow" style="margin-top:1rem">
-          <li><strong>Expo iOS app</strong> — decision journal, goal tracking, competition-group UI; FIFO cost matching and subscription entitlement management</li>
-          <li><strong>Firestore</strong> — decision records, investing goals, competition groups; percent-only public stats</li>
-          <li><strong>Cloud Functions</strong> — Apple receipt verify, Stripe, usage rollup, stats refresh</li>
-          <li><strong>EAS + Fastlane</strong> — production builds and App Store publishing assets</li>
-        </ol>
-      </div>
     </section>
 
     <section class="case-section">

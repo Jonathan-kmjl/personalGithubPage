@@ -35,7 +35,7 @@
     <a class="back-link" href="../zh.html#projects">← 返回作品</a>
 
     <header class="case-hero">
-      <p class="eyebrow">精選產品</p>
+      <p class="eyebrow">最近公開推出 · iOS</p>
       <h1>StockRush</h1>
       <p class="summary">
         為投資新手設計的遊戲化投資學習平台。透過投資目標追蹤、朋友競賽群組與決策紀錄機制，幫助使用者建立投資紀律、保持學習動力，並持續檢視自己的成長歷程。獨立完成產品、UI、後端與 App Store 上架（bundle id <code>com.stockbattle.app</code>）。
@@ -45,6 +45,32 @@
         <a class="btn btn-ghost" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub</a>
       </div>
     </header>
+
+    <section class="case-section">
+      <h2>架構</h2>
+      <div class="arch-box">
+        <p class="arch-title">系統流程</p>
+        <ul class="arch-pipe" aria-label="架構流程">
+          <li>iPhone</li>
+          <li class="pipe" aria-hidden="true">↓</li>
+          <li>Expo / RN</li>
+          <li class="pipe" aria-hidden="true">↓</li>
+          <li>Firebase Auth</li>
+          <li class="pipe" aria-hidden="true">↓</li>
+          <li>Firestore</li>
+          <li class="pipe" aria-hidden="true">↓</li>
+          <li>Cloud Functions</li>
+          <li class="pipe" aria-hidden="true">↓</li>
+          <li>Apple IAP</li>
+        </ul>
+        <ol class="arch-flow" style="margin-top:1rem">
+          <li><strong>Expo iOS app</strong> — 決策紀錄、目標追蹤、競賽群組 UI；FIFO 成本配對與訂閱權益管理</li>
+          <li><strong>Firestore</strong> — 決策紀錄、投資目標、競賽群組；對外只公開百分比統計</li>
+          <li><strong>Cloud Functions</strong> — Apple 收據驗證、Stripe、使用紀錄彙總、統計刷新</li>
+          <li><strong>EAS + Fastlane</strong> — 正式版建置與 App Store 上架素材</li>
+        </ol>
+      </div>
+    </section>
 
     <section class="case-section">
       <h2>截圖</h2>
@@ -86,30 +112,6 @@
       <p>
         StockRush 並非單純的股票記錄工具，而是面向投資新手的投資成長平台。使用者可以設定投資目標、記錄交易決策、參與朋友競賽群組，並透過排行榜與進度追蹤建立持續學習與紀律投資的動力。產品重點不在於提供投資建議，而在於協助使用者建立長期投資習慣與持續學習的環境。技術上以 Expo／React Native（TypeScript）實作五個分頁（Overview、Log、Goals、Board、Settings）；資料經 Firebase 同步；可選 StockRush Pro（iOS Apple IAP／非 iOS 經 Cloud Functions 走 Stripe Checkout）。無需連接券商帳戶。
       </p>
-    </section>
-
-    <section class="case-section">
-      <h2>架構</h2>
-      <div class="arch-box">
-        <p class="arch-title">客戶端 + 後端</p>
-        <ul class="arch-pipe" aria-label="架構流程">
-          <li>iPhone</li>
-          <li class="pipe">→</li>
-          <li>Expo / RN</li>
-          <li class="pipe">→</li>
-          <li>Firebase Auth</li>
-          <li class="pipe">→</li>
-          <li>Firestore</li>
-          <li class="pipe">→</li>
-          <li>Cloud Functions</li>
-        </ul>
-        <ol class="arch-flow" style="margin-top:1rem">
-          <li><strong>Expo iOS app</strong> — 決策紀錄、目標追蹤、競賽群組 UI；FIFO 成本配對與訂閱權益管理</li>
-          <li><strong>Firestore</strong> — 決策紀錄、投資目標、競賽群組；對外只公開百分比統計</li>
-          <li><strong>Cloud Functions</strong> — Apple 收據驗證、Stripe、使用紀錄彙總、統計刷新</li>
-          <li><strong>EAS + Fastlane</strong> — 正式版建置與 App Store 上架素材</li>
-        </ol>
-      </div>
     </section>
 
     <section class="case-section">
