@@ -1,21 +1,32 @@
 :root {
-  --ink: #18181b;
-  --ink-soft: #3f3f46;
-  --muted: #71717a;
-  --paper: #f5f5f4;
+  --ink: #0f172a;
+  --ink-soft: #1e3a5f;
+  --muted: #64748b;
+  --paper: #f3f6fb;
   --paper-2: #ffffff;
   --leaf: #2563eb;
   --leaf-deep: #1d4ed8;
-  --accent: #2563eb;
-  --line: rgba(24, 24, 27, 0.1);
-  --shadow: 0 10px 30px rgba(24, 24, 27, 0.06);
+  --accent: #3b82f6;
+  --line: rgba(37, 99, 235, 0.14);
+  --shadow: 0 10px 30px rgba(29, 78, 216, 0.08);
   --radius: 14px;
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Outfit", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --max: 1100px;
-  --glow: 0 10px 30px rgba(37, 99, 235, 0.1);
+  --glow: 0 10px 30px rgba(37, 99, 235, 0.14);
   --badge: #eff6ff;
+  /* hero art — tune these */
+  --bg-art: url("../assets/hero-bg.jpg");
+  --bg-art-opacity: 0.52;
+  --bg-art-brightness: 1.2;
+  --bg-art-saturate: 1.15;
+  --bg-art-contrast: 1.08;
+  --bg-art-scale: 1.08;
+  --bg-art-position: center 42%;
+  --bg-art-wash-top: 0.22;
+  --bg-art-wash-mid: 0.48;
+  --bg-art-fade-end: 90%;
 }
 
 *,
@@ -35,8 +46,9 @@ body {
   font-size: 1.05rem;
   line-height: 1.6;
   background:
-    radial-gradient(1100px 560px at 8% -8%, rgba(37, 99, 235, 0.05), transparent 58%),
-    radial-gradient(900px 480px at 100% 0%, rgba(24, 24, 27, 0.03), transparent 55%),
+    radial-gradient(1100px 560px at 8% -8%, rgba(37, 99, 235, 0.14), transparent 58%),
+    radial-gradient(900px 520px at 100% 0%, rgba(59, 130, 246, 0.1), transparent 55%),
+    radial-gradient(800px 400px at 50% 30%, rgba(14, 165, 233, 0.06), transparent 60%),
     var(--paper);
   min-height: 100vh;
 }
@@ -65,8 +77,8 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 20;
-  backdrop-filter: blur(12px);
-  background: rgba(245, 245, 244, 0.88);
+  backdrop-filter: blur(14px);
+  background: rgba(243, 246, 251, 0.82);
   border-bottom: 1px solid var(--line);
 }
 
@@ -80,11 +92,16 @@ a:hover {
 
 .brand {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.15rem;
-  color: var(--ink);
+  font-weight: 650;
+  font-size: clamp(0.95rem, 2.4vw, 1.12rem);
+  color: var(--leaf-deep);
   text-decoration: none;
   letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.brand:hover {
+  color: var(--accent);
 }
 
 .nav-links {
@@ -130,7 +147,60 @@ a:hover {
 }
 
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding: clamp(2.2rem, 6vw, 3.8rem) 0 clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--bg-art);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: var(--bg-art-position);
+  transform: scale(var(--bg-art-scale));
+  transform-origin: center;
+  filter:
+    brightness(var(--bg-art-brightness))
+    saturate(var(--bg-art-saturate))
+    contrast(var(--bg-art-contrast));
+  opacity: var(--bg-art-opacity);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(239, 246, 255, var(--bg-art-wash-top)) 0%,
+    rgba(219, 234, 254, 0.35) 28%,
+    rgba(243, 246, 251, var(--bg-art-wash-mid)) 58%,
+    var(--paper) var(--bg-art-fade-end)
+  );
+  pointer-events: none;
+}
+
+@media (max-width: 699px) {
+  :root {
+    --bg-art-opacity: 0.4;
+    --bg-art-wash-top: 0.35;
+    --bg-art-wash-mid: 0.62;
+    --bg-art-scale: 1.2;
+    --bg-art-position: center 30%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before {
+    transform: none;
+  }
 }
 
 .hero-grid {
@@ -174,11 +244,12 @@ a:hover {
 
 .hero h1 {
   margin: 0;
-  font-family: var(--font-display);
+  /* Outfit — Fraunces capital J reads bent/wonky at display size */
+  font-family: var(--font-body);
   font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 600;
 }
 
 .role {
