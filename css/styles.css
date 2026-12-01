@@ -649,16 +649,44 @@ html[lang="zh-Hant"] .section-head p {
   font-weight: 600;
 }
 
-.skill-groups {
+.skill-groups,
+.expertise-grid {
   display: grid;
   gap: 1.25rem;
 }
 
 @media (min-width: 820px) {
-  .skill-groups {
+  .skill-groups,
+  .expertise-grid {
     grid-template-columns: 1fr 1fr;
     gap: 1.35rem 1.5rem;
   }
+}
+
+.expertise-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.expertise-list li {
+  position: relative;
+  padding-left: 0.95rem;
+}
+
+.expertise-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--leaf);
 }
 
 .skill-group {
