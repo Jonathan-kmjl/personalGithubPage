@@ -30,3 +30,36 @@ if (reveals.length && "IntersectionObserver" in window) {
 } else {
   reveals.forEach(show);
 }
+
+const shotImgs = [...document.querySelectorAll(".shot img")];
+if (shotImgs.length && typeof HTMLDialogElement !== "undefined") {
+  const lightbox = document.createElement("dialog");
+  lightbox.className = "shot-lightbox";
+  lightbox.innerHTML =
+    '<form method="dialog"><button class="shot-lightbox-close" type="submit" aria-label="Close">×</button></form><img alt="" />';
+  document.body.appendChild(lightbox);
+  const lbImg = lightbox.querySelector("img");
+
+  function openShot(img) {
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || "";
+    lightbox.showModal();
+  }
+
+  for (const img of shotImgs) {
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", (img.alt || "Screenshot") + " — enlarge");
+    img.addEventListener("click", () => openShot(img));
+    img.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openShot(img);
+      }
+    });
+  }
+
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) lightbox.close();
+  });
+}
