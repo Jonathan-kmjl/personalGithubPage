@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>StockRush — 專案案例</title>
-  <meta name="description" content="專案案例：StockRush iOS 交易日記 — Expo、Firebase、Cloud Functions、Apple IAP，Kwok Ming Jonathan Lee 作品。" />
+  <meta name="description" content="專案案例：StockRush — 面向投資新手的遊戲化投資學習平台。目標追蹤、決策紀錄、投資競賽群組 · Expo、Firebase、Apple IAP，Kwok Ming Jonathan Lee 作品。" />
   <link rel="alternate" hreflang="en" href="stockrush.html" />
   <link rel="alternate" hreflang="zh-Hant" href="stockrush-zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,10 +35,10 @@
     <a class="back-link" href="../zh.html#projects">← 返回作品</a>
 
     <header class="case-hero">
-      <p class="eyebrow">精選流動產品</p>
+      <p class="eyebrow">精選產品</p>
       <h1>StockRush</h1>
       <p class="summary">
-        獨立設計、開發、上架：iPhone 私人股票日記。FIFO 對盤、私人美元盈虧、小組只顯示百分比排行 — 唔使連券商。由產品設計到 Firebase 後端再到 App Store 全自己搞掂（bundle id <code>com.stockbattle.app</code>）。
+        為投資新手設計的遊戲化投資學習平台。透過投資目標追蹤、朋友競賽群組與決策紀錄機制，幫助使用者建立投資紀律、保持學習動力，並持續檢視自己的成長歷程。獨立完成產品、UI、後端與 App Store 上架（bundle id <code>com.stockbattle.app</code>）。
       </p>
       <div class="case-meta">
         <a class="btn btn-primary" href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>
@@ -71,20 +71,20 @@
           />
         </figure>
       </div>
-      <p style="margin-top:1rem">安裝：<a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>。App 源碼保持私人。公開法律文件：<a href="https://github.com/Jonathan-kmjl/stockrush-legal" target="_blank" rel="noopener">stockrush-legal</a>。</p>
+      <p style="margin-top:1rem">透過 <a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a> 安裝。應用程式源碼不公開。公開法律文件：<a href="https://github.com/Jonathan-kmjl/stockrush-legal" target="_blank" rel="noopener">stockrush-legal</a>。</p>
     </section>
 
     <section class="case-section">
-      <h2>問題</h2>
+      <h2>為何開發 StockRush</h2>
       <p>
-        交易者往往需要一個私人地方記交易、檢視表現，又唔想綁券商帳戶或者暴露全部結餘。小組問責應該只分享百分比指標，唔係美元盈虧。
+        許多投資新手難以維持長期學習動力：難以回顧每次投資決策背後的判斷依據、目標容易半途而廢，亦難與同儕互相激勵。通用記帳或券商 App 偏向交易執行，較少協助建立紀律與成長習慣；若需公開實際盈虧金額，亦可能降低參與意願。
       </p>
     </section>
 
     <section class="case-section">
       <h2>方案</h2>
       <p>
-        用 Expo／React Native（TypeScript）整出 StockRush。五個分頁：Overview、Log、Goals、Board、Settings。登入支援 email/password、iOS 上 Sign in with Apple、可選 Google。日記資料經 Firebase 同步。可選 StockRush Pro：iOS 用 Apple In-App Purchase（年費產品）；非 iOS 路徑經 Cloud Functions 走 Stripe Checkout。
+        StockRush 並非單純的股票記錄工具，而是面向投資新手的投資成長平台。使用者可以設定投資目標、記錄交易決策、參與朋友競賽群組，並透過排行榜與進度追蹤建立持續學習與紀律投資的動力。產品重點不在於提供投資建議，而在於協助使用者建立長期投資習慣與持續學習的環境。技術上以 Expo／React Native（TypeScript）實作五個分頁（Overview、Log、Goals、Board、Settings）；資料經 Firebase 同步；可選 StockRush Pro（iOS Apple IAP／非 iOS 經 Cloud Functions 走 Stripe Checkout）。無需連接券商帳戶。
       </p>
     </section>
 
@@ -104,10 +104,10 @@
           <li>Cloud Functions</li>
         </ul>
         <ol class="arch-flow" style="margin-top:1rem">
-          <li><strong>Expo iOS app</strong> — 日記 UI、FIFO 對應、權益狀態</li>
-          <li><strong>Firestore</strong> — 交易、目標、小組、只公開百分比統計</li>
-          <li><strong>Cloud Functions</strong> — Apple 收據驗證、Stripe、留存彙總、統計刷新</li>
-          <li><strong>EAS + Fastlane</strong> — 正式版建置同 App Store 素材</li>
+          <li><strong>Expo iOS app</strong> — 決策紀錄、目標追蹤、競賽群組 UI；FIFO 成本配對與訂閱權益管理</li>
+          <li><strong>Firestore</strong> — 決策紀錄、投資目標、競賽群組；對外只公開百分比統計</li>
+          <li><strong>Cloud Functions</strong> — Apple 收據驗證、Stripe、使用紀錄彙總、統計刷新</li>
+          <li><strong>EAS + Fastlane</strong> — 正式版建置與 App Store 上架素材</li>
         </ol>
       </div>
     </section>
@@ -134,24 +134,24 @@
     <section class="case-section">
       <h2>主要功能</h2>
       <ul>
-        <li>私人交易日記（買賣、筆記、標籤、情緒）</li>
-        <li>FIFO 賣出對應未平倉買入批（<code>fifo.ts</code> 連單元測試）</li>
-        <li>概覽統計來自已記錄交易（投入成本、現金盈利、ROI、勝率）</li>
-        <li>個人目標（現金、ROI 或勝率目標）</li>
-        <li>私人小隊，只顯示百分比排行榜，可選證明圖片</li>
+        <li>建立可回顧的投資決策紀錄（買賣、筆記、標籤、情緒）— 回顧每次判斷依據</li>
+        <li>投資目標追蹤：將長期目標拆解為可追蹤的階段成果（現金、ROI 或勝率）</li>
+        <li>投資成果與進度追蹤（投入成本、表現、ROI、勝率）</li>
+        <li>投資競賽群組：透過朋友群組與排行榜機制，提升持續學習與紀律投資的動力（只顯示百分比，可選擇上傳證明圖片）</li>
+        <li>FIFO 賣出配對未平倉買入批（<code>fifo.ts</code> 連單元測試）— 支撐可信的表現計算</li>
         <li>i18n：英文、繁體中文、簡體中文</li>
-        <li>14 日 soft trial 伺服器端鎖定；試用完未訂閱就出 paywall</li>
-        <li>帳戶刪除 Cloud Function；Firestore + Storage security rules</li>
+        <li>14 日 soft trial 伺服器端鎖定；試用期結束後顯示訂閱頁面</li>
+        <li>帳戶刪除機制（Cloud Functions）；Firestore + Storage security rules</li>
       </ul>
     </section>
 
     <section class="case-section">
       <h2>挑戰</h2>
       <ul>
-        <li>正確 FIFO 對應同可編輯未平倉交易規則，有測試覆蓋</li>
-        <li>試用到期後跨分頁權益閘門，又唔鎖死 Settings／restore</li>
-        <li>Apple IAP 同 Stripe 路徑分開，唔混商店政策</li>
-        <li>試用鎖定 Apple id／email，新帳戶唔可以重置免費試用</li>
+        <li>正確處理 FIFO 配對與可編輯未平倉交易規則，並提供單元測試驗證</li>
+        <li>試用到期後跨分頁權益閘門，同時保留 Settings 與 Restore Purchase 流程</li>
+        <li>Apple IAP 與 Stripe 路徑分開，符合各平台商店政策</li>
+        <li>試用鎖定 Apple id／email，防止透過新帳戶重複取得免費試用</li>
         <li>App Store 上架：私隱政策、條款、EAS 正式建置、Fastlane 截圖</li>
       </ul>
     </section>
@@ -159,8 +159,8 @@
     <section class="case-section">
       <h2>成果</h2>
       <ul>
-        <li>一人全流程：產品 · UI · frontend · backend · IAP · App Store 上架</li>
-        <li>App Store 已上線 StockRush（Kwok Ming Jonathan Lee）— <a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">列表</a></li>
+        <li>全流程一人完成：產品定位與行為設計 · UI · Frontend · Backend · IAP · App Store 上架</li>
+        <li>App Store 已上線：面向投資新手的遊戲化投資學習平台（Kwok Ming Jonathan Lee）— <a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">列表</a></li>
         <li>公開法律文件：<a href="https://github.com/Jonathan-kmjl/stockrush-legal" target="_blank" rel="noopener">Jonathan-kmjl/stockrush-legal</a></li>
       </ul>
     </section>

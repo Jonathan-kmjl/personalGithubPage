@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>StockRush — Project Case Study</title>
-  <meta name="description" content="Case study: StockRush iOS trading diary — Expo, Firebase, Cloud Functions, Apple IAP by Kwok Ming Jonathan Lee." />
+  <meta name="description" content="Case study: StockRush — gamified investing learning platform for beginners. Goal tracking, decision journaling, competition groups · Expo, Firebase, Apple IAP by Kwok Ming Jonathan Lee." />
   <link rel="alternate" hreflang="en" href="stockrush.html" />
   <link rel="alternate" hreflang="zh-Hant" href="stockrush-zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,10 +35,10 @@
     <a class="back-link" href="../index.html#projects">← Back to projects</a>
 
     <header class="case-hero">
-      <p class="eyebrow">Featured mobile product</p>
+      <p class="eyebrow">Featured product</p>
       <h1>StockRush</h1>
       <p class="summary">
-        Designed, developed, and published independently: private stock diary for iPhone. FIFO matching, private dollar P&amp;L, percent-only group leaderboards — no broker link. Full ownership from product design through Firebase backend to App Store (bundle id <code>com.stockbattle.app</code>).
+        A gamified investing learning platform for beginners. Goal tracking, friend competition groups, and decision journaling help users build investing discipline, stay motivated to learn, and review their growth over time. Solo from product through UI, backend, and App Store (bundle id <code>com.stockbattle.app</code>).
       </p>
       <div class="case-meta">
         <a class="btn btn-primary" href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>
@@ -71,20 +71,20 @@
           />
         </figure>
       </div>
-      <p style="margin-top:1rem">Install: <a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>. App source stays private. Public legal docs: <a href="https://github.com/Jonathan-kmjl/stockrush-legal" target="_blank" rel="noopener">stockrush-legal</a>.</p>
+      <p style="margin-top:1rem">Install via the <a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>. App source is not public. Public legal docs: <a href="https://github.com/Jonathan-kmjl/stockrush-legal" target="_blank" rel="noopener">stockrush-legal</a>.</p>
     </section>
 
     <section class="case-section">
-      <h2>Problem</h2>
+      <h2>Why StockRush</h2>
       <p>
-        Traders often need a private place to journal trades and review performance without linking a broker account or exposing full balances. Group accountability should share percent metrics only, not dollar P&amp;L.
+        Many new investors struggle to sustain long-term learning motivation: it is hard to revisit the reasoning behind each investing decision, goals are easy to abandon mid-way, and peer accountability is scarce. Generic ledgers and broker apps optimise for execution, not discipline or growth habits. Requiring people to expose actual dollar P&amp;L can also reduce willingness to participate.
       </p>
     </section>
 
     <section class="case-section">
       <h2>Solution</h2>
       <p>
-        Built StockRush with Expo / React Native (TypeScript). Five tabs: Overview, Log, Goals, Board, Settings. Auth via email/password, Sign in with Apple on iOS, optional Google. Diary data syncs through Firebase. Optional StockRush Pro via Apple In-App Purchase on iOS (yearly product); Stripe Checkout for non-iOS paths through Cloud Functions.
+        StockRush is not a stock logging tool — it is an investing growth platform for beginners. Users set investing goals, journal trading decisions, join friend competition groups, and build motivation for continuous learning and disciplined investing through leaderboards and progress tracking. The product does not give investment advice; it helps users build long-term investing habits and a sustained learning environment. Built with Expo / React Native (TypeScript): Overview, Log, Goals, Board, Settings; Firebase sync; optional StockRush Pro (Apple IAP on iOS; Stripe Checkout via Cloud Functions elsewhere). No broker account connection required.
       </p>
     </section>
 
@@ -104,10 +104,10 @@
           <li>Cloud Functions</li>
         </ul>
         <ol class="arch-flow" style="margin-top:1rem">
-          <li><strong>Expo iOS app</strong> — journal UI, FIFO matching, entitlements</li>
-          <li><strong>Firestore</strong> — trades, goals, groups, percent-only public stats</li>
-          <li><strong>Cloud Functions</strong> — Apple receipt verify, Stripe, retention rollup, stats refresh</li>
-          <li><strong>EAS + Fastlane</strong> — production builds and App Store assets</li>
+          <li><strong>Expo iOS app</strong> — decision journal, goal tracking, competition-group UI; FIFO cost matching and subscription entitlement management</li>
+          <li><strong>Firestore</strong> — decision records, investing goals, competition groups; percent-only public stats</li>
+          <li><strong>Cloud Functions</strong> — Apple receipt verify, Stripe, usage rollup, stats refresh</li>
+          <li><strong>EAS + Fastlane</strong> — production builds and App Store publishing assets</li>
         </ol>
       </div>
     </section>
@@ -134,24 +134,24 @@
     <section class="case-section">
       <h2>Key features</h2>
       <ul>
-        <li>Private trading journal (buys, sells, notes, tags, emotions)</li>
-        <li>FIFO sell matching against open buy lots (<code>fifo.ts</code> with unit tests)</li>
-        <li>Overview stats from logged trades (invested cost, cash profit, ROI, win rate)</li>
-        <li>Personal goals (cash, ROI, or win-rate targets)</li>
-        <li>Private squads with percent-only leaderboards and optional proof images</li>
+        <li>Reviewable investing decision journal (buys, sells, notes, tags, emotions) — revisit the reasoning behind each call</li>
+        <li>Investing goal tracking: break long-term goals into measurable milestones (cash, ROI, or win rate)</li>
+        <li>Outcome and progress tracking (invested cost, performance, ROI, win rate)</li>
+        <li>Competition groups: friend groups and leaderboard mechanics that raise motivation for continuous learning and disciplined investing (percent-only; optional proof image upload)</li>
+        <li>FIFO sell matching against open buy lots (<code>fifo.ts</code> with unit tests) — credible performance math</li>
         <li>i18n: English, Traditional Chinese, Simplified Chinese</li>
-        <li>14-day soft trial pinned server-side; paywall after trial without subscription</li>
-        <li>Account deletion Cloud Function; Firestore + Storage security rules</li>
+        <li>14-day soft trial pinned server-side; subscription screen after trial ends</li>
+        <li>Account deletion via Cloud Functions; Firestore + Storage security rules</li>
       </ul>
     </section>
 
     <section class="case-section">
       <h2>Challenges</h2>
       <ul>
-        <li>Correct FIFO matching and editable-open-trade rules with test coverage</li>
-        <li>Entitlement gating across tabs after trial expiry without locking Settings / restore</li>
-        <li>Apple IAP vs Stripe paths without mixing store policies</li>
-        <li>Trial pin on Apple id / email so new accounts cannot reset free trial</li>
+        <li>Correct FIFO matching and editable open-trade rules, with unit-test verification</li>
+        <li>Entitlement gating across tabs after trial expiry while keeping Settings and Restore Purchase flows available</li>
+        <li>Separate Apple IAP and Stripe paths in line with each store’s policies</li>
+        <li>Trial pin on Apple id / email to prevent free-trial resets via new accounts</li>
         <li>App Store launch: privacy policy, terms, EAS production build, Fastlane screenshots</li>
       </ul>
     </section>
@@ -159,8 +159,8 @@
     <section class="case-section">
       <h2>Results</h2>
       <ul>
-        <li>Solo full cycle: product · UI · frontend · backend · IAP · App Store publishing</li>
-        <li>Live on the App Store as StockRush by Kwok Ming Jonathan Lee — <a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">listing</a></li>
+        <li>Solo full cycle: product positioning &amp; behaviour design · UI · Frontend · Backend · IAP · App Store publishing</li>
+        <li>Live on the App Store: gamified investing learning platform for beginners (Kwok Ming Jonathan Lee) — <a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">listing</a></li>
         <li>Public legal docs: <a href="https://github.com/Jonathan-kmjl/stockrush-legal" target="_blank" rel="noopener">Jonathan-kmjl/stockrush-legal</a></li>
       </ul>
     </section>
