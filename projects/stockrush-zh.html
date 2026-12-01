@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StockRush — 專案案例</title>
+  <meta name="description" content="專案案例：StockRush iOS 交易日記 — Expo、Firebase、Cloud Functions、Apple IAP，Kwok Ming Jonathan Lee 作品。" />
+  <link rel="alternate" hreflang="en" href="stockrush.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="stockrush-zh.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../zh.html">Jonathan Lee</a>
+      <nav aria-label="主要導覽">
+        <ul class="nav-links">
+          <li><a href="../zh.html#projects">作品</a></li>
+          <li><a href="../zh.html#ai">AI</a></li>
+          <li><a href="../zh.html#skills">技能</a></li>
+          <li><a href="../zh.html#contact">聯絡</a></li>
+          <li class="lang-switch" aria-label="語言">
+            <a href="stockrush.html" lang="en">EN</a>
+            <span class="lang-current" aria-current="page">繁</span>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="case wrap">
+    <a class="back-link" href="../zh.html#projects">← 返回作品</a>
+
+    <header class="case-hero">
+      <p class="eyebrow">精選流動產品</p>
+      <h1>StockRush</h1>
+      <p class="summary">
+        iPhone 私人股票日記。交易者記錄買賣；App 用 FIFO 將賣出對應未平倉買入，美元盈虧同筆記保持私人，小組內只顯示百分比排行榜 — 唔使連接券商。已喺 App Store 上架，名為 StockRush（bundle id <code>com.stockbattle.app</code>）。
+      </p>
+      <div class="case-meta">
+        <a class="btn btn-primary" href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>
+        <a class="btn btn-ghost" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <section class="case-section">
+      <h2>截圖</h2>
+      <div class="shot-grid">
+        <figure class="shot phone">
+          <img
+            src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3c/48/48/3c484897-6f8c-a485-a771-034354ba940d/iphone67-01.png/1290x2796bb.jpg"
+            alt="StockRush App Store 截圖 1"
+            loading="lazy"
+          />
+        </figure>
+        <figure class="shot phone">
+          <img
+            src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/04/03/fb/0403fb01-f3cf-f37f-9359-0864d43a779a/iphone67-02.png/1290x2796bb.jpg"
+            alt="StockRush App Store 截圖 2"
+            loading="lazy"
+          />
+        </figure>
+        <figure class="shot phone">
+          <img
+            src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/03/6b/92/036b92eb-01fe-96f9-695e-a77baad5efb4/iphone67-03.png/1290x2796bb.jpg"
+            alt="StockRush App Store 截圖 3"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+      <p style="margin-top:1rem">安裝：<a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>。App 源碼保持私人。公開法律文件：<a href="https://github.com/Jonathan-kmjl/stockrush-legal" target="_blank" rel="noopener">stockrush-legal</a>。</p>
+    </section>
+
+    <section class="case-section">
+      <h2>問題</h2>
+      <p>
+        交易者往往需要一個私人地方記交易、檢視表現，又唔想綁券商帳戶或者暴露全部結餘。小組問責應該只分享百分比指標，唔係美元盈虧。
+      </p>
+    </section>
+
+    <section class="case-section">
+      <h2>方案</h2>
+      <p>
+        用 Expo／React Native（TypeScript）整出 StockRush。五個分頁：Overview、Log、Goals、Board、Settings。登入支援 email/password、iOS 上 Sign in with Apple、可選 Google。日記資料經 Firebase 同步。可選 StockRush Pro：iOS 用 Apple In-App Purchase（年費產品）；非 iOS 路徑經 Cloud Functions 走 Stripe Checkout。
+      </p>
+    </section>
+
+    <section class="case-section">
+      <h2>架構</h2>
+      <div class="arch-box">
+        <p class="arch-title">客戶端 + 後端</p>
+        <ul class="arch-pipe" aria-label="架構流程">
+          <li>iPhone</li>
+          <li class="pipe">→</li>
+          <li>Expo / RN</li>
+          <li class="pipe">→</li>
+          <li>Firebase Auth</li>
+          <li class="pipe">→</li>
+          <li>Firestore</li>
+          <li class="pipe">→</li>
+          <li>Cloud Functions</li>
+        </ul>
+        <ol class="arch-flow" style="margin-top:1rem">
+          <li><strong>Expo iOS app</strong> — 日記 UI、FIFO 對應、權益狀態</li>
+          <li><strong>Firestore</strong> — 交易、目標、小組、只公開百分比統計</li>
+          <li><strong>Cloud Functions</strong> — Apple 收據驗證、Stripe、留存彙總、統計刷新</li>
+          <li><strong>EAS + Fastlane</strong> — 正式版建置同 App Store 素材</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>技術棧</h2>
+      <div class="badges">
+        <span class="badge">TypeScript</span>
+        <span class="badge">Expo ~54</span>
+        <span class="badge">React Native</span>
+        <span class="badge">React Navigation</span>
+        <span class="badge">Firebase Auth</span>
+        <span class="badge">Cloud Firestore</span>
+        <span class="badge">Firebase Cloud Functions</span>
+        <span class="badge">Apple Sign In</span>
+        <span class="badge">Apple IAP (expo-iap)</span>
+        <span class="badge">Stripe</span>
+        <span class="badge">EAS Build</span>
+        <span class="badge">Fastlane</span>
+        <span class="badge">Jest</span>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>主要功能</h2>
+      <ul>
+        <li>私人交易日記（買賣、筆記、標籤、情緒）</li>
+        <li>FIFO 賣出對應未平倉買入批（<code>fifo.ts</code> 連單元測試）</li>
+        <li>概覽統計來自已記錄交易（投入成本、現金盈利、ROI、勝率）</li>
+        <li>個人目標（現金、ROI 或勝率目標）</li>
+        <li>私人小隊，只顯示百分比排行榜，可選證明圖片</li>
+        <li>i18n：英文、繁體中文、簡體中文</li>
+        <li>14 日 soft trial 伺服器端鎖定；試用完未訂閱就出 paywall</li>
+        <li>帳戶刪除 Cloud Function；Firestore + Storage security rules</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>挑戰</h2>
+      <ul>
+        <li>正確 FIFO 對應同可編輯未平倉交易規則，有測試覆蓋</li>
+        <li>試用到期後跨分頁權益閘門，又唔鎖死 Settings／restore</li>
+        <li>Apple IAP 同 Stripe 路徑分開，唔混商店政策</li>
+        <li>試用鎖定 Apple id／email，新帳戶唔可以重置免費試用</li>
+        <li>App Store 上架：私隱政策、條款、EAS 正式建置、Fastlane 截圖</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>成果</h2>
+      <ul>
+        <li>以 StockRush 名義喺 App Store 上架，開發者 Kwok Ming Jonathan Lee</li>
+        <li>列表：<a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">apps.apple.com/us/app/stockrush/id6806779020</a></li>
+        <li>公開法律文件：<a href="https://github.com/Jonathan-kmjl/stockrush-legal" target="_blank" rel="noopener">Jonathan-kmjl/stockrush-legal</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year"></span> Kwok Ming Jonathan Lee</p>
+      <p><a href="../zh.html">返回首頁</a></p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>
