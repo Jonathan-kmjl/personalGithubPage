@@ -1,9 +1,20 @@
 :root {
   --ink: #0f172a;
-  --ink-soft: #1e3a5f;
-  --muted: #475569;
+  --ink-soft: #1e293b;
+  --muted: #334155;
   --paper: #f3f6fb;
   --paper-2: #ffffff;
+  --glass: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(239, 246, 255, 0.68) 55%,
+    rgba(224, 242, 254, 0.62) 100%
+  );
+  --glass-solid: rgba(239, 246, 255, 0.7);
+  --glass-border: rgba(56, 189, 248, 0.35);
+  --glass-shadow:
+    0 10px 28px rgba(37, 99, 235, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.45) inset;
   --leaf: #2563eb;
   --leaf-deep: #1d4ed8;
   --accent: #3b82f6;
@@ -16,16 +27,14 @@
   --max: 1100px;
   --glow: 0 10px 30px rgba(37, 99, 235, 0.14);
   --badge: #eff6ff;
-  /* hero art — tune these (url must NOT live in a custom prop — relative urls break on GH Pages) */
-  --bg-art-opacity: 0.62;
-  --bg-art-brightness: 1.15;
-  --bg-art-saturate: 1.2;
-  --bg-art-contrast: 1.08;
-  --bg-art-scale: 1.08;
-  --bg-art-position: center 42%;
-  --bg-art-wash-top: 0.12;
-  --bg-art-wash-mid: 0.38;
-  --bg-art-fade-end: 88%;
+  /* fixed wallpaper — keep url() on the property, not in a custom prop */
+  --bg-art-opacity: 0.7;
+  --bg-art-brightness: 0.88;
+  --bg-art-saturate: 1.05;
+  --bg-art-contrast: 1.04;
+  --bg-art-scale: 1.04;
+  --bg-art-position: center center;
+  --bg-veil: rgba(248, 250, 252, 0.58);
 }
 
 *,
@@ -44,12 +53,46 @@ body {
   font-family: var(--font-body);
   font-size: 1.05rem;
   line-height: 1.6;
-  background:
-    radial-gradient(1100px 560px at 8% -8%, rgba(37, 99, 235, 0.14), transparent 58%),
-    radial-gradient(900px 520px at 100% 0%, rgba(59, 130, 246, 0.1), transparent 55%),
-    radial-gradient(800px 400px at 50% 30%, rgba(14, 165, 233, 0.06), transparent 60%),
-    var(--paper);
+  background: transparent;
   min-height: 100vh;
+  position: relative;
+}
+
+/* Site-wide fixed wallpaper (home + product case studies) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url("../assets/hero-bg.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: var(--bg-art-position);
+  transform: scale(var(--bg-art-scale));
+  transform-origin: center;
+  filter:
+    brightness(var(--bg-art-brightness))
+    saturate(var(--bg-art-saturate))
+    contrast(var(--bg-art-contrast));
+  opacity: var(--bg-art-opacity);
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  /* even veil — dark wallpaper must not bury slate ink */
+  background: var(--bg-veil);
+  pointer-events: none;
+}
+
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 img {
@@ -76,10 +119,14 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(226, 232, 240, 0.72);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(239, 246, 255, 0.62) 100%
+  );
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22);
 }
 
 .nav {
@@ -187,57 +234,20 @@ html[lang="zh-Hant"] .brand-tag {
 
 .hero {
   position: relative;
-  isolation: isolate;
-  overflow: clip;
   padding: clamp(2.2rem, 6vw, 3.8rem) 0 clamp(1.5rem, 4vw, 2.5rem);
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background-image: url("../assets/hero-bg.jpg");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: var(--bg-art-position);
-  transform: scale(var(--bg-art-scale));
-  transform-origin: center;
-  filter:
-    brightness(var(--bg-art-brightness))
-    saturate(var(--bg-art-saturate))
-    contrast(var(--bg-art-contrast));
-  opacity: var(--bg-art-opacity);
-  pointer-events: none;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    180deg,
-    rgba(239, 246, 255, var(--bg-art-wash-top)) 0%,
-    rgba(219, 234, 254, 0.35) 28%,
-    rgba(243, 246, 251, var(--bg-art-wash-mid)) 58%,
-    var(--paper) var(--bg-art-fade-end)
-  );
-  pointer-events: none;
 }
 
 @media (max-width: 699px) {
   :root {
-    --bg-art-opacity: 0.4;
-    --bg-art-wash-top: 0.35;
-    --bg-art-wash-mid: 0.62;
-    --bg-art-scale: 1.2;
-    --bg-art-position: center 30%;
+    --bg-art-opacity: 0.55;
+    --bg-art-scale: 1.12;
+    --bg-art-position: center 40%;
+    --bg-veil: rgba(248, 250, 252, 0.66);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero::before {
+  body::before {
     transform: none;
   }
 }
@@ -308,9 +318,9 @@ html[lang="zh-Hant"] .brand-tag {
 
 .tagline {
   margin: 0.35rem 0 0;
-  color: #334155;
+  color: #0f172a;
   font-size: 0.92rem;
-  font-weight: 560;
+  font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1.45;
   max-width: 36rem;
@@ -319,8 +329,9 @@ html[lang="zh-Hant"] .brand-tag {
 .lead {
   margin: 0 0 0.85rem;
   max-width: 34rem;
-  color: #334155;
+  color: #0f172a;
   font-size: 1.02rem;
+  font-weight: 500;
 }
 
 .hero-proof {
@@ -393,9 +404,10 @@ html[lang="zh-Hant"] .brand-tag {
 .hero-note {
   margin: 0 0 1.25rem;
   max-width: 34rem;
-  color: var(--muted);
+  color: #1e293b;
   font-size: 0.9rem;
   line-height: 1.5;
+  font-weight: 500;
 }
 
 html[lang="zh-Hant"] body {
@@ -475,11 +487,13 @@ html[lang="zh-Hant"] .section-head p {
   position: relative;
   display: grid;
   gap: 0;
-  background: var(--paper-2);
-  border: 1px solid rgba(37, 99, 235, 0.14);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+  box-shadow: var(--glass-shadow);
   transition:
     transform 0.28s ease,
     box-shadow 0.28s ease,
@@ -514,8 +528,10 @@ html[lang="zh-Hant"] .section-head p {
 
 .feature-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(37, 99, 235, 0.28);
-  box-shadow: var(--glow);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow:
+    0 14px 34px rgba(37, 99, 235, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset;
 }
 
 .feature-card:hover::before {
@@ -587,7 +603,7 @@ html[lang="zh-Hant"] .section-head p {
 
 .feature-card-body p {
   margin: 0 0 0.45rem;
-  color: var(--ink-soft);
+  color: #1e293b;
   font-size: 0.88rem;
   line-height: 1.45;
 }
@@ -627,12 +643,14 @@ html[lang="zh-Hant"] .section-head p {
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 3.5vw, 2.4rem);
   letter-spacing: -0.02em;
+  color: #0f172a;
 }
 
 .section-head p {
   margin: 0;
   max-width: 28rem;
-  color: var(--muted);
+  color: #1e293b;
+  font-weight: 500;
 }
 
 .project-list {
@@ -790,7 +808,7 @@ html[lang="zh-Hant"] .section-head p {
   list-style: none;
   display: grid;
   gap: 0.45rem;
-  color: var(--ink-soft);
+  color: #0f172a;
   font-size: 0.95rem;
 }
 
@@ -812,9 +830,12 @@ html[lang="zh-Hant"] .section-head p {
 
 .skill-group {
   padding: 1.05rem 1.15rem 1.2rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
-  background: var(--paper-2);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--glass-shadow);
 }
 
 .skill-group h3 {
@@ -878,8 +899,16 @@ html[lang="zh-Hant"] .section-head p {
 .about-text {
   margin: 0;
   max-width: 36rem;
-  color: var(--ink-soft);
+  color: #0f172a;
   font-size: 1.02rem;
+  font-weight: 500;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
 }
 
 .path-rail {
@@ -917,10 +946,12 @@ html[lang="zh-Hant"] .section-head p {
   display: grid;
   gap: 0.75rem;
   padding: 1.35rem 1.4rem;
-  background: var(--paper-2);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: var(--glass-shadow);
 }
 
 .contact-block h2 {
@@ -974,12 +1005,25 @@ html[lang="zh-Hant"] .section-head p {
   display: inline-flex;
   margin-bottom: 1.5rem;
   text-decoration: none;
-  color: var(--muted);
+  color: #1e293b;
   font-size: 0.92rem;
+  font-weight: 600;
 }
 
 .back-link:hover {
   color: var(--leaf);
+}
+
+.case-hero,
+.case-section {
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 0.85rem;
+  border-radius: var(--radius);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
 }
 
 .case-hero h1 {
@@ -987,35 +1031,33 @@ html[lang="zh-Hant"] .section-head p {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4.5vw, 3rem);
   letter-spacing: -0.02em;
+  color: #0f172a;
 }
 
 .case-hero .summary {
   max-width: 46rem;
-  color: var(--ink-soft);
+  color: #1e293b;
   margin: 0 0 1.25rem;
+  font-weight: 500;
 }
 
 .case-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 2rem;
-}
-
-.case-section {
-  padding: 1.75rem 0;
-  border-top: 1px solid var(--line);
+  margin-bottom: 0.5rem;
 }
 
 .case-section h2 {
   margin: 0 0 0.75rem;
   font-family: var(--font-display);
   font-size: 1.35rem;
+  color: #0f172a;
 }
 
 .case-section p,
 .case-section li {
-  color: var(--ink-soft);
+  color: #1e293b;
 }
 
 .case-section ul {
@@ -1027,9 +1069,12 @@ html[lang="zh-Hant"] .section-head p {
 
 .arch-box {
   padding: 1.1rem 1.2rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
-  background: var(--paper-2);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--glass-shadow);
 }
 
 .arch-title {
