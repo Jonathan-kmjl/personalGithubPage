@@ -75,7 +75,7 @@
           </div>
         </div>
 
-        <aside class="featured-stack" aria-label="精選作品">
+        <aside class="featured-stack" id="projects" aria-label="精選作品">
           <p class="featured-label">精選作品</p>
 
           <article class="feature-card">
@@ -116,102 +116,6 @@
             </div>
           </article>
         </aside>
-      </div>
-    </section>
-
-    <section class="section section-tight" id="projects">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>精選作品</h2>
-          <p>兩個正式出街產品。Live demo 最準 — 自己撳入去試。</p>
-        </div>
-
-        <div class="project-list">
-          <article class="showcase reveal">
-            <div class="showcase-media showcase-media-mark">
-              <img
-                src="assets/treehole-mark.png"
-                alt="Secret Treehole 樹標誌"
-                width="450"
-                height="555"
-                loading="lazy"
-              />
-            </div>
-            <div class="showcase-body">
-              <p class="showcase-kicker">AI 產品</p>
-              <h3>Secret Treehole</h3>
-              <p class="showcase-desc">
-                正式上線嘅 AI counselling web app。Gemini chat、多模式 prompt、Firestore memory、Stripe 收費。
-              </p>
-              <div class="badges">
-                <span class="badge">Google Gemini</span>
-                <span class="badge">Prompt engineering</span>
-                <span class="badge">Conversation memory</span>
-                <span class="badge">React 19</span>
-                <span class="badge">Express</span>
-                <span class="badge">Cloud Run</span>
-              </div>
-              <div class="cta-row showcase-actions">
-                <a class="btn btn-primary" href="https://secret-treehole.com/" target="_blank" rel="noopener">即刻試</a>
-                <a class="btn btn-ghost" href="projects/secret-treehole.html">案例詳情</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="showcase reveal">
-            <div class="showcase-media showcase-media-logo">
-              <img
-                src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/22/5a/d3/225ad3a4-2940-1c27-1481-7e0b76acf2b6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
-                alt="StockRush app icon"
-                width="512"
-                height="512"
-                loading="lazy"
-              />
-            </div>
-            <div class="showcase-body">
-              <p class="showcase-kicker">手機產品</p>
-              <h3>StockRush</h3>
-              <p class="showcase-desc">
-                已上 App Store 嘅交易日記 app。Expo / React Native、Firebase、Cloud Functions、Apple IAP。
-              </p>
-              <div class="badges">
-                <span class="badge">Expo</span>
-                <span class="badge">React Native</span>
-                <span class="badge">TypeScript</span>
-                <span class="badge">Firebase</span>
-                <span class="badge">Cloud Functions</span>
-                <span class="badge">Apple IAP</span>
-              </div>
-              <div class="cta-row showcase-actions">
-                <a class="btn btn-primary" href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>
-                <a class="btn btn-ghost" href="projects/stockrush.html">案例詳情</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-tight" id="architecture">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>架構</h2>
-          <p>Secret Treehole 正式上線路徑 — 嚟自 live stack。</p>
-        </div>
-        <div class="arch-box reveal arch-animate">
-          <p class="arch-title">Request path</p>
-          <ul class="arch-pipe" aria-label="架構流程">
-            <li>User</li>
-            <li class="pipe" aria-hidden="true">→</li>
-            <li>React / Vite</li>
-            <li class="pipe" aria-hidden="true">→</li>
-            <li>Express API</li>
-            <li class="pipe" aria-hidden="true">→</li>
-            <li>Google Gemini</li>
-            <li class="pipe" aria-hidden="true">→</li>
-            <li>Firestore</li>
-          </ul>
-        </div>
       </div>
     </section>
 
@@ -263,8 +167,6 @@
               <span>Expo</span>
               <span>React Native</span>
               <span>Vite</span>
-              <span>Tailwind CSS</span>
-              <span>Flutter</span>
             </div>
           </div>
           <div class="skill-group">
@@ -275,8 +177,6 @@
               <span>Firebase Auth</span>
               <span>Cloud Firestore</span>
               <span>Cloud Functions</span>
-              <span>Firebase Admin</span>
-              <span>Python</span>
             </div>
           </div>
           <div class="skill-group">
@@ -296,7 +196,6 @@
               <span>Cloud Run</span>
               <span>Docker</span>
               <span>Firebase Hosting</span>
-              <span>GitHub Actions</span>
               <span>EAS Build</span>
               <span>Stripe</span>
               <span>Apple IAP</span>
@@ -313,8 +212,15 @@
             <h2>關於</h2>
           </div>
           <p class="about-text">
-            獨立 AI application developer，由 prompt 架構、backend API，到 cloud 部署同 mobile app，一條龍自己設計、整、上線。喺香港。
+            AI application developer，背景嚟自科學、醫療同商業營運。呢啲經驗帶嚟務實解難方式，而家用嚟整 AI 產品、mobile app 同 workflow automation。呢度展示嘅全部都係自己設計、開發、部署嘅可用產品 — 香港。
           </p>
+          <ol class="path-rail" aria-label="背景路徑">
+            <li>科學</li>
+            <li>醫療</li>
+            <li>商業</li>
+            <li>Software</li>
+            <li>AI Applications</li>
+          </ol>
         </div>
         <aside class="contact-block" id="contact">
           <h2>一齊整啲有用嘅嘢啦。</h2>

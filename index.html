@@ -75,7 +75,7 @@
           </div>
         </div>
 
-        <aside class="featured-stack" aria-label="Featured projects">
+        <aside class="featured-stack" id="projects" aria-label="Featured projects">
           <p class="featured-label">Featured projects</p>
 
           <article class="feature-card">
@@ -116,102 +116,6 @@
             </div>
           </article>
         </aside>
-      </div>
-    </section>
-
-    <section class="section section-tight" id="projects">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Featured projects</h2>
-          <p>Two production products. Live demos beat screenshots — try the builds.</p>
-        </div>
-
-        <div class="project-list">
-          <article class="showcase reveal">
-            <div class="showcase-media showcase-media-mark">
-              <img
-                src="assets/treehole-mark.png"
-                alt="Secret Treehole tree logo"
-                width="450"
-                height="555"
-                loading="lazy"
-              />
-            </div>
-            <div class="showcase-body">
-              <p class="showcase-kicker">AI product</p>
-              <h3>Secret Treehole</h3>
-              <p class="showcase-desc">
-                Production AI counselling web app. Gemini chat, multi-mode prompts, Firestore memory, Stripe billing.
-              </p>
-              <div class="badges">
-                <span class="badge">Google Gemini</span>
-                <span class="badge">Prompt engineering</span>
-                <span class="badge">Conversation memory</span>
-                <span class="badge">React 19</span>
-                <span class="badge">Express</span>
-                <span class="badge">Cloud Run</span>
-              </div>
-              <div class="cta-row showcase-actions">
-                <a class="btn btn-primary" href="https://secret-treehole.com/" target="_blank" rel="noopener">Live Demo</a>
-                <a class="btn btn-ghost" href="projects/secret-treehole.html">Case study</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="showcase reveal">
-            <div class="showcase-media showcase-media-logo">
-              <img
-                src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/22/5a/d3/225ad3a4-2940-1c27-1481-7e0b76acf2b6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
-                alt="StockRush app icon"
-                width="512"
-                height="512"
-                loading="lazy"
-              />
-            </div>
-            <div class="showcase-body">
-              <p class="showcase-kicker">Mobile product</p>
-              <h3>StockRush</h3>
-              <p class="showcase-desc">
-                App Store trading diary. Expo / React Native, Firebase, Cloud Functions, Apple IAP.
-              </p>
-              <div class="badges">
-                <span class="badge">Expo</span>
-                <span class="badge">React Native</span>
-                <span class="badge">TypeScript</span>
-                <span class="badge">Firebase</span>
-                <span class="badge">Cloud Functions</span>
-                <span class="badge">Apple IAP</span>
-              </div>
-              <div class="cta-row showcase-actions">
-                <a class="btn btn-primary" href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>
-                <a class="btn btn-ghost" href="projects/stockrush.html">Case study</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-tight" id="architecture">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Architecture</h2>
-          <p>Secret Treehole production path — verified from the live stack.</p>
-        </div>
-        <div class="arch-box reveal arch-animate">
-          <p class="arch-title">Request path</p>
-          <ul class="arch-pipe" aria-label="Architecture flow">
-            <li>User</li>
-            <li class="pipe" aria-hidden="true">→</li>
-            <li>React / Vite</li>
-            <li class="pipe" aria-hidden="true">→</li>
-            <li>Express API</li>
-            <li class="pipe" aria-hidden="true">→</li>
-            <li>Google Gemini</li>
-            <li class="pipe" aria-hidden="true">→</li>
-            <li>Firestore</li>
-          </ul>
-        </div>
       </div>
     </section>
 
@@ -263,8 +167,6 @@
               <span>Expo</span>
               <span>React Native</span>
               <span>Vite</span>
-              <span>Tailwind CSS</span>
-              <span>Flutter</span>
             </div>
           </div>
           <div class="skill-group">
@@ -275,8 +177,6 @@
               <span>Firebase Auth</span>
               <span>Cloud Firestore</span>
               <span>Cloud Functions</span>
-              <span>Firebase Admin</span>
-              <span>Python</span>
             </div>
           </div>
           <div class="skill-group">
@@ -296,7 +196,6 @@
               <span>Cloud Run</span>
               <span>Docker</span>
               <span>Firebase Hosting</span>
-              <span>GitHub Actions</span>
               <span>EAS Build</span>
               <span>Stripe</span>
               <span>Apple IAP</span>
@@ -313,8 +212,15 @@
             <h2>About</h2>
           </div>
           <p class="about-text">
-            Independent AI application developer who designs, builds, and deploys production AI products end-to-end — from prompt architecture and backend APIs to cloud deploy and mobile apps. Based in Hong Kong.
+            AI application developer with a background in science, healthcare, and commercial operations. That experience shapes a practical, problem-solving approach to AI products, mobile apps, and workflow automation. Everything here was independently designed, built, and deployed as working applications — Hong Kong.
           </p>
+          <ol class="path-rail" aria-label="Background path">
+            <li>Science</li>
+            <li>Healthcare</li>
+            <li>Commercial</li>
+            <li>Software</li>
+            <li>AI Applications</li>
+          </ol>
         </div>
         <aside class="contact-block" id="contact">
           <h2>Let’s build something useful.</h2>
