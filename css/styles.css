@@ -76,9 +76,10 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 20;
+  background: rgba(226, 232, 240, 0.72);
   backdrop-filter: blur(14px);
-  background: rgba(243, 246, 251, 0.82);
-  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .nav {
@@ -103,13 +104,16 @@ a:hover {
   line-height: 1.15;
 }
 
-.brand-name,
-.brand-sep,
-.brand-tag {
-  color: #000;
+.brand-first {
+  color: #0f172a;
+}
+
+.brand-last {
+  color: #2563eb;
 }
 
 .brand-sep {
+  color: rgba(15, 23, 42, 0.35);
   font-weight: 500;
 }
 
@@ -118,12 +122,19 @@ a:hover {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: #0f172a;
 }
 
-.brand:hover .brand-name,
-.brand:hover .brand-sep,
+.brand:hover .brand-first {
+  color: #2563eb;
+}
+
+.brand:hover .brand-last {
+  color: #1d4ed8;
+}
+
 .brand:hover .brand-tag {
-  color: #000;
+  color: #2563eb;
 }
 
 html[lang="zh-Hant"] .brand-tag {
@@ -281,11 +292,11 @@ html[lang="zh-Hant"] .brand-tag {
 }
 
 .hero .name-first {
-  color: var(--ink);
+  color: #0f172a;
 }
 
 .hero .name-last {
-  color: var(--leaf-deep);
+  color: #2563eb;
 }
 
 .role {
