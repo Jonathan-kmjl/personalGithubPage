@@ -22,6 +22,8 @@ Keep existing `app-ads.txt` in that repo if AdMob still needs it — merge rathe
 
 ## Contents
 
-- Homepage: AI-first hero, tech strip, two project cards, AI expertise, skills, contact
-- Case studies under `projects/` (Secret Treehole, StockRush only)
+- Homepage EN (`index.html`) + Traditional Chinese / Cantonese (`zh.html`)
+- Two public project cards; notes 10+ personal projects over 3 years without naming private work
+- Case studies under `projects/` (Secret Treehole, StockRush only; English)
+- Other private repos inform skills only — no extra project cards or private product details
 - Facts sourced from private GitHub repos + live/App Store listings — no invented metrics

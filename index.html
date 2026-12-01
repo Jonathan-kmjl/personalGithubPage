@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kwok Ming Jonathan Lee — AI Application Developer</title>
   <meta name="description" content="AI Application Developer portfolio: Secret Treehole (Google Gemini) and StockRush (Expo + Firebase). Hong Kong." />
+  <link rel="alternate" hreflang="en" href="index.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -20,6 +22,10 @@
           <li><a href="#ai">AI</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li class="lang-switch" aria-label="Language">
+            <span class="lang-current" aria-current="page">EN</span>
+            <a href="zh.html" lang="zh-Hant">繁</a>
+          </li>
         </ul>
       </nav>
     </div>
@@ -47,6 +53,15 @@
 
           <p class="lead">
             Production AI apps with Google Gemini, prompt systems, Firebase, and Expo. Shipped Secret Treehole and StockRush solo.
+          </p>
+
+          <p class="hero-proof">
+            <span class="hero-proof-label">Built and shipped</span>
+            Secret Treehole · StockRush · AI voice / SMS agents
+          </p>
+
+          <p class="hero-note">
+            10+ personal projects in the past 3 years (mostly private / personal use). This site highlights the two public production launches.
           </p>
 
           <div class="cta-row">
@@ -82,17 +97,17 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Projects</h2>
-          <p>Shipped products. App source stays private — try the live builds.</p>
+          <p>Two production products shown here. 10+ personal builds over 3 years stay private — try the live demos.</p>
         </div>
 
         <div class="project-list">
           <article class="showcase reveal">
-            <div class="showcase-media">
+            <div class="showcase-media showcase-media-mark">
               <img
-                src="https://secret-treehole.com/landing-forest.webp"
-                alt="Secret Treehole landing"
-                width="1200"
-                height="750"
+                src="assets/treehole-mark.png"
+                alt="Secret Treehole tree logo"
+                width="450"
+                height="555"
                 loading="lazy"
               />
             </div>
@@ -100,7 +115,7 @@
               <p class="showcase-kicker">AI product</p>
               <h3>Secret Treehole</h3>
               <p class="showcase-desc">
-                Workplace AI sanctuary. Gemini chat, multi-mode prompts, Firestore memory, Stripe billing. Live in production.
+                Production AI counselling web app. Gemini chat, multi-mode prompts, Firestore memory, Stripe billing.
               </p>
               <div class="badges">
                 <span class="badge">Google Gemini</span>
@@ -118,12 +133,12 @@
           </article>
 
           <article class="showcase reveal">
-            <div class="showcase-media showcase-media-phone">
+            <div class="showcase-media showcase-media-logo">
               <img
-                src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3c/48/48/3c484897-6f8c-a485-a771-034354ba940d/iphone67-01.png/1290x2796bb.jpg"
-                alt="StockRush App Store screenshot"
-                width="645"
-                height="1398"
+                src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/22/5a/d3/225ad3a4-2940-1c27-1481-7e0b76acf2b6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+                alt="StockRush app icon"
+                width="512"
+                height="512"
                 loading="lazy"
               />
             </div>
@@ -131,7 +146,7 @@
               <p class="showcase-kicker">Mobile product</p>
               <h3>StockRush</h3>
               <p class="showcase-desc">
-                App Store trading diary. Expo / React Native, Firebase, Cloud Functions, Apple IAP. FIFO matching and private squads.
+                App Store trading diary. Expo / React Native, Firebase, Cloud Functions, Apple IAP.
               </p>
               <div class="badges">
                 <span class="badge">Expo</span>
@@ -155,18 +170,32 @@
       <div class="wrap">
         <div class="section-head">
           <h2>AI expertise</h2>
-          <p>What I actually build — not “I use ChatGPT”.</p>
+          <p>Concrete skills from shipped Gemini apps and voice / SMS agent prototypes — not “I use ChatGPT”.</p>
         </div>
-        <ul class="ai-checks reveal">
-          <li>LLM application development (Google Gemini API)</li>
-          <li>Prompt engineering &amp; multi-mode conversational design</li>
-          <li>Conversation memory in Firestore + server-side orchestration</li>
-          <li>Streaming chat UX (SSE)</li>
-          <li>AI voice / SMS agent prototypes (Twilio · Telnyx · Cloud Run)</li>
-          <li>Cloud deploy for AI backends (Docker · Cloud Run · Firebase Hosting)</li>
-          <li>MCP / AI-assisted development workflows</li>
-          <li>Mobile products with cloud backends (Expo + Firebase)</li>
-        </ul>
+        <div class="skill-cloud reveal" aria-label="AI expertise">
+          <span>Prompt Engineering</span>
+          <span>Conversation Design</span>
+          <span>LLM Integration</span>
+          <span>Google Gemini API</span>
+          <span>Streaming Chat (SSE)</span>
+          <span>Conversation Memory</span>
+          <span>Server-side Orchestration</span>
+          <span>Firebase Auth</span>
+          <span>Cloud Firestore</span>
+          <span>Firebase Admin</span>
+          <span>API Design</span>
+          <span>Express</span>
+          <span>React</span>
+          <span>Expo</span>
+          <span>React Native</span>
+          <span>Cloud Run</span>
+          <span>Docker</span>
+          <span>Firebase Hosting</span>
+          <span>Twilio</span>
+          <span>Telnyx</span>
+          <span>WebSockets</span>
+          <span>MCP</span>
+        </div>
       </div>
     </section>
 
@@ -174,35 +203,41 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Skills</h2>
-          <p>Verified from shipped apps and private builds. No unverified stack names.</p>
+          <p>Verified from shipped apps and private builds only.</p>
         </div>
         <div class="skill-cloud reveal" aria-label="Skills">
-          <span>Google Gemini API</span>
-          <span>Prompt Engineering</span>
-          <span>Conversational AI</span>
           <span>TypeScript</span>
           <span>JavaScript</span>
           <span>Python</span>
+          <span>Node.js</span>
           <span>React</span>
           <span>Vite</span>
-          <span>Node.js</span>
+          <span>React Router</span>
+          <span>Tailwind CSS</span>
           <span>Express</span>
           <span>Expo</span>
           <span>React Native</span>
+          <span>React Navigation</span>
+          <span>Flutter</span>
+          <span>Dart</span>
+          <span>Kotlin</span>
           <span>Firebase Auth</span>
           <span>Cloud Firestore</span>
           <span>Cloud Functions</span>
+          <span>Firebase Hosting</span>
+          <span>Firebase Admin</span>
           <span>Cloud Run</span>
           <span>Docker</span>
           <span>GitHub Actions</span>
+          <span>EAS Build</span>
           <span>Stripe</span>
           <span>Apple IAP</span>
+          <span>Apple Sign In</span>
           <span>Twilio</span>
-          <span>MCP</span>
-          <span>Kotlin</span>
-          <span>Flutter</span>
+          <span>Telnyx</span>
           <span>Jest</span>
           <span>Git</span>
+          <span>MCP</span>
         </div>
       </div>
     </section>
@@ -214,26 +249,16 @@
             <h2>About</h2>
           </div>
           <p class="about-text">
-            Healthcare and commercial background with a science foundation. Now focused on AI application development and full-stack product shipping in Hong Kong.
+            Science-trained builder turned AI application developer. Shipping production products with Gemini, React, Firebase, and mobile stacks in Hong Kong.
           </p>
         </div>
         <aside class="contact-block" id="contact">
-          <h2>Contact</h2>
-          <div class="contact-item">
-            <span>Email</span>
-            <a href="mailto:jonathan22222001428337@gmail.com">jonathan22222001428337@gmail.com</a>
-          </div>
-          <div class="contact-item">
-            <span>Phone</span>
-            <a href="tel:+85295553993">95553993</a>
-          </div>
-          <div class="contact-item">
-            <span>GitHub</span>
-            <a href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">github.com/Jonathan-kmjl</a>
-          </div>
-          <div class="contact-item">
-            <span>Location</span>
-            <p>Tsuen Wan, Hong Kong</p>
+          <h2>Let’s build something useful.</h2>
+          <p class="contact-lede">Open to AI Application Developer roles · Hong Kong</p>
+          <div class="cta-row contact-actions">
+            <a class="btn btn-primary" href="mailto:jonathan22222001428337@gmail.com">Email</a>
+            <a class="btn btn-ghost" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-ghost" href="tel:+85295553993">Phone</a>
           </div>
         </aside>
       </div>
