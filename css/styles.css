@@ -103,12 +103,13 @@ a:hover {
   line-height: 1.15;
 }
 
-.brand-name {
-  color: var(--leaf-deep);
+.brand-name,
+.brand-sep,
+.brand-tag {
+  color: #000;
 }
 
 .brand-sep {
-  color: rgba(37, 99, 235, 0.4);
   font-weight: 500;
 }
 
@@ -117,15 +118,12 @@ a:hover {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
 }
 
-.brand:hover .brand-name {
-  color: var(--accent);
-}
-
+.brand:hover .brand-name,
+.brand:hover .brand-sep,
 .brand:hover .brand-tag {
-  color: var(--leaf);
+  color: #000;
 }
 
 html[lang="zh-Hant"] .brand-tag {
