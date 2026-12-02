@@ -1,7 +1,7 @@
 :root {
   --ink: #0f172a;
-  --ink-soft: #1e293b;
-  --muted: #334155;
+  --ink-soft: #1f2937;
+  --muted: #374151;
   --paper: #f3f6fb;
   --paper-2: #ffffff;
   --glass: linear-gradient(
@@ -50,7 +50,7 @@ html {
 
 body {
   margin: 0;
-  color: var(--ink);
+  color: var(--ink-soft);
   font-family: var(--font-body);
   font-size: 1.05rem;
   line-height: 1.6;
@@ -337,21 +337,21 @@ html[lang="zh-Hant"] .brand-tag {
 
 .tagline {
   margin: 0 0 0.4rem;
-  color: #0f172a;
-  font-size: 1rem;
+  color: #111827;
+  font-size: 1.0625rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  line-height: 1.4;
+  line-height: 1.5;
   max-width: 34rem;
 }
 
 .lead {
   margin: 0 0 0.55rem;
   max-width: 34rem;
-  color: #0f172a;
+  color: #111827;
   font-size: 1.02rem;
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .hero-proof {
@@ -698,20 +698,20 @@ html[lang="zh-Hant"] .skill-group h3 {
 
 .feature-pills .badge {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 500;
   padding: 0.16rem 0.5rem;
   border-radius: 999px;
   background: #fff;
   border: 1px solid rgba(15, 23, 42, 0.12);
-  color: #334155;
+  color: #1f2937;
 }
 
 .feature-card-body p {
   margin: 0 0 0.45rem;
-  color: #1e293b;
-  font-size: 0.88rem;
-  line-height: 1.45;
+  color: #1f2937;
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 
 .feature-card-body .feature-evidence {
@@ -764,8 +764,9 @@ html[lang="zh-Hant"] .skill-group h3 {
 .section-head p {
   margin: 0;
   max-width: 28rem;
-  color: #1e293b;
+  color: #1f2937;
   font-weight: 500;
+  font-size: 1.0625rem;
 }
 
 .project-list {
@@ -1021,8 +1022,8 @@ aside.key-box,
 .about-text {
   margin: 0;
   max-width: 36rem;
-  color: #0f172a;
-  font-size: 1.02rem;
+  color: #111827;
+  font-size: 1.125rem;
   font-weight: 500;
   padding: 0.95rem 1.05rem;
   border-radius: var(--radius);
@@ -1299,7 +1300,7 @@ aside.key-box li::before {
 
 .case-section p,
 .case-section li {
-  color: #1e293b;
+  color: #1f2937;
   max-width: 46rem;
 }
 
