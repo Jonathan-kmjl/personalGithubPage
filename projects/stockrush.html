@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>StockRush — Project Case Study</title>
-  <meta name="description" content="Case study: StockRush — gamified investing learning platform for beginners. Goal tracking, decision journaling, competition groups · Expo, Firebase, Apple IAP by Kwok Ming Jonathan Lee." />
+  <meta name="description" content="Case study: StockRush — investing journal, group accountability, goals, and percent-only competition. Expo, Firestore, Apple IAP by Kwok Ming Jonathan Lee." />
   <link rel="alternate" hreflang="en" href="stockrush.html" />
   <link rel="alternate" hreflang="zh-Hant" href="stockrush-zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,38 +37,169 @@
     <header class="case-hero">
       <p class="eyebrow">Recently launched · iOS</p>
       <h1>StockRush</h1>
-      <p class="summary">
-        A gamified investing learning platform for beginners. Goal tracking, friend competition groups, and decision journaling help users build investing discipline, stay motivated to learn, and review their growth over time. Solo from product through UI, backend, and App Store (bundle id <code>com.stockbattle.app</code>).
-      </p>
+      <p class="summary">An investing-habit system centred on journal, group accountability, goals, and percent-only competition.</p>
+      <dl class="case-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>Solo Builder</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>Expo · Firestore · Apple IAP</dd>
+        </div>
+      </dl>
       <div class="case-meta">
         <a class="btn btn-primary" href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>
         <a class="btn btn-ghost" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub profile</a>
       </div>
     </header>
 
+    <aside class="key-box" aria-label="Key design decisions">
+      <p class="arch-title">3 key design decisions</p>
+      <ul>
+        <li>Percent-only public stats, never dollar P&amp;L</li>
+        <li>Group competitions settle by period, not by lifetime P&amp;L</li>
+        <li>No broker API. Record and accountability, not execution.</li>
+      </ul>
+    </aside>
+
     <section class="case-section">
-      <h2>Architecture</h2>
+      <h2>Problem</h2>
+      <p>Broker apps are good at executing a trade. They are weak at ongoing investing discipline.</p>
+      <p>Beginners need more than a ledger. They need a workflow that combines:</p>
+      <div class="skill-cloud" aria-label="Workflow">
+        <span>Decision journal</span>
+        <span>Goal tracking</span>
+        <span>Peer accountability</span>
+        <span>Group competition</span>
+      </div>
+      <p>So the investing journal, goal tracking, group competition, and peer accountability sit in one workflow — not another broker UI.</p>
+      <p>StockRush does not execute trades. It records decisions, builds accountability, and keeps discipline through group competition.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Architecture Overview</h2>
       <div class="arch-box">
-        <p class="arch-title">System flow</p>
-        <ul class="arch-pipe" aria-label="Architecture flow">
-          <li>iPhone</li>
-          <li class="pipe" aria-hidden="true">↓</li>
-          <li>Expo / RN</li>
-          <li class="pipe" aria-hidden="true">↓</li>
-          <li>Firebase Auth</li>
-          <li class="pipe" aria-hidden="true">↓</li>
-          <li>Firestore</li>
-          <li class="pipe" aria-hidden="true">↓</li>
-          <li>Cloud Functions</li>
-          <li class="pipe" aria-hidden="true">↓</li>
-          <li>Apple IAP</li>
+        <div class="flow" aria-label="Architecture flow">
+          <p class="flow-box">User</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <div class="flow-branch flow-branch-5">
+            <div class="flow-rail" aria-hidden="true"></div>
+            <ul class="flow-tools flow-tools-5">
+              <li>Overview</li>
+              <li>Log</li>
+              <li>Goals</li>
+              <li>Groups</li>
+              <li>Competition</li>
+            </ul>
+          </div>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">Expo / RN</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">Firestore</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">Cloud Functions</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">Apple IAP</p>
+        </div>
+        <p class="arch-title">Data flow</p>
+        <ul class="arch-flow">
+          <li>Overview, Log, Goals, Groups, and Competition each collect structured records</li>
+          <li>Expo app writes to Firestore and applies FIFO matching locally</li>
+          <li>Cloud Functions verify receipts, pin trials, and refresh group stats</li>
+          <li>Competition publishes percent-only ranks, not dollar P&amp;L</li>
+          <li>A group admin can open a competition window (for example one month)</li>
+          <li>When the window ends, ranks come from trades inside that period only</li>
         </ul>
-        <ol class="arch-flow" style="margin-top:1rem">
-          <li><strong>Expo iOS app</strong> — decision journal, goal tracking, competition-group UI; FIFO cost matching and subscription entitlement management</li>
-          <li><strong>Firestore</strong> — decision records, investing goals, competition groups; percent-only public stats</li>
-          <li><strong>Cloud Functions</strong> — Apple receipt verify, Stripe, usage rollup, stats refresh</li>
-          <li><strong>EAS + Fastlane</strong> — production builds and App Store publishing assets</li>
-        </ol>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Key engineering decisions</h2>
+      <div class="decide-grid">
+        <article class="decide-card">
+          <h3>Why percent-only leaderboards?</h3>
+          <p><span class="decide-k">Choice</span> Public stats as percent, never dollars</p>
+          <p><span class="decide-k">Reason</span> Dollar P&amp;L leaks bankroll size and keeps beginners off the board.</p>
+          <p><span class="decide-k">Trade-off</span> Less “flex”; more people will actually join a group.</p>
+        </article>
+        <article class="decide-card">
+          <h3>Why does a competition have a period?</h3>
+          <p><span class="decide-k">Choice</span> Admin sets start and end dates</p>
+          <p><span class="decide-k">Reason</span> Each group can time a race to its own goal.</p>
+          <p><span class="decide-k">Trade-off</span> Scoring is harder: ranks must recompute inside the window.</p>
+        </article>
+        <article class="decide-card">
+          <h3>Why not a broker connection?</h3>
+          <p><span class="decide-k">Choice</span> Manual journal; no brokerage API</p>
+          <p><span class="decide-k">Reason</span> The product is discipline, not execution. A broker link would change the legal and product surface.</p>
+          <p><span class="decide-k">Trade-off</span> Users type their own fills; no live quotes or auto-import.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>System design</h2>
+      <div class="sys-grid">
+        <article>
+          <h3>Journal workflow</h3>
+          <p>Log stores buys, sells, notes, tags, and emotion so a later review can replay the reason, not only the fill.</p>
+        </article>
+        <article>
+          <h3>Goals workflow</h3>
+          <p>Long-term aims split into cash, ROI, or win-rate milestones the Overview can track against FIFO results.</p>
+        </article>
+        <article>
+          <h3>Group workflow</h3>
+          <p>Admins invite friends into a private group and set a shared competition window. Members can share a journal:</p>
+          <div class="skill-cloud" aria-label="Shared journal fields">
+            <span>Buy time</span>
+            <span>Reason</span>
+            <span>Notes</span>
+            <span>Later outcome</span>
+          </div>
+          <p>Asset size stays private.</p>
+        </article>
+        <article>
+          <h3>Competition workflow</h3>
+          <p>Admins set a competition window:</p>
+          <div class="skill-cloud" aria-label="Competition windows">
+            <span>1 month</span>
+            <span>3 months</span>
+            <span>Custom dates</span>
+          </div>
+          <p>Scoring uses trades inside that window only. When the window ends, the group board settles automatically. The board shows percent, never account size. Members can read shared trades and the reasons behind them — that is the accountability loop during the race.</p>
+        </article>
+        <article>
+          <h3>Entitlement layer</h3>
+          <p>A 14-day trial is managed on the server, so reinstalling the app cannot reset it. After expiry, tabs gate except Settings and Restore Purchase.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Engineering challenges</h2>
+      <div class="challenge-grid">
+        <article>
+          <h3>FIFO matching</h3>
+          <p><span class="decide-k">Problem</span> Editable open lots break naive average-cost math.</p>
+          <p><span class="decide-k">Fix</span> Deterministic FIFO in <code>fifo.ts</code> with unit tests.</p>
+        </article>
+        <article>
+          <h3>Entitlement gating</h3>
+          <p><span class="decide-k">Problem</span> Trial end must lock product tabs without trapping Restore Purchase.</p>
+          <p><span class="decide-k">Fix</span> Gate Overview / Log / Goals / Board; keep Settings and restore open.</p>
+        </article>
+        <article>
+          <h3>Store policy</h3>
+          <p><span class="decide-k">Problem</span> iOS digital goods cannot take Stripe Checkout.</p>
+          <p><span class="decide-k">Fix</span> Apple IAP on iOS; Stripe only on other surfaces. Trial pin stops reset-via-new-account.</p>
+        </article>
+        <article>
+          <h3>Competition scoring</h3>
+          <p><span class="decide-k">Problem</span> The board must score only records inside the competition window.</p>
+          <p><span class="decide-k">Fix</span> The group stores start and end dates. Scoring includes only trades in that range.</p>
+        </article>
       </div>
     </section>
 
@@ -97,73 +228,68 @@
           />
         </figure>
       </div>
-      <p style="margin-top:1rem">Install via the <a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>. App source is not public. Public legal docs: <a href="https://github.com/Jonathan-kmjl/stockrush-legal" target="_blank" rel="noopener">stockrush-legal</a>.</p>
-    </section>
-
-    <section class="case-section">
-      <h2>Why StockRush</h2>
-      <p>
-        Many new investors struggle to sustain long-term learning motivation: it is hard to revisit the reasoning behind each investing decision, goals are easy to abandon mid-way, and peer accountability is scarce. Generic ledgers and broker apps optimise for execution, not discipline or growth habits. Requiring people to expose actual dollar P&amp;L can also reduce willingness to participate.
-      </p>
-    </section>
-
-    <section class="case-section">
-      <h2>Solution</h2>
-      <p>
-        StockRush is not a stock logging tool — it is an investing growth platform for beginners. Users set investing goals, journal trading decisions, join friend competition groups, and build motivation for continuous learning and disciplined investing through leaderboards and progress tracking. The product does not give investment advice; it helps users build long-term investing habits and a sustained learning environment. Built with Expo / React Native (TypeScript): Overview, Log, Goals, Board, Settings; Firebase sync; optional StockRush Pro (Apple IAP on iOS; Stripe Checkout via Cloud Functions elsewhere). No broker account connection required.
-      </p>
+      <p class="shot-note">Public product: <a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>. Source stays private. Legal docs: <a href="https://github.com/Jonathan-kmjl/stockrush-legal" target="_blank" rel="noopener">stockrush-legal</a>.</p>
     </section>
 
     <section class="case-section">
       <h2>Tech stack</h2>
-      <div class="badges">
-        <span class="badge">TypeScript</span>
-        <span class="badge">Expo ~54</span>
-        <span class="badge">React Native</span>
-        <span class="badge">React Navigation</span>
-        <span class="badge">Firebase Auth</span>
-        <span class="badge">Cloud Firestore</span>
-        <span class="badge">Firebase Cloud Functions</span>
-        <span class="badge">Apple Sign In</span>
-        <span class="badge">Apple IAP (expo-iap)</span>
-        <span class="badge">Stripe</span>
-        <span class="badge">EAS Build</span>
-        <span class="badge">Fastlane</span>
-        <span class="badge">Jest</span>
+      <div class="stack-split">
+        <div class="skill-group">
+          <h3>App</h3>
+          <div class="skill-cloud" aria-label="App">
+            <span>Expo</span>
+            <span>React Native</span>
+            <span>TypeScript</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Backend</h3>
+          <div class="skill-cloud" aria-label="Backend">
+            <span>Cloud Functions</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Data</h3>
+          <div class="skill-cloud" aria-label="Data">
+            <span>Firestore</span>
+            <span>Firebase Auth</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Payments</h3>
+          <div class="skill-cloud" aria-label="Payments">
+            <span>Apple IAP</span>
+            <span>Stripe</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Build &amp; Release</h3>
+          <div class="skill-cloud" aria-label="Build and release">
+            <span>EAS</span>
+            <span>Fastlane</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="case-section">
-      <h2>Key features</h2>
-      <ul>
-        <li>Reviewable investing decision journal (buys, sells, notes, tags, emotions) — revisit the reasoning behind each call</li>
-        <li>Investing goal tracking: break long-term goals into measurable milestones (cash, ROI, or win rate)</li>
-        <li>Outcome and progress tracking (invested cost, performance, ROI, win rate)</li>
-        <li>Competition groups: friend groups and leaderboard mechanics that raise motivation for continuous learning and disciplined investing (percent-only; optional proof image upload)</li>
-        <li>FIFO sell matching against open buy lots (<code>fifo.ts</code> with unit tests) — credible performance math</li>
-        <li>i18n: English, Traditional Chinese, Simplified Chinese</li>
-        <li>14-day soft trial pinned server-side; subscription screen after trial ends</li>
-        <li>Account deletion via Cloud Functions; Firestore + Storage security rules</li>
+      <h2>Current status</h2>
+      <ul class="status-rail">
+        <li>Public release on the App Store</li>
+        <li>Private groups live</li>
+        <li>Group competitions live</li>
+        <li>Admins can set a competition period</li>
+        <li>Percent-only board live</li>
+        <li>Legal docs public at stockrush-legal</li>
       </ul>
     </section>
 
     <section class="case-section">
-      <h2>Challenges</h2>
-      <ul>
-        <li>Correct FIFO matching and editable open-trade rules, with unit-test verification</li>
-        <li>Entitlement gating across tabs after trial expiry while keeping Settings and Restore Purchase flows available</li>
-        <li>Separate Apple IAP and Stripe paths in line with each store’s policies</li>
-        <li>Trial pin on Apple id / email to prevent free-trial resets via new accounts</li>
-        <li>App Store launch: privacy policy, terms, EAS production build, Fastlane screenshots</li>
-      </ul>
-    </section>
-
-    <section class="case-section">
-      <h2>Results</h2>
-      <ul>
-        <li>Solo full cycle: product positioning &amp; behaviour design · UI · Frontend · Backend · IAP · App Store publishing</li>
-        <li>Live on the App Store: gamified investing learning platform for beginners (Kwok Ming Jonathan Lee) — <a href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">listing</a></li>
-        <li>Public legal docs: <a href="https://github.com/Jonathan-kmjl/stockrush-legal" target="_blank" rel="noopener">Jonathan-kmjl/stockrush-legal</a></li>
+      <h2>Future improvements</h2>
+      <ul class="status-rail status-rail-next">
+        <li>Support more group competition and leaderboard modes</li>
+        <li>Support multiple concurrent competitions inside one group</li>
+        <li>Add group recap and member performance review</li>
       </ul>
     </section>
   </main>
