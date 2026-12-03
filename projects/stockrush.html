@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>StockRush — Project Case Study</title>
-  <meta name="description" content="Case study: StockRush — investing journal, group accountability, goals, and percent-only competition. Expo, Firestore, Apple IAP by Kwok Ming Jonathan Lee." />
+  <meta name="description" content="Case study: StockRush — private investing journal, goal tracking, and group leaderboards. Expo, Firestore, Apple IAP by Kwok Ming Jonathan Lee." />
   <link rel="alternate" hreflang="en" href="stockrush.html" />
   <link rel="alternate" hreflang="zh-Hant" href="stockrush-zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,7 +37,7 @@
     <header class="case-hero">
       <p class="eyebrow">Recently launched · iOS</p>
       <h1>StockRush</h1>
-      <p class="summary">An investing-habit system centred on journal, group accountability, goals, and percent-only competition.</p>
+      <p class="summary">An investing-habit system centred on private journaling, goal tracking, and group leaderboards.</p>
       <dl class="case-facts">
         <div>
           <dt>Role</dt>
@@ -57,9 +57,9 @@
     <aside class="key-box" aria-label="Key design decisions">
       <p class="arch-title">3 key design decisions</p>
       <ul>
-        <li>Percent-only public stats, never dollar P&amp;L</li>
-        <li>Group competitions settle by period, not by lifetime P&amp;L</li>
-        <li>No broker API. Record and accountability, not execution.</li>
+        <li><span><strong>Private Journal, Shared Results</strong> — Personal trade journals stay private while groups compare performance results.</span></li>
+        <li><span><strong>Compete Without Revealing Portfolio Size</strong> — Leaderboards support multiple performance metrics without exposing account size.</span></li>
+        <li><span><strong>Flexible Performance Windows</strong> — Groups define their own scoring windows instead of relying on fixed seasons.</span></li>
       </ul>
     </aside>
 
@@ -70,11 +70,11 @@
       <div class="skill-cloud" aria-label="Workflow">
         <span>Decision journal</span>
         <span>Goal tracking</span>
-        <span>Peer accountability</span>
-        <span>Group competition</span>
+        <span>Private groups</span>
+        <span>Group leaderboards</span>
       </div>
-      <p>So the investing journal, goal tracking, group competition, and peer accountability sit in one workflow — not another broker UI.</p>
-      <p>StockRush does not execute trades. It records decisions, builds accountability, and keeps discipline through group competition.</p>
+      <p>So the investing journal, goal tracking, and group leaderboards sit in one workflow — not another broker UI.</p>
+      <p>StockRush does not execute trades. It records decisions, tracks goals, and builds discipline through private groups and opt-in leaderboards.</p>
     </section>
 
     <section class="case-section">
@@ -89,8 +89,8 @@
               <li>Overview</li>
               <li>Log</li>
               <li>Goals</li>
-              <li>Groups</li>
-              <li>Competition</li>
+              <li>Board</li>
+              <li>Settings</li>
             </ul>
           </div>
           <div class="flow-v" aria-hidden="true"></div>
@@ -104,12 +104,12 @@
         </div>
         <p class="arch-title">Data flow</p>
         <ul class="arch-flow">
-          <li>Overview, Log, Goals, Groups, and Competition each collect structured records</li>
-          <li>Expo app writes to Firestore and applies FIFO matching locally</li>
-          <li>Cloud Functions verify receipts, pin trials, and refresh group stats</li>
-          <li>Competition publishes percent-only ranks, not dollar P&amp;L</li>
-          <li>A group admin can open a competition window (for example one month)</li>
-          <li>When the window ends, ranks come from trades inside that period only</li>
+          <li>Log records trades and Goals tracks targets; Overview reads performance stats; Board shows leaderboards; Settings manages groups and scoring windows</li>
+          <li>Expo app handles local FIFO lot matching and writes trade records to Firestore</li>
+          <li>Cloud Functions verify receipts, manage account-bound trials, and recompute public leaderboard metrics server-side</li>
+          <li>Board ranks members by return %, win rate, or opt-in realized cash profit — never account size</li>
+          <li>Groups start with a default scoring window, and hosts can set custom start and end dates in Settings</li>
+          <li>Ranks include closed sells inside the active window; after expiry, hosts can start a new scoring window</li>
         </ul>
       </div>
     </section>
@@ -118,16 +118,16 @@
       <h2>Key engineering decisions</h2>
       <div class="decide-grid">
         <article class="decide-card">
-          <h3>Why percent-only leaderboards?</h3>
-          <p><span class="decide-k">Choice</span> Public stats as percent, never dollars</p>
-          <p><span class="decide-k">Reason</span> Dollar P&amp;L leaks bankroll size and keeps beginners off the board.</p>
-          <p><span class="decide-k">Trade-off</span> Less “flex”; more people will actually join a group.</p>
+          <h3>How do leaderboards protect account privacy?</h3>
+          <p><span class="decide-k">Choice</span> Rank by return %, win rate, or opt-in realized cash profit; never share account size</p>
+          <p><span class="decide-k">Reason</span> Cash profit is off by default so members can compete without leaking portfolio size.</p>
+          <p><span class="decide-k">Trade-off</span> Less “flex” by default, but more people feel comfortable joining a group.</p>
         </article>
         <article class="decide-card">
-          <h3>Why does a competition have a period?</h3>
-          <p><span class="decide-k">Choice</span> Admin sets start and end dates</p>
-          <p><span class="decide-k">Reason</span> Each group can time a race to its own goal.</p>
-          <p><span class="decide-k">Trade-off</span> Scoring is harder: ranks must recompute inside the window.</p>
+          <h3>Why flexible scoring windows?</h3>
+          <p><span class="decide-k">Choice</span> Default 30-day window; host sets start and end dates</p>
+          <p><span class="decide-k">Reason</span> Each group can define its own scoring period instead of relying on fixed seasons.</p>
+          <p><span class="decide-k">Trade-off</span> Ranks must be recomputed on the server for closed sells inside the active window.</p>
         </article>
         <article class="decide-card">
           <h3>Why not a broker connection?</h3>
@@ -143,36 +143,34 @@
       <div class="sys-grid">
         <article>
           <h3>Journal workflow</h3>
-          <p>Log stores buys, sells, notes, tags, and emotion so a later review can replay the reason, not only the fill.</p>
+          <p>Log stores buys, sells, notes, tags, and emotion so a later review can replay the reason, not only the fill. Notes, reasons, and emotion stay private.</p>
         </article>
         <article>
           <h3>Goals workflow</h3>
-          <p>Long-term aims split into cash, ROI, or win-rate milestones the Overview can track against FIFO results.</p>
+          <p>Long-term aims split into cash, ROI, win-rate, trade-count, or risk/reward milestones that Overview tracks against FIFO results.</p>
         </article>
         <article>
           <h3>Group workflow</h3>
-          <p>Admins invite friends into a private group and set a shared competition window. Members can share a journal:</p>
-          <div class="skill-cloud" aria-label="Shared journal fields">
-            <span>Buy time</span>
-            <span>Reason</span>
-            <span>Notes</span>
-            <span>Later outcome</span>
+          <p>Hosts invite friends into a private group and configure the scoring window under Settings. Members can optionally post trade highlights to group chat:</p>
+          <div class="skill-cloud" aria-label="Shared highlight fields">
+            <span>Ticker</span>
+            <span>ROI %</span>
           </div>
-          <p>Asset size stays private.</p>
+          <p>Buy time, reasons, notes, emotion, and account size stay private.</p>
         </article>
         <article>
-          <h3>Competition workflow</h3>
-          <p>Admins set a competition window:</p>
-          <div class="skill-cloud" aria-label="Competition windows">
-            <span>1 month</span>
-            <span>3 months</span>
-            <span>Custom dates</span>
+          <h3>Board &amp; scoring workflow</h3>
+          <p>Groups use flexible scoring windows, and hosts can pick custom start and end dates:</p>
+          <div class="skill-cloud" aria-label="Scoring windows">
+            <span>Default window</span>
+            <span>Custom start &amp; end</span>
+            <span>Closed sells only</span>
           </div>
-          <p>Scoring uses trades inside that window only. When the window ends, the group board settles automatically. The board shows percent, never account size. Members can read shared trades and the reasons behind them — that is the accountability loop during the race.</p>
+          <p>Board ranks members by return %, win rate, or opt-in realized cash profit using closed sells inside the active window. Rather than freezing into static seasons, hosts can reset or advance the scoring window after expiry. Members compare leaderboard results and voluntarily shared highlights without exposing private journal notes.</p>
         </article>
         <article>
           <h3>Entitlement layer</h3>
-          <p>A 14-day trial is managed on the server, so reinstalling the app cannot reset it. After expiry, tabs gate except Settings and Restore Purchase.</p>
+          <p>A 14-day trial is bound to the account on the server to prevent repeat-trial abuse. After expiry, core tabs are gated while Settings and Restore Purchase remain accessible.</p>
         </article>
       </div>
     </section>
@@ -182,8 +180,8 @@
       <div class="challenge-grid">
         <article>
           <h3>FIFO matching</h3>
-          <p><span class="decide-k">Problem</span> Editable open lots break naive average-cost math.</p>
-          <p><span class="decide-k">Fix</span> Deterministic FIFO in <code>fifo.ts</code> with unit tests.</p>
+          <p><span class="decide-k">Problem</span> Editable open lots break naive average-cost math, and client-side P&amp;L cannot be trusted for public ranks.</p>
+          <p><span class="decide-k">Fix</span> Deterministic local FIFO lot matching backed by unit tests, with public leaderboard metrics recomputed and verified server-side.</p>
         </article>
         <article>
           <h3>Entitlement gating</h3>
@@ -193,12 +191,12 @@
         <article>
           <h3>Store policy</h3>
           <p><span class="decide-k">Problem</span> iOS digital goods cannot take Stripe Checkout.</p>
-          <p><span class="decide-k">Fix</span> Apple IAP on iOS; Stripe only on other surfaces. Trial pin stops reset-via-new-account.</p>
+          <p><span class="decide-k">Fix</span> Apple IAP on iOS; Stripe only on other surfaces, paired with server-side trial enforcement.</p>
         </article>
         <article>
-          <h3>Competition scoring</h3>
-          <p><span class="decide-k">Problem</span> The board must score only records inside the competition window.</p>
-          <p><span class="decide-k">Fix</span> The group stores start and end dates. Scoring includes only trades in that range.</p>
+          <h3>Leaderboard scoring</h3>
+          <p><span class="decide-k">Problem</span> The Board must score only closed sells inside the active scoring window.</p>
+          <p><span class="decide-k">Fix</span> Each group stores host-configured window dates and supports advancing to a fresh window after expiry.</p>
         </article>
       </div>
     </section>
@@ -277,9 +275,9 @@
       <ul class="status-rail">
         <li>Public release on the App Store</li>
         <li>Private groups live</li>
-        <li>Group competitions live</li>
-        <li>Admins can set a competition period</li>
-        <li>Percent-only board live</li>
+        <li>Group leaderboards live</li>
+        <li>Hosts can configure group scoring windows</li>
+        <li>Return %, win rate, and opt-in cash profit ranks live</li>
         <li>Legal docs public at stockrush-legal</li>
       </ul>
     </section>
