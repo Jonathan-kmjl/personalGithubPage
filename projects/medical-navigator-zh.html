@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medical Navigator — 專案案例</title>
+  <meta name="description" content="專案案例：Medical Navigator — 根據香港官方健康指引與公開診所名錄提供中英雙語診所導航，急症情況自動轉介急症室。Kwok Ming Jonathan Lee 作品。" />
+  <link rel="alternate" hreflang="en" href="medical-navigator.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="medical-navigator-zh.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../zh.html"><span class="brand-name"><span class="brand-first">Jonathan</span> <span class="brand-last">Lee</span></span><span class="brand-sep" aria-hidden="true">·</span><span class="brand-tag">作品集</span></a>
+      <nav aria-label="主要導覽">
+        <ul class="nav-links">
+          <li><a href="../zh.html#projects">作品</a></li>
+          <li><a href="../zh.html#ai">能力</a></li>
+          <li><a href="../zh.html#skills">技術</a></li>
+          <li><a href="../zh.html#contact">聯絡</a></li>
+          <li class="lang-switch" aria-label="語言">
+            <a href="medical-navigator.html" lang="en">EN</a>
+            <span class="lang-current" aria-current="page">繁</span>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="case wrap">
+    <a class="back-link" href="../zh.html#projects">← 返回作品</a>
+
+    <header class="case-hero">
+      <p class="eyebrow">應用 AI · Hybrid RAG</p>
+      <h1>Medical Navigator</h1>
+      <p class="summary">香港中英雙語診所導航系統。回覆依據官方健康指引，並從公開名錄配對真實診所，絕不提供醫療診斷。</p>
+      <dl class="case-facts">
+        <div>
+          <dt>角色</dt>
+          <dd>獨立開發</dd>
+        </div>
+        <div>
+          <dt>技術架構</dt>
+          <dd>Python · Gemini · SQLite · Cloud Run</dd>
+        </div>
+      </dl>
+      <div class="case-meta">
+        <a class="btn btn-primary" href="https://hk-medical-navigator-web-cbjwhndtiq-de.a.run.app/" target="_blank" rel="noopener">線上體驗</a>
+        <a class="btn btn-ghost" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <aside class="key-box" aria-label="關鍵設計決策">
+      <p class="arch-title">3 個核心設計決策</p>
+      <ul>
+        <li><span><strong>緊貼官方指引</strong> — 回答只根據已發布的香港官方健康文章並核對出處，不依賴模型記憶。</span></li>
+        <li><span><strong>急症安全優先</strong> — 偵測到明顯急症症狀時，會跳過診所搜尋並即時轉介醫院管理局急症室及 999。</span></li>
+        <li><span><strong>診所來自公開名錄</strong> — 診所名單透過結構化資料庫查詢產生，而非由 AI 生成，確保不會虛構診所或地址。</span></li>
+      </ul>
+    </aside>
+
+    <section class="case-section">
+      <h2>問題背景</h2>
+      <p>市民查詢「應該看哪一科」時，一般 AI 聊天工具往往只給出籠統回覆，既沒有可靠出處，也沒有附近真實診所。</p>
+      <p>實用的求診導航需要同時做到三件事：</p>
+      <div class="skill-cloud" aria-label="實用回答需要做到的事">
+        <span>依據官方指引</span>
+        <span>配對真實診所</span>
+        <span>急症即時攔截</span>
+      </div>
+      <p>本系統為香港非緊急求診的導航參考工具，並非醫療器材，亦不提供診斷或處方建議。</p>
+    </section>
+
+    <section class="case-section">
+      <h2>運作方式</h2>
+      <div class="arch-box">
+        <div class="flow" aria-label="系統流程">
+          <p class="flow-box">問題</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">急症檢查</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">官方資料 + 診所名錄</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">附出處的短答</p>
+        </div>
+        <p class="arch-title">資料流</p>
+        <ul class="arch-flow">
+          <li>支援英文及繁體中文（包含廣東話口語）提問，並自動整理症狀重點與所在地區</li>
+          <li>在建議診所前先檢查急症警示；一旦命中即跳過後續流程，直接轉介醫院管理局急症室及 999</li>
+          <li>一般情況則檢索衞生防護中心（CHP）健康文章，並按地區與專科查詢香港公開診所名錄</li>
+          <li>輸出簡明的中英雙語摘要及經核對的出處連結，並設有多層安全護欄，自動攔截診斷或用藥建議</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>測試結果</h2>
+      <ul class="status-rail">
+        <li>在固定的 52 條中英雙語測試問題中，急症檢查成功攔截 100% 已標示急症，對一般求診則保持 0% 誤報。</li>
+        <li>在 60 宗臨床安全基準測試中，經校準後的輸出護欄攔截了 100% 不安全回覆（例如診斷或用藥指示），同時維持 0% 誤攔。</li>
+        <li>配合雙語症狀擷取後，相關官方健康文章出現在前五名結果的比率約 91%；全部 44 條非急症問題在確定地區與專科後，均能返回至少一間合適診所。</li>
+      </ul>
+      <p><strong>已知限制：</strong>若缺少症狀擷取步驟，純中文關鍵字搜尋的命中率會跌至約 10%，原因是 SQLite 內建索引不會自動為中文斷詞。此外，由於 Gemini API 在香港地區受限，語意向量搜尋並未在香港本機重測，而是於支援的雲端區域進行評估。</p>
+    </section>
+
+    <section class="case-section">
+      <h2>技術棧</h2>
+      <div class="stack-split">
+        <div class="skill-group">
+          <h3>應用與雲端</h3>
+          <div class="skill-cloud" aria-label="應用與雲端">
+            <span>Python</span>
+            <span>FastAPI</span>
+            <span>React</span>
+            <span>Cloud Run</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>AI</h3>
+          <div class="skill-cloud" aria-label="AI">
+            <span>Gemini</span>
+            <span>Hybrid RAG</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>資料</h3>
+          <div class="skill-cloud" aria-label="資料">
+            <span>SQLite</span>
+            <span>衞生防護中心文章</span>
+            <span>公開診所紀錄</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>檢查</h3>
+          <div class="skill-cloud" aria-label="檢查">
+            <span>固定問題集</span>
+            <span>安全規則</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>目前狀態</h2>
+      <ul class="status-rail">
+        <li>已部署於 Cloud Run，提供線上展示</li>
+        <li>支援英文與繁體中文回答</li>
+        <li>僅作作品集技術展示，並非公開醫療服務</li>
+      </ul>
+      <p class="shot-note">原始碼未公開。本頁重點整理核心設計決策、測試結果與已知限制。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year"></span> Kwok Ming Jonathan Lee</p>
+      <p><a href="../zh.html">返回首頁</a></p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

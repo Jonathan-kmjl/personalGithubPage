@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kwok Ming Jonathan Lee — AI Product Engineer</title>
-  <meta name="description" content="AI Product Engineer in Hong Kong. Recently launched: Secret Treehole (web) and StockRush (iOS)." />
+  <meta name="description" content="AI Product Engineer in Hong Kong. Shipped Secret Treehole and StockRush, plus two applied AI systems: a Hong Kong clinic navigator (RAG) and a Huanggang border passenger forecast (LightGBM)." />
   <link rel="alternate" hreflang="en" href="index.html" />
   <link rel="alternate" hreflang="zh-Hant" href="zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,13 +49,14 @@
             </div>
           </div>
 
-          <p class="tagline">Science, healthcare, and business background. Now I build AI products and mobile apps.</p>
+          <p class="tagline">Background in science, healthcare, and business. Now I build practical AI systems, web products, and mobile apps.</p>
 
           <p class="lead">
-            Recently launched<br />Secret Treehole (web) and StockRush (iOS)
+            Shipped Secret Treehole (Web) and StockRush (iOS).<br />
+            Built two applied AI systems: a bilingual clinic navigator and a border passenger forecast.
           </p>
 
-          <pre class="hero-term" aria-label="Highlights"><code><span class="term-line"><span class="term-prompt">&gt;</span> shipped_products = <span class="term-val">2</span></span><span class="term-line"><span class="term-prompt">&gt;</span> platforms = <span class="term-val">web + ios</span></span></code></pre>
+          <pre class="hero-term" aria-label="Highlights"><code><span class="term-line"><span class="term-prompt">&gt;</span> shipped_products = <span class="term-val">2</span></span><span class="term-line"><span class="term-prompt">&gt;</span> ai_systems = <span class="term-val">2</span></span><span class="term-line"><span class="term-prompt">&gt;</span> platforms = <span class="term-val">web + ios</span></span></code></pre>
 
           <div class="cta-row">
             <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub</a>
@@ -65,6 +66,60 @@
 
         <aside class="featured-stack" aria-label="Featured projects">
           <p class="featured-label">Featured projects</p>
+
+          <article class="feature-card">
+            <a class="feature-card-media feature-card-media-logo feature-card-media-logo-app feature-card-media-logo-clinic" href="https://hk-medical-navigator-web-cbjwhndtiq-de.a.run.app/" target="_blank" rel="noopener">
+              <img
+                src="assets/medical-navigator.png"
+                alt="Medical Navigator"
+                width="1024"
+                height="1024"
+              />
+            </a>
+            <div class="feature-card-body">
+              <p class="feature-kicker">Applied AI · RAG</p>
+              <h2>Medical Navigator</h2>
+              <p>Matches Hong Kong residents to suitable clinics using official health guidance, with automatic A&amp;E referral for emergencies.</p>
+              <div class="badges feature-pills" aria-label="Medical Navigator stack">
+                <span class="badge">Hybrid RAG</span>
+                <span class="badge">Gemini</span>
+                <span class="badge">FastAPI</span>
+                <span class="badge">Cloud Run</span>
+              </div>
+              <p class="feature-evidence">Live demo · 2026</p>
+              <div class="cta-row featured-actions">
+                <a class="btn btn-primary" href="https://hk-medical-navigator-web-cbjwhndtiq-de.a.run.app/" target="_blank" rel="noopener">Live demo</a>
+                <a class="btn btn-ghost" href="projects/medical-navigator.html">Case study</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <a class="feature-card-media feature-card-media-logo feature-card-media-logo-app feature-card-media-logo-forecast" href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast/blob/main/README.md" target="_blank" rel="noopener">
+              <img
+                src="assets/huanggang-forecast.jpg"
+                alt="Huanggang Forecast"
+                width="1024"
+                height="1024"
+              />
+            </a>
+            <div class="feature-card-body">
+              <p class="feature-kicker">Applied AI · ML Forecast</p>
+              <h2>Huanggang Forecast</h2>
+              <p>Forecasts 1–3 day passenger volume at Huanggang border with calibrated ranges for staffing and shuttle planning.</p>
+              <div class="badges feature-pills" aria-label="Huanggang Forecast stack">
+                <span class="badge">Python</span>
+                <span class="badge">LightGBM</span>
+                <span class="badge">SHAP</span>
+                <span class="badge">FastAPI</span>
+              </div>
+              <p class="feature-evidence">Working system · 2026</p>
+              <div class="cta-row featured-actions">
+                <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast/blob/main/README.md" target="_blank" rel="noopener">README</a>
+                <a class="btn btn-ghost" href="projects/huanggang-forecast.html">Case study</a>
+              </div>
+            </div>
+          </article>
 
           <article class="feature-card">
             <a class="feature-card-media feature-card-media-logo" href="https://secret-treehole.com/" target="_blank" rel="noopener">
@@ -80,9 +135,9 @@
               <h2>Secret Treehole</h2>
               <p>AI companion that combines chat, a reflection journal, and action planning.</p>
               <div class="badges feature-pills" aria-label="Secret Treehole stack">
-                <span class="badge">Journal</span>
-                <span class="badge">Plan</span>
                 <span class="badge">Gemini</span>
+                <span class="badge">Guardrails</span>
+                <span class="badge">Firestore</span>
                 <span class="badge">Cloud Run</span>
               </div>
               <p class="feature-evidence">Public release · 2026</p>
@@ -108,9 +163,9 @@
               <p>Private journal, goal tracking, and group leaderboards for investing discipline.</p>
               <div class="badges feature-pills" aria-label="StockRush stack">
                 <span class="badge">Expo</span>
-                <span class="badge">Groups</span>
-                <span class="badge">Competition</span>
-                <span class="badge">Apple IAP</span>
+                <span class="badge">TypeScript</span>
+                <span class="badge">Firestore</span>
+                <span class="badge">Cloud Functions</span>
               </div>
               <p class="feature-evidence">Public release · 2026</p>
               <div class="cta-row featured-actions">
@@ -126,16 +181,18 @@
     <section class="section" id="ai">
       <div class="wrap">
         <div class="section-head">
-          <h2>Shipped engineering</h2>
-          <p>What is already in the live products.</p>
+          <h2>Core capabilities</h2>
+          <p>Patterns and systems built across my live products and AI projects.</p>
         </div>
         <div class="skill-groups reveal">
           <div class="skill-group">
             <h3>AI systems</h3>
             <div class="skill-cloud" aria-label="AI systems">
+              <span>RAG</span>
+              <span>Safety Guardrails</span>
+              <span>ML Forecasting</span>
               <span>Long-term Memory</span>
               <span>Tool Calling</span>
-              <span>Guardrails</span>
             </div>
           </div>
           <div class="skill-group">
@@ -180,6 +237,8 @@
             <h3>Backend</h3>
             <div class="skill-cloud" aria-label="Backend skills">
               <span>Node.js</span>
+              <span>Python</span>
+              <span>FastAPI</span>
               <span>Express</span>
               <span>Firebase Auth</span>
               <span>Cloud Firestore</span>
@@ -190,6 +249,8 @@
             <h3>AI</h3>
             <div class="skill-cloud" aria-label="AI skills">
               <span>Google Gemini</span>
+              <span>RAG</span>
+              <span>LightGBM</span>
               <span>MCP</span>
             </div>
           </div>
@@ -222,7 +283,7 @@
             <h2>About</h2>
           </div>
           <p class="about-text">
-            Background in science, healthcare, and business operations, then a shift into software and AI products. From concept to launch, I design, build, and deploy the product myself. Hong Kong.
+            With a background in science, healthcare, and business operations, I transitioned into software and AI product development. Based in Hong Kong, I take products from idea to deployment myself.
           </p>
           <p class="path-label">Career path</p>
           <ol class="path-rail" aria-label="Career path">
@@ -236,7 +297,7 @@
         </div>
         <aside class="contact-block" id="contact">
           <h2>Let’s build something useful.</h2>
-          <p class="contact-lede">Open to Junior Software Engineer and AI Product Engineer opportunities in Hong Kong.</p>
+          <p class="contact-lede">Open to Junior AI Developer, Junior Software Engineer, and AI Product Engineer opportunities in Hong Kong.</p>
           <div class="cta-row contact-actions">
             <a class="btn btn-primary" href="mailto:jonathan22222001428337@gmail.com">Email</a>
             <a class="btn btn-ghost" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub</a>
@@ -251,7 +312,7 @@
       <p>© <span id="year"></span> Kwok Ming Jonathan Lee</p>
       <p>
         <a href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub</a>
-        · Open to Junior Software Engineer and AI Product Engineer opportunities in Hong Kong.
+        · Open to Junior AI Developer, Junior Software Engineer, and AI Product Engineer opportunities in Hong Kong.
       </p>
     </div>
   </footer>

@@ -247,7 +247,7 @@ html[lang="zh-Hant"] .brand-tag {
     min-height: calc(100svh - 3.5rem);
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     padding: clamp(1.5rem, 5vh, 2.75rem) 0 clamp(1.75rem, 6vh, 3.25rem);
   }
 }
@@ -277,7 +277,7 @@ html[lang="zh-Hant"] .brand-tag {
   .hero-grid {
     grid-template-columns: minmax(16rem, 0.92fr) minmax(0, 1.2fr);
     gap: 1.75rem;
-    align-items: center;
+    align-items: start;
   }
 }
 
@@ -659,6 +659,14 @@ html[lang="zh-Hant"] .section-head p {
   border-radius: 22%;
   background: none;
   padding: 0;
+}
+
+.feature-card-media-logo-clinic {
+  background: linear-gradient(165deg, #eef3ea 0%, #dce6d6 100%);
+}
+
+.feature-card-media-logo-forecast {
+  background: linear-gradient(165deg, #e7eef6 0%, #d5e0ee 100%);
 }
 
 .feature-card-body {

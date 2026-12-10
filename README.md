@@ -23,7 +23,7 @@ Keep existing `app-ads.txt` in that repo if AdMob still needs it — merge rathe
 ## Contents
 
 - Homepage EN (`index.html`) + Traditional Chinese / Cantonese (`zh.html`)
-- Two public project cards; notes 10+ personal projects over 3 years without naming private work
-- Case studies under `projects/` (Secret Treehole, StockRush only; English)
+- Four featured cards: two public products (Secret Treehole, StockRush) and two applied AI systems (Medical Navigator, Huanggang Forecast)
+- Case studies under `projects/` in English and Traditional Chinese. The AI pages have no screenshots.
 - Other private repos inform skills only — no extra project cards or private product details
 - Facts sourced from private GitHub repos + live/App Store listings — no invented metrics

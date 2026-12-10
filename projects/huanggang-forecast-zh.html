@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Huanggang Forecast — 專案案例</title>
+  <meta name="description" content="專案案例：Huanggang Forecast — 預測香港 24 小時陸路口岸皇崗未來 1 至 3 日客流量，並提供預測區間供人手排班參考。Kwok Ming Jonathan Lee 作品。" />
+  <link rel="alternate" hreflang="en" href="huanggang-forecast.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="huanggang-forecast-zh.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../zh.html"><span class="brand-name"><span class="brand-first">Jonathan</span> <span class="brand-last">Lee</span></span><span class="brand-sep" aria-hidden="true">·</span><span class="brand-tag">作品集</span></a>
+      <nav aria-label="主要導覽">
+        <ul class="nav-links">
+          <li><a href="../zh.html#projects">作品</a></li>
+          <li><a href="../zh.html#ai">能力</a></li>
+          <li><a href="../zh.html#skills">技術</a></li>
+          <li><a href="../zh.html#contact">聯絡</a></li>
+          <li class="lang-switch" aria-label="語言">
+            <a href="huanggang-forecast.html" lang="en">EN</a>
+            <span class="lang-current" aria-current="page">繁</span>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="case wrap">
+    <a class="back-link" href="../zh.html#projects">← 返回作品</a>
+
+    <header class="case-hero">
+      <p class="eyebrow">應用 AI · 時序預測</p>
+      <h1>Huanggang Forecast</h1>
+      <p class="summary">預測香港唯一 24 小時陸路口岸皇崗未來 1 至 3 日出入境人次，並提供經過校準的預測區間供排班與接駁巴士調度參考。</p>
+      <dl class="case-facts">
+        <div>
+          <dt>角色</dt>
+          <dd>獨立開發</dd>
+        </div>
+        <div>
+          <dt>技術架構</dt>
+          <dd>Python · LightGBM · FastAPI</dd>
+        </div>
+      </dl>
+      <div class="case-meta">
+        <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast/blob/main/README.md" target="_blank" rel="noopener">README</a>
+      </div>
+    </header>
+
+    <aside class="key-box" aria-label="關鍵設計決策">
+      <p class="arch-title">3 個核心設計決策</p>
+      <ul>
+        <li><span><strong>對照現場基準</strong> — 所有模型皆與「上星期同日」比較，對照前線營運實際採用的做法，而非只看實驗室指標。</span></li>
+        <li><span><strong>每日獨立預測</strong> — 第 1、2、3 日各自建立獨立模型，避免將前一天的預測誤差滾雪球帶往後兩天。</span></li>
+        <li><span><strong>提供區間而非單一數字</strong> — 同時輸出 80% 與 90% 預測區間，方便以中間值安排常規更表，並以上限為繁忙日預留備援人手。</span></li>
+      </ul>
+    </aside>
+
+    <section class="case-section">
+      <h2>問題背景</h2>
+      <p>福田和羅湖口岸夜間關閉後，皇崗仍然 24 小時通關，深夜跨境人流因此集中於此。2026 年 10 月重建後的新聯檢大樓啟用，每日客流量更倍增至過往的兩倍多。</p>
+      <p>前線排班與穿梭巴士調度需要的不只是昨日數字：</p>
+      <div class="skill-cloud" aria-label="預測用途">
+        <span>未來 1–3 日</span>
+        <span>入境與出境</span>
+        <span>繁忙日緩衝空間</span>
+      </div>
+      <p>實用的預測系統既要在平日保持準確，亦要在口岸出現重大變動時如實說明模型的限制。</p>
+    </section>
+
+    <section class="case-section">
+      <h2>運作方式</h2>
+      <div class="arch-box">
+        <div class="flow" aria-label="系統流程">
+          <p class="flow-box">公開數據</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">只用事先已知的資料</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">1–3 日預測</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">排班用的區間</p>
+        </div>
+        <p class="arch-title">資料流</p>
+        <ul class="arch-flow">
+          <li>整合香港政府公開數據：入境處每日人次、天文台天氣與熱帶氣旋警告、香港與內地假期、鄰近口岸流量及匯率</li>
+          <li>所有輸入特徵均嚴格按時間平移，確保模型只會看到預測日之前已知的資料（並以自動化測試防止資料洩漏）</li>
+          <li>以 LightGBM 分別預測未來三日相對「上星期同日」的客流變化</li>
+          <li>為每組點預測加上經過驗證的預測區間，方便團隊參考上限預留額外人手與加班車</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>測試結果</h2>
+      <ul class="status-rail">
+        <li>在最近 28 天未參與訓練的獨立驗證期間，次日預測誤差（WMAPE）為入境 4.8%、出境 4.3%，優於「上星期同日」基準（6.9% 與 7.0%）。</li>
+        <li>換算成實際人次，每日平均減少約 1,200 名入境及 1,500 名出境旅客的估算誤差。</li>
+        <li>80% 預測區間在此期間涵蓋了 82% 的入境日與 86% 的出境日（90% 區間則分別達 93% 與 96%）。</li>
+      </ul>
+      <p><strong>合理性測試：</strong>星期規律與近期客流是最大影響因素。在平日對照測試中，香港公眾假期令入境升約 23%、假期前夕令出境升約 12%，八號風球則使雙向人流下降約 12–15%。由於這 28 天驗證期內沒有公眾假期，上述假期數字屬敏感度壓力測試，而非實測假期週。</p>
+      <p><strong>已知限制（設施變動）：</strong>新聯檢大樓啟用首週，模型預測低估約四成（「上星期同日」同樣偏低），因兩者均未見過新大樓的通關容量。首週過後，隨近期數據反映新常態，誤差隨即回落——反映以舊口岸訓練的模型，不應在新設施啟用首日盲目用作排班依據。</p>
+    </section>
+
+    <section class="case-section">
+      <h2>技術棧</h2>
+      <div class="stack-split">
+        <div class="skill-group">
+          <h3>模型</h3>
+          <div class="skill-cloud" aria-label="模型">
+            <span>Python</span>
+            <span>LightGBM</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>服務</h3>
+          <div class="skill-cloud" aria-label="服務">
+            <span>FastAPI</span>
+            <span>儀表板</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>資料</h3>
+          <div class="skill-cloud" aria-label="資料">
+            <span>入境處</span>
+            <span>天文台</span>
+            <span>假期</span>
+            <span>鄰近口岸</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>目前狀態</h2>
+      <ul class="status-rail">
+        <li>可在本機以 FastAPI 服務與互動儀表板運行</li>
+        <li>即時過關時段建議目前採用透明的時段規則，同時由排程自動收集每 15 分鐘官方輪候快照</li>
+        <li>作品集展示系統，未作為公開營運服務提供</li>
+      </ul>
+      <p class="shot-note">完整評估報告請見 README。本頁重點整理核心設計決策、測試結果與已知限制。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year"></span> Kwok Ming Jonathan Lee</p>
+      <p><a href="../zh.html">返回首頁</a></p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

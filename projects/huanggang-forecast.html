@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Huanggang Forecast — Project Case Study</title>
+  <meta name="description" content="Case study: Huanggang Forecast — a 1-to-3-day passenger forecast for Hong Kong’s 24-hour land border, with a range for staffing. By Kwok Ming Jonathan Lee." />
+  <link rel="alternate" hreflang="en" href="huanggang-forecast.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="huanggang-forecast-zh.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-name"><span class="brand-first">Jonathan</span> <span class="brand-last">Lee</span></span><span class="brand-sep" aria-hidden="true">·</span><span class="brand-tag">Portfolio</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#ai">Capabilities</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+          <li class="lang-switch" aria-label="Language">
+            <span class="lang-current" aria-current="page">EN</span>
+            <a href="huanggang-forecast-zh.html" lang="zh-Hant">繁</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="case wrap">
+    <a class="back-link" href="../index.html#projects">← Back to projects</a>
+
+    <header class="case-hero">
+      <p class="eyebrow">Applied AI · Time-Series Forecasting</p>
+      <h1>Huanggang Forecast</h1>
+      <p class="summary">A 1-to-3-day passenger volume forecast for Huanggang, Hong Kong’s only 24-hour land border, paired with calibrated ranges for staffing and shuttle planning.</p>
+      <dl class="case-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>Solo Builder</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>Python · LightGBM · FastAPI</dd>
+        </div>
+      </dl>
+      <div class="case-meta">
+        <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast/blob/main/README.md" target="_blank" rel="noopener">README</a>
+      </div>
+    </header>
+
+    <aside class="key-box" aria-label="Key design decisions">
+      <p class="arch-title">3 key design decisions</p>
+      <ul>
+        <li><span><strong>Benchmarked against operations</strong> — Every model is measured against “same weekday last week,” the practical baseline teams already use.</span></li>
+        <li><span><strong>Separate models per day ahead</strong> — Days 1, 2, and 3 are predicted directly by separate models so one day’s error does not compound into the next.</span></li>
+        <li><span><strong>Calibrated range, not one number</strong> — Provides 80% and 90% prediction bands so teams can roster baseline shifts on the central estimate and keep backup staff for peak days.</span></li>
+      </ul>
+    </aside>
+
+    <section class="case-section">
+      <h2>Problem</h2>
+      <p>Huanggang stays open after Futian and Lo Wu close, so late-night crossings concentrate there. When the rebuilt joint-inspection checkpoint opened in October 2026, daily volume more than doubled.</p>
+      <p>Staffing and shuttle planning need more than yesterday’s count:</p>
+      <div class="skill-cloud" aria-label="What the forecast is for">
+        <span>Next 1–3 days</span>
+        <span>Arrivals &amp; departures</span>
+        <span>Peak-day buffer</span>
+      </div>
+      <p>A practical forecast must be accurate on normal weeks, and transparent about its limits when the border itself undergoes a major change.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>How it works</h2>
+      <div class="arch-box">
+        <div class="flow" aria-label="Architecture flow">
+          <p class="flow-box">Open data</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">Only what is known beforehand</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">1–3 day forecast</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">Range for staffing</p>
+        </div>
+        <p class="arch-title">Data flow</p>
+        <ul class="arch-flow">
+          <li>Combines official Hong Kong open data: Immigration Department daily counts, Observatory weather and cyclone signals, Hong Kong and Mainland holidays, nearby port traffic, and exchange rates</li>
+          <li>Every input is strictly time-shifted so the model only sees information known before the forecast date (verified by automated leakage tests)</li>
+          <li>LightGBM predicts the change from the same weekday last week for each of the next three days</li>
+          <li>A calibrated prediction band surrounds each forecast, so teams can use the upper bound to plan backup staff and overflow shuttles</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>What the tests showed</h2>
+      <ul class="status-rail">
+        <li>On the latest 28 days held out from training, next-day error (WMAPE) was 4.8% for arrivals and 4.3% for departures — beating “same weekday last week” (6.9% and 7.0%).</li>
+        <li>In daily terms, that cuts forecasting error by roughly 1,200 arriving and 1,500 departing passengers per day.</li>
+        <li>The 80% prediction range covered 82% of arrival days and 86% of departure days in that window (and the 90% range covered 93% and 96%).</li>
+      </ul>
+      <p><strong>Sanity checks:</strong> Weekday patterns and recent traffic drive predictions most. On a controlled weekday stress test, a Hong Kong public holiday raised arrivals by ~23%, a holiday eve raised departures by ~12%, and Typhoon Signal No. 8 cut both directions by ~12–15%. Because the 28-day test window had no public holidays, these are sensitivity checks rather than measured holiday weeks.</p>
+      <p><strong>Known limit (facility change):</strong> During the first week after the rebuilt checkpoint opened, the model under-predicted by ~40% (last week’s baseline was low too) because neither had seen the new capacity. Accuracy recovered after week one — showing that historical models should not be trusted blindly on day one of a major operational change.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Tech stack</h2>
+      <div class="stack-split">
+        <div class="skill-group">
+          <h3>Model</h3>
+          <div class="skill-cloud" aria-label="Model">
+            <span>Python</span>
+            <span>LightGBM</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Serving</h3>
+          <div class="skill-cloud" aria-label="Serving">
+            <span>FastAPI</span>
+            <span>Dashboard</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Data</h3>
+          <div class="skill-cloud" aria-label="Data">
+            <span>Immigration</span>
+            <span>Observatory</span>
+            <span>Holidays</span>
+            <span>Nearby ports</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Current status</h2>
+      <ul class="status-rail">
+        <li>Runs locally as a FastAPI service and interactive dashboard</li>
+        <li>Live queue tips currently use a transparent time-of-day rule while 15-minute official queue snapshots are collected automatically</li>
+        <li>Portfolio system — not a public operational service</li>
+      </ul>
+      <p class="shot-note">See the README for the full evaluation report. This page summarizes the key design choices, results, and limits.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year"></span> Kwok Ming Jonathan Lee</p>
+      <p><a href="../index.html">Back to homepage</a></p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

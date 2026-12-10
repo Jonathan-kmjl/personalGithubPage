@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medical Navigator — Project Case Study</title>
+  <meta name="description" content="Case study: Medical Navigator — a bilingual Hong Kong clinic guide grounded in official health notes and a public clinic directory, with automatic A&amp;E referral for emergencies. By Kwok Ming Jonathan Lee." />
+  <link rel="alternate" hreflang="en" href="medical-navigator.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="medical-navigator-zh.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-name"><span class="brand-first">Jonathan</span> <span class="brand-last">Lee</span></span><span class="brand-sep" aria-hidden="true">·</span><span class="brand-tag">Portfolio</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#ai">Capabilities</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+          <li class="lang-switch" aria-label="Language">
+            <span class="lang-current" aria-current="page">EN</span>
+            <a href="medical-navigator-zh.html" lang="zh-Hant">繁</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="case wrap">
+    <a class="back-link" href="../index.html#projects">← Back to projects</a>
+
+    <header class="case-hero">
+      <p class="eyebrow">Applied AI · Hybrid RAG</p>
+      <h1>Medical Navigator</h1>
+      <p class="summary">A bilingual clinic navigator for Hong Kong. It answers from official public health guidance, matches real clinics from a public directory, and never diagnoses.</p>
+      <dl class="case-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>Solo Builder</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>Python · Gemini · SQLite · Cloud Run</dd>
+        </div>
+      </dl>
+      <div class="case-meta">
+        <a class="btn btn-primary" href="https://hk-medical-navigator-web-cbjwhndtiq-de.a.run.app/" target="_blank" rel="noopener">Live demo</a>
+        <a class="btn btn-ghost" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub profile</a>
+      </div>
+    </header>
+
+    <aside class="key-box" aria-label="Key design decisions">
+      <p class="arch-title">3 key design decisions</p>
+      <ul>
+        <li><span><strong>Grounded in official guidance</strong> — Answers come from published Hong Kong health articles with checked citations, not the AI model’s memory.</span></li>
+        <li><span><strong>Emergency safety first</strong> — Clear emergency symptoms skip the clinic search and immediately point to Hospital Authority A&amp;E and 999.</span></li>
+        <li><span><strong>Directory-backed clinics</strong> — Clinic results come from a structured database lookup rather than AI text generation, so the model cannot invent a clinic.</span></li>
+      </ul>
+    </aside>
+
+    <section class="case-section">
+      <h2>Problem</h2>
+      <p>When someone asks which doctor to see, a typical AI chat gives a generic reply with no verified source and no real nearby clinic.</p>
+      <p>A trustworthy guide needs to do three things:</p>
+      <div class="skill-cloud" aria-label="What a trustworthy guide needs">
+        <span>Stay inside official guidance</span>
+        <span>Match real clinics</span>
+        <span>Stop on emergencies</span>
+      </div>
+      <p>This system is a navigation aid for non-urgent care in Hong Kong. It is not a medical device and never gives a diagnosis or prescription.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>How it works</h2>
+      <div class="arch-box">
+        <div class="flow" aria-label="Architecture flow">
+          <p class="flow-box">Question</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">Emergency check</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">Official notes + clinic directory</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">Short answer with sources</p>
+        </div>
+        <p class="arch-title">Data flow</p>
+        <ul class="arch-flow">
+          <li>Accepts questions in English or Traditional Chinese (including Cantonese phrasing) and extracts key symptoms and district</li>
+          <li>Checks for emergency red flags before suggesting any clinic; a match routes straight to Hospital Authority A&amp;E and 999</li>
+          <li>Otherwise searches official Centre for Health Protection (CHP) health articles and queries public clinic records by district and specialty</li>
+          <li>Returns a concise bilingual summary with verified citations, backed by fail-closed safety checks that block diagnoses or medication advice</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>What the tests showed</h2>
+      <ul class="status-rail">
+        <li>On a fixed 52-question bilingual test set, the emergency check caught 100% of labeled emergencies with 0 false alarms on routine queries.</li>
+        <li>On a 60-case clinical safety benchmark, the output guardrail blocked 100% of unsafe responses (such as diagnoses or drug advice) with 0 false blocks after calibration.</li>
+        <li>With bilingual symptom extraction active, a relevant official health note appeared in the top 5 results about 91% of the time, and all 44 non-emergency questions returned at least one matching clinic.</li>
+      </ul>
+      <p><strong>Known limits:</strong> Without symptom extraction, raw Chinese keyword search drops to about 10% because SQLite’s built-in text index does not split Chinese words. Semantic (embedding) search was not re-scored locally from Hong Kong due to Gemini API regional restrictions, and is evaluated from supported cloud regions instead.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Tech stack</h2>
+      <div class="stack-split">
+        <div class="skill-group">
+          <h3>App &amp; Cloud</h3>
+          <div class="skill-cloud" aria-label="App and Cloud">
+            <span>Python</span>
+            <span>FastAPI</span>
+            <span>React</span>
+            <span>Cloud Run</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>AI</h3>
+          <div class="skill-cloud" aria-label="AI">
+            <span>Gemini</span>
+            <span>Hybrid RAG</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Data</h3>
+          <div class="skill-cloud" aria-label="Data">
+            <span>SQLite</span>
+            <span>CHP notes</span>
+            <span>Public clinic records</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Checks</h3>
+          <div class="skill-cloud" aria-label="Checks">
+            <span>Fixed question set</span>
+            <span>Safety rules</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Current status</h2>
+      <ul class="status-rail">
+        <li>Live web demo deployed on Cloud Run</li>
+        <li>Supports English and Traditional Chinese answers</li>
+        <li>Portfolio demonstration only — not a public medical service</li>
+      </ul>
+      <p class="shot-note">Source code stays private. This page summarizes the key design choices, test results, and known limits.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year"></span> Kwok Ming Jonathan Lee</p>
+      <p><a href="../index.html">Back to homepage</a></p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>
