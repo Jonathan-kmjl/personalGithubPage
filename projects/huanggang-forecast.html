@@ -49,9 +49,14 @@
         </div>
       </dl>
       <div class="case-meta">
-        <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast/blob/main/README.md" target="_blank" rel="noopener">README</a>
+        <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast/blob/main/README.md" target="_blank" rel="noopener">Full Report (GitHub README)</a>
       </div>
     </header>
+
+    <aside class="readme-callout" aria-label="Full report reference">
+      <p class="readme-callout-title">Important · Full Technical Report</p>
+      <p>This page presents the key design decisions and verified performance tables. For the complete methodology, dataset breakdown, SHAP explainability charts, and reproducible evaluation scripts, please refer to the <a href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast/blob/main/README.md" target="_blank" rel="noopener">GitHub README</a>.</p>
+    </aside>
 
     <aside class="key-box" aria-label="Key design decisions">
       <p class="arch-title">3 key design decisions</p>
@@ -97,27 +102,229 @@
     </section>
 
     <section class="case-section">
-      <h2>What the tests showed</h2>
+      <h2>Model Performance Report</h2>
+      <p>All results below come from strict chronological holdout testing (trained only on dates before the evaluation window, with zero future data leakage). <strong>WMAPE</strong> is volume-weighted percentage error, and <strong>MASE &lt; 1</strong> means beating the “same weekday last week” baseline.</p>
+
       <ul class="status-rail">
-        <li>On the latest 28 days held out from training, next-day error (WMAPE) was 4.8% for arrivals and 4.3% for departures — beating “same weekday last week” (6.9% and 7.0%).</li>
-        <li>In daily terms, that cuts forecasting error by roughly 1,200 arriving and 1,500 departing passengers per day.</li>
-        <li>The 80% prediction range covered 82% of arrival days and 86% of departure days in that window (and the 90% range covered 93% and 96%).</li>
+        <li>Next-day error stayed under 5% (4.76% arrivals, 4.26% departures), beating “same weekday last week” (6.92% and 6.98%) by 31%–39%.</li>
+        <li>In daily operations, that cuts forecasting error by roughly 1,210 arriving and 1,530 departing passengers per day.</li>
+        <li>Across all 6 Shenzhen–Hong Kong land borders combined, next-day error averaged 3.66% (arrivals) and 3.23% (departures).</li>
       </ul>
-      <div class="sys-grid">
-        <article>
-          <h3>1-to-3-day &amp; 6-port accuracy</h3>
-          <p>Next-day error stays below 5% (4.8% arrivals, 4.3% departures), and days 2–3 hold at 5.6%–6.2% (arrivals) and 5.8% (departures) — beating last week across all three days. Across all 6 Shenzhen–Hong Kong land borders combined, next-day error was 3.7% (arrivals) and 3.2% (departures).</p>
-        </article>
-        <article>
-          <h3>6-model benchmark (why LightGBM)</h3>
-          <p>Tested 6 approaches on the same chronological split: last-week baseline, 4-week average, linear Ridge, XGBoost, LightGBM, and a 3-model blend. Tree models clearly beat linear regression (14.9%–18.4% error). LightGBM was chosen for serving for its balance of accuracy (5.3%–5.5% 3-day average error), fast CPU retraining, and single-model simplicity.</p>
-        </article>
-        <article>
-          <h3>Rolling check &amp; stress tests</h3>
-          <p>Across 9 independent 3-day rolling windows after the new building opened, error averaged 5.0% (arrivals) and 4.9% (departures), vs. 7.3% and 6.9% for last week. On controlled weekday stress tests, a Hong Kong public holiday raised arrivals by ~23%, a holiday eve raised departures by ~12%, and Typhoon Signal No. 8 cut both directions by ~12–15%. <em>(Sensitivity checks; the 28-day holdout had no public holidays.)</em></p>
-        </article>
+
+      <h3 class="report-subhead">1. Huanggang 1-to-3-Day Direct Forecast (Last 28-Day Holdout)</h3>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Direction</th>
+              <th>Horizon</th>
+              <th class="num">Model WMAPE</th>
+              <th class="num">Last-Week Baseline</th>
+              <th class="num">Daily MAE</th>
+              <th class="num">MASE</th>
+              <th class="num">80% Band Coverage</th>
+              <th class="num">90% Band Coverage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight">
+              <td>Arrival</td>
+              <td>Day 1 (h=1)</td>
+              <td class="num"><strong>4.76%</strong></td>
+              <td class="num">6.92%</td>
+              <td class="num">2,667 pax</td>
+              <td class="num">0.69</td>
+              <td class="num">82.1%</td>
+              <td class="num">92.9%</td>
+            </tr>
+            <tr>
+              <td>Arrival</td>
+              <td>Day 2 (h=2)</td>
+              <td class="num"><strong>6.18%</strong></td>
+              <td class="num">6.92%</td>
+              <td class="num">3,461 pax</td>
+              <td class="num">0.89</td>
+              <td class="num">78.6%</td>
+              <td class="num">100.0%</td>
+            </tr>
+            <tr>
+              <td>Arrival</td>
+              <td>Day 3 (h=3)</td>
+              <td class="num"><strong>5.60%</strong></td>
+              <td class="num">6.92%</td>
+              <td class="num">3,133 pax</td>
+              <td class="num">0.81</td>
+              <td class="num">85.7%</td>
+              <td class="num">96.4%</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>Departure</td>
+              <td>Day 1 (h=1)</td>
+              <td class="num"><strong>4.26%</strong></td>
+              <td class="num">6.98%</td>
+              <td class="num">2,396 pax</td>
+              <td class="num">0.61</td>
+              <td class="num">85.7%</td>
+              <td class="num">96.4%</td>
+            </tr>
+            <tr>
+              <td>Departure</td>
+              <td>Day 2 (h=2)</td>
+              <td class="num"><strong>5.84%</strong></td>
+              <td class="num">6.98%</td>
+              <td class="num">3,287 pax</td>
+              <td class="num">0.84</td>
+              <td class="num">96.4%</td>
+              <td class="num">100.0%</td>
+            </tr>
+            <tr>
+              <td>Departure</td>
+              <td>Day 3 (h=3)</td>
+              <td class="num"><strong>5.84%</strong></td>
+              <td class="num">6.98%</td>
+              <td class="num">3,284 pax</td>
+              <td class="num">0.84</td>
+              <td class="num">92.9%</td>
+              <td class="num">100.0%</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <p><strong>Known limit (facility change):</strong> During the first week after the rebuilt checkpoint opened, the model under-predicted by ~40% (last week’s baseline was low too) because neither had seen the new capacity. Accuracy recovered after week one — showing that historical models should not be trusted blindly on day one of a major operational change.</p>
+      <p class="report-note">Weekday vs. weekend (h=1): weekday error is 3.77% (arrivals) and 3.34% (departures); weekend error is 6.24% and 5.77%, reflecting higher leisure volatility. On 9 independent post-opening 3-day rolling windows, mean MAPE was 5.02% (arrivals) and 4.88% (departures) vs. 7.26% and 6.94% for last week.</p>
+
+      <h3 class="report-subhead">2. Six-Model Fair Benchmark (Huanggang 3-Day Mean WMAPE)</h3>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Model (Same Time Split &amp; Features)</th>
+              <th class="num">Arrival WMAPE</th>
+              <th class="num">Departure WMAPE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Same weekday last week (Seasonal Naive)</td>
+              <td class="num">6.92%</td>
+              <td class="num">6.98%</td>
+            </tr>
+            <tr>
+              <td>4-week same-weekday average</td>
+              <td class="num">7.49%</td>
+              <td class="num">5.31%</td>
+            </tr>
+            <tr>
+              <td>Linear Ridge regression</td>
+              <td class="num">14.92%</td>
+              <td class="num">18.40%</td>
+            </tr>
+            <tr>
+              <td>XGBoost</td>
+              <td class="num"><strong>4.89%</strong></td>
+              <td class="num">5.62%</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>LightGBM (production model)</strong></td>
+              <td class="num">5.51%</td>
+              <td class="num"><strong>5.31%</strong></td>
+            </tr>
+            <tr>
+              <td>3-model blend (LightGBM + XGBoost + Last Week)</td>
+              <td class="num">5.48%</td>
+              <td class="num">5.45%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="report-note"><strong>Why LightGBM:</strong> LightGBM won Departure overall and Arrival on next-day forecasts (4.76% vs. XGBoost 5.09%), retrains on CPU in seconds, and keeps a single maintainable serving path. The 3-model blend did not outperform a single tree model enough to justify added complexity.</p>
+
+      <h3 class="report-subhead">3. Domain Sanity &amp; Stress Tests (Huanggang Weekday Baseline, h=1)</h3>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Scenario</th>
+              <th class="num">Arrival Change</th>
+              <th class="num">Departure Change</th>
+              <th>Real-World Sanity Check</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Typhoon Signal No. 8</td>
+              <td class="num"><strong>-12.24%</strong> (-5,713)</td>
+              <td class="num"><strong>-14.66%</strong> (-7,198)</td>
+              <td class="wrap-cell">Strong drop in both directions under severe weather</td>
+            </tr>
+            <tr>
+              <td>Typhoon Signal No. 3</td>
+              <td class="num">-2.70% (-1,259)</td>
+              <td class="num">-0.97% (-478)</td>
+              <td class="wrap-cell">Mild drop, strictly smaller than Signal No. 8</td>
+            </tr>
+            <tr>
+              <td>Heavy Rainstorm (80 mm)</td>
+              <td class="num"><strong>-6.46%</strong> (-3,015)</td>
+              <td class="num"><strong>-8.96%</strong> (-4,401)</td>
+              <td class="wrap-cell">Heavy rain suppresses discretionary crossings</td>
+            </tr>
+            <tr>
+              <td>HK Public Holiday Eve</td>
+              <td class="num">-0.09% (-44)</td>
+              <td class="num"><strong>+12.11%</strong> (+5,950)</td>
+              <td class="wrap-cell">Pre-holiday northbound departure rush</td>
+            </tr>
+            <tr>
+              <td>HK Public Holiday</td>
+              <td class="num"><strong>+23.00%</strong> (+10,738)</td>
+              <td class="num">-0.44% (-217)</td>
+              <td class="wrap-cell">Strong inbound surge back into Hong Kong</td>
+            </tr>
+            <tr>
+              <td>HK Long-Weekend Last Day</td>
+              <td class="num"><strong>+16.28%</strong> (+7,600)</td>
+              <td class="num"><strong>-7.86%</strong> (-3,858)</td>
+              <td class="wrap-cell">Asymmetric return wave (arrivals up, departures down)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="report-note">Because the 28-day holdout window contained no public holidays, the holiday figures above are controlled what-if sensitivity tests rather than measured holiday weeks.</p>
+
+      <h3 class="report-subhead">4. Cold-Start Stress Test (Trained Before New Checkpoint Opened)</h3>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Post-Opening Slice (Trained Before 12 Oct 2026)</th>
+              <th class="num">Arrival WMAPE</th>
+              <th class="num">Departure WMAPE</th>
+              <th class="num">80% Band Coverage (Arrival)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Opening week (first 7 days)</td>
+              <td class="num">38.92%</td>
+              <td class="num">43.02%</td>
+              <td class="num">0.0%</td>
+            </tr>
+            <tr>
+              <td>After day 7 (next 51 days)</td>
+              <td class="num">7.90%</td>
+              <td class="num">6.29%</td>
+              <td class="num">68.6%</td>
+            </tr>
+            <tr>
+              <td>All 58 post-opening days</td>
+              <td class="num">11.21%</td>
+              <td class="num">10.69%</td>
+              <td class="num">60.3%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="report-note"><strong>Known limit:</strong> During the first week after the rebuilt checkpoint opened, both the model (~39%–43% error) and the last-week baseline (53%–58% error) severely under-predicted because neither had seen the new capacity. Accuracy recovered after week one — showing that historical models should not be trusted blindly on day one of a major facility change.</p>
     </section>
 
     <section class="case-section">
@@ -156,7 +363,7 @@
         <li>Live queue tips currently use a transparent time-of-day rule while 15-minute official queue snapshots are collected automatically</li>
         <li>Portfolio system — not a public operational service</li>
       </ul>
-      <p class="shot-note">See the README for the full evaluation report. This page summarizes the key design choices, results, and limits.</p>
+      <p class="shot-note">For full evaluation tables, SHAP explainability analysis, dataset audit, and reproduction steps, please refer to the <a href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast/blob/main/README.md" target="_blank" rel="noopener">GitHub README</a>.</p>
     </section>
   </main>
 

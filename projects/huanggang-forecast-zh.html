@@ -49,9 +49,14 @@
         </div>
       </dl>
       <div class="case-meta">
-        <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast/blob/main/README.md" target="_blank" rel="noopener">README</a>
+        <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast/blob/main/README.md" target="_blank" rel="noopener">完整報告（GitHub README）</a>
       </div>
     </header>
+
+    <aside class="readme-callout" aria-label="完整報告提示">
+      <p class="readme-callout-title">重要提示 · 完整技術報告</p>
+      <p>本頁重點呈現核心設計與已驗證的模型效能數據表。如需查閱完整建模細節、數據來源對照、SHAP 可解釋性圖表及可重現的評估指令，請務必參閱 <a href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast/blob/main/README.md" target="_blank" rel="noopener">GitHub README</a>。</p>
+    </aside>
 
     <aside class="key-box" aria-label="關鍵設計決策">
       <p class="arch-title">3 個核心設計決策</p>
@@ -97,27 +102,229 @@
     </section>
 
     <section class="case-section">
-      <h2>測試結果</h2>
+      <h2>模型效能報告</h2>
+      <p>以下所有指標均在嚴格按時間順序切分的獨立驗證集上測得（確保零未來資訊洩漏）。<strong>WMAPE</strong> 為按客流量加權的百分比誤差；<strong>MASE &lt; 1</strong> 代表平均誤差優於「上星期同日」基準。</p>
+
       <ul class="status-rail">
-        <li>在最近 28 天未參與訓練的獨立驗證期間，次日預測誤差（WMAPE）為入境 4.8%、出境 4.3%，優於「上星期同日」基準（6.9% 與 7.0%）。</li>
-        <li>換算成實際人次，每日平均減少約 1,200 名入境及 1,500 名出境旅客的估算誤差。</li>
-        <li>80% 預測區間在此期間涵蓋了 82% 的入境日與 86% 的出境日（90% 區間則分別達 93% 與 96%）。</li>
+        <li>次日預測誤差低於 5%（入境 4.76%、出境 4.26%），較「上星期同日」基準（6.92% 與 6.98%）改善約 31%–39%。</li>
+        <li>換算成日常營運人次，每日平均減少約 1,210 名入境及 1,530 名出境旅客的估算誤差。</li>
+        <li>套用至全港 6 個深港陸路口岸合計，次日平均誤差為入境 3.66%、出境 3.23%。</li>
       </ul>
-      <div class="sys-grid">
-        <article>
-          <h3>未來 1–3 日與全港 6 口岸表現</h3>
-          <p>次日誤差維持在 5% 以內（入境 4.8%、出境 4.3%），第 2 至 3 日亦保持在入境 5.6%–6.2%、出境 5.8%，三天均優於上星期基準。套用至全港 6 個深港陸路口岸合計，次日平均誤差為入境 3.7%、出境 3.2%。</p>
-        </article>
-        <article>
-          <h3>6 款模型基準對照（選用 LightGBM 原因）</h3>
-          <p>在相同時間切分點比較 6 種方案：上星期基準、過去四週平均、線性回歸（Ridge）、XGBoost、LightGBM 及三合一混合模型。樹模型明顯優於線性回歸（14.9%–18.4% 誤差）；最終選用 LightGBM，因其於準確度（三日平均誤差 5.3%–5.5%）、CPU 快速重訓與單一模型維護成本之間取得最佳平衡。</p>
-        </article>
-        <article>
-          <h3>滾動驗證與情境壓力測試</h3>
-          <p>在新大樓啟用後的 9 組獨立 3 日滾動視窗測試中，平均誤差為入境 5.0%、出境 4.9%，顯著優於上星期基準（7.3% 與 6.9%）。在平日對照壓力測試中，香港公眾假期令入境升約 23%、假期前夕令出境升約 12%，八號風球則使雙向人流下降約 12–15%。<em>（屬敏感度測試；28 天驗證期內並無公眾假期。）</em></p>
-        </article>
+
+      <h3 class="report-subhead">1. 皇崗口岸未來 1–3 日直接預測表現（最近 28 天獨立驗證）</h3>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>方向</th>
+              <th>預測期</th>
+              <th class="num">模型 WMAPE</th>
+              <th class="num">上星期基準</th>
+              <th class="num">每日誤差 (MAE)</th>
+              <th class="num">MASE</th>
+              <th class="num">80% 區間覆蓋率</th>
+              <th class="num">90% 區間覆蓋率</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight">
+              <td>入境 (Arrival)</td>
+              <td>第 1 日 (h=1)</td>
+              <td class="num"><strong>4.76%</strong></td>
+              <td class="num">6.92%</td>
+              <td class="num">2,667 人次</td>
+              <td class="num">0.69</td>
+              <td class="num">82.1%</td>
+              <td class="num">92.9%</td>
+            </tr>
+            <tr>
+              <td>入境 (Arrival)</td>
+              <td>第 2 日 (h=2)</td>
+              <td class="num"><strong>6.18%</strong></td>
+              <td class="num">6.92%</td>
+              <td class="num">3,461 人次</td>
+              <td class="num">0.89</td>
+              <td class="num">78.6%</td>
+              <td class="num">100.0%</td>
+            </tr>
+            <tr>
+              <td>入境 (Arrival)</td>
+              <td>第 3 日 (h=3)</td>
+              <td class="num"><strong>5.60%</strong></td>
+              <td class="num">6.92%</td>
+              <td class="num">3,133 人次</td>
+              <td class="num">0.81</td>
+              <td class="num">85.7%</td>
+              <td class="num">96.4%</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>出境 (Departure)</td>
+              <td>第 1 日 (h=1)</td>
+              <td class="num"><strong>4.26%</strong></td>
+              <td class="num">6.98%</td>
+              <td class="num">2,396 人次</td>
+              <td class="num">0.61</td>
+              <td class="num">85.7%</td>
+              <td class="num">96.4%</td>
+            </tr>
+            <tr>
+              <td>出境 (Departure)</td>
+              <td>第 2 日 (h=2)</td>
+              <td class="num"><strong>5.84%</strong></td>
+              <td class="num">6.98%</td>
+              <td class="num">3,287 人次</td>
+              <td class="num">0.84</td>
+              <td class="num">96.4%</td>
+              <td class="num">100.0%</td>
+            </tr>
+            <tr>
+              <td>出境 (Departure)</td>
+              <td>第 3 日 (h=3)</td>
+              <td class="num"><strong>5.84%</strong></td>
+              <td class="num">6.98%</td>
+              <td class="num">3,284 人次</td>
+              <td class="num">0.84</td>
+              <td class="num">92.9%</td>
+              <td class="num">100.0%</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <p><strong>已知限制（設施變動）：</strong>新聯檢大樓啟用首週，模型預測低估約四成（「上星期同日」同樣偏低），因兩者均未見過新大樓的通關容量。首週過後，隨近期數據反映新常態，誤差隨即回落——反映以舊口岸訓練的模型，不應在新設施啟用首日盲目用作排班依據。</p>
+      <p class="report-note">平日 vs. 週末（h=1）：平日誤差為入境 3.77%、出境 3.34%；週末為 6.24% 與 5.77%，反映週末消閒出行波幅較大。於新大樓啟用後的 9 組獨立 3 日滾動視窗測試中，平均 MAPE 為入境 5.02%、出境 4.88%，優於上星期基準（7.26% 與 6.94%）。</p>
+
+      <h3 class="report-subhead">2. 六款模型同條件基準對照（皇崗三日平均 WMAPE）</h3>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>模型（相同時間切分點與特徵）</th>
+              <th class="num">入境 WMAPE</th>
+              <th class="num">出境 WMAPE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>上星期同日 (Seasonal Naive)</td>
+              <td class="num">6.92%</td>
+              <td class="num">6.98%</td>
+            </tr>
+            <tr>
+              <td>過去四週同星期平均</td>
+              <td class="num">7.49%</td>
+              <td class="num">5.31%</td>
+            </tr>
+            <tr>
+              <td>線性回歸 (Ridge)</td>
+              <td class="num">14.92%</td>
+              <td class="num">18.40%</td>
+            </tr>
+            <tr>
+              <td>XGBoost</td>
+              <td class="num"><strong>4.89%</strong></td>
+              <td class="num">5.62%</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>LightGBM（線上採用模型）</strong></td>
+              <td class="num">5.51%</td>
+              <td class="num"><strong>5.31%</strong></td>
+            </tr>
+            <tr>
+              <td>三合一混合模型 (LightGBM + XGBoost + 上星期)</td>
+              <td class="num">5.48%</td>
+              <td class="num">5.45%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="report-note"><strong>為何選用 LightGBM：</strong>LightGBM 於出境三日平均及入境次日預測（4.76% vs. XGBoost 5.09%）表現最穩定，能在 CPU 上數秒完成重訓並保持單一易維護的服務路徑；三合一混合模型未帶來足夠增益以抵消額外複雜度。</p>
+
+      <h3 class="report-subhead">3. 領域合理性與情境壓力測試（皇崗平日基準，h=1）</h3>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>測試情境</th>
+              <th class="num">入境客流變化</th>
+              <th class="num">出境客流變化</th>
+              <th>業務合理性檢核</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>八號熱帶氣旋信號</td>
+              <td class="num"><strong>-12.24%</strong> (-5,713)</td>
+              <td class="num"><strong>-14.66%</strong> (-7,198)</td>
+              <td class="wrap-cell">惡劣天氣顯著抑制雙向過境需求</td>
+            </tr>
+            <tr>
+              <td>三號熱帶氣旋信號</td>
+              <td class="num">-2.70% (-1,259)</td>
+              <td class="num">-0.97% (-478)</td>
+              <td class="wrap-cell">輕微回落，影響嚴格小於八號風球</td>
+            </tr>
+            <tr>
+              <td>暴雨（日雨量 80 mm）</td>
+              <td class="num"><strong>-6.46%</strong> (-3,015)</td>
+              <td class="num"><strong>-8.96%</strong> (-4,401)</td>
+              <td class="wrap-cell">大雨抑制非必要跨境出行</td>
+            </tr>
+            <tr>
+              <td>香港公眾假期前夕</td>
+              <td class="num">-0.09% (-44)</td>
+              <td class="num"><strong>+12.11%</strong> (+5,950)</td>
+              <td class="wrap-cell">假期前夕北上出境潮</td>
+            </tr>
+            <tr>
+              <td>香港公眾假期</td>
+              <td class="num"><strong>+23.00%</strong> (+10,738)</td>
+              <td class="num">-0.44% (-217)</td>
+              <td class="wrap-cell">假期入境回流高峰</td>
+            </tr>
+            <tr>
+              <td>香港長週末最後一日</td>
+              <td class="num"><strong>+16.28%</strong> (+7,600)</td>
+              <td class="num"><strong>-7.86%</strong> (-3,858)</td>
+              <td class="wrap-cell">典型不對稱返港潮（入境升、出境降）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="report-note">由於這 28 天驗證期內沒有公眾假期，上表假期數據屬受控敏感度壓力測試，而非實測假期週。</p>
+
+      <h3 class="report-subhead">4. 新大樓啟用冷啟動壓力測試（訓練截止於 2026-10-11 啟用前夕）</h3>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>新大樓啟用後時段</th>
+              <th class="num">入境 WMAPE</th>
+              <th class="num">出境 WMAPE</th>
+              <th class="num">入境 80% 區間覆蓋率</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>啟用首 7 日</td>
+              <td class="num">38.92%</td>
+              <td class="num">43.02%</td>
+              <td class="num">0.0%</td>
+            </tr>
+            <tr>
+              <td>第 7 日之後（51 日）</td>
+              <td class="num">7.90%</td>
+              <td class="num">6.29%</td>
+              <td class="num">68.6%</td>
+            </tr>
+            <tr>
+              <td>全部 58 個新大樓日子</td>
+              <td class="num">11.21%</td>
+              <td class="num">10.69%</td>
+              <td class="num">60.3%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="report-note"><strong>已知限制：</strong>新聯檢大樓啟用首週，模型（低估約 39%–43%）與上星期基準（誤差 53%–58%）均嚴重偏低，因兩者皆未見過新設施的通關容量。首週過後隨近期數據反映新常態，誤差迅速回落——反映舊口岸訓練的模型不應在重大設施啟用首日盲目用作排班依據。</p>
     </section>
 
     <section class="case-section">
@@ -156,7 +363,7 @@
         <li>即時過關時段建議目前採用透明的時段規則，同時由排程自動收集每 15 分鐘官方輪候快照</li>
         <li>作品集展示系統，未作為公開營運服務提供</li>
       </ul>
-      <p class="shot-note">完整評估報告請見 README。本頁重點整理核心設計決策、測試結果與已知限制。</p>
+      <p class="shot-note">完整評估數據表、SHAP 可解釋性分析、數據來源審核及重現步驟，請參閱 <a href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast/blob/main/README.md" target="_blank" rel="noopener">GitHub README</a>。</p>
     </section>
   </main>
 
