@@ -103,7 +103,20 @@
         <li>In daily terms, that cuts forecasting error by roughly 1,200 arriving and 1,500 departing passengers per day.</li>
         <li>The 80% prediction range covered 82% of arrival days and 86% of departure days in that window (and the 90% range covered 93% and 96%).</li>
       </ul>
-      <p><strong>Sanity checks:</strong> Weekday patterns and recent traffic drive predictions most. On a controlled weekday stress test, a Hong Kong public holiday raised arrivals by ~23%, a holiday eve raised departures by ~12%, and Typhoon Signal No. 8 cut both directions by ~12–15%. Because the 28-day test window had no public holidays, these are sensitivity checks rather than measured holiday weeks.</p>
+      <div class="sys-grid">
+        <article>
+          <h3>1-to-3-day &amp; 6-port accuracy</h3>
+          <p>Next-day error stays below 5% (4.8% arrivals, 4.3% departures), and days 2–3 hold at 5.6%–6.2% (arrivals) and 5.8% (departures) — beating last week across all three days. Across all 6 Shenzhen–Hong Kong land borders combined, next-day error was 3.7% (arrivals) and 3.2% (departures).</p>
+        </article>
+        <article>
+          <h3>6-model benchmark (why LightGBM)</h3>
+          <p>Tested 6 approaches on the same chronological split: last-week baseline, 4-week average, linear Ridge, XGBoost, LightGBM, and a 3-model blend. Tree models clearly beat linear regression (14.9%–18.4% error). LightGBM was chosen for serving for its balance of accuracy (5.3%–5.5% 3-day average error), fast CPU retraining, and single-model simplicity.</p>
+        </article>
+        <article>
+          <h3>Rolling check &amp; stress tests</h3>
+          <p>Across 9 independent 3-day rolling windows after the new building opened, error averaged 5.0% (arrivals) and 4.9% (departures), vs. 7.3% and 6.9% for last week. On controlled weekday stress tests, a Hong Kong public holiday raised arrivals by ~23%, a holiday eve raised departures by ~12%, and Typhoon Signal No. 8 cut both directions by ~12–15%. <em>(Sensitivity checks; the 28-day holdout had no public holidays.)</em></p>
+        </article>
+      </div>
       <p><strong>Known limit (facility change):</strong> During the first week after the rebuilt checkpoint opened, the model under-predicted by ~40% (last week’s baseline was low too) because neither had seen the new capacity. Accuracy recovered after week one — showing that historical models should not be trusted blindly on day one of a major operational change.</p>
     </section>
 
