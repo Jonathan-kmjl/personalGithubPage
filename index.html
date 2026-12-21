@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kwok Ming Jonathan Lee — AI Product Engineer</title>
-  <meta name="description" content="AI Product Engineer in Hong Kong. Shipped Secret Treehole and StockRush, plus two applied AI systems: a Hong Kong clinic navigator (RAG) and a Huanggang border passenger forecast (LightGBM)." />
+  <meta name="description" content="AI Product Engineer in Hong Kong. Shipped Secret Treehole and StockRush, plus three applied AI systems: histopathologic cancer detection (PyTorch/ONNX Grad-CAM), a Hong Kong clinic navigator (RAG), and a Huanggang border passenger forecast (LightGBM)." />
   <link rel="alternate" hreflang="en" href="index.html" />
   <link rel="alternate" hreflang="zh-Hant" href="zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,10 +53,10 @@
 
           <p class="lead">
             Shipped Secret Treehole (Web) and StockRush (iOS).<br />
-            Built two applied AI systems: a bilingual clinic navigator and a border passenger forecast.
+            Built three applied AI systems: histopathologic cancer detection (ONNX Grad-CAM), a bilingual clinic navigator, and a border passenger forecast.
           </p>
 
-          <pre class="hero-term" aria-label="Highlights"><code><span class="term-line"><span class="term-prompt">&gt;</span> shipped_products = <span class="term-val">2</span></span><span class="term-line"><span class="term-prompt">&gt;</span> ai_systems = <span class="term-val">2</span></span><span class="term-line"><span class="term-prompt">&gt;</span> platforms = <span class="term-val">web + ios</span></span></code></pre>
+          <pre class="hero-term" aria-label="Highlights"><code><span class="term-line"><span class="term-prompt">&gt;</span> shipped_products = <span class="term-val">2</span></span><span class="term-line"><span class="term-prompt">&gt;</span> ai_systems = <span class="term-val">3</span></span><span class="term-line"><span class="term-prompt">&gt;</span> platforms = <span class="term-val">web + ios</span></span></code></pre>
 
           <div class="cta-row">
             <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub</a>
@@ -66,6 +66,33 @@
 
         <aside class="featured-stack" aria-label="Featured projects">
           <p class="featured-label">Featured projects</p>
+
+          <article class="feature-card">
+            <a class="feature-card-media feature-card-media-logo feature-card-media-logo-app" href="https://histo-cancer-detection-452688031786.us-central1.run.app" target="_blank" rel="noopener">
+              <img
+                src="assets/histo-cancer-detection.jpg"
+                alt="Histopathologic Cancer Detection"
+                width="1024"
+                height="1024"
+              />
+            </a>
+            <div class="feature-card-body">
+              <p class="feature-kicker">Applied AI · Computer Vision</p>
+              <h2>Cancer Detection &amp; XAI</h2>
+              <p>Detects metastatic cancer in H&amp;E pathology patches (0.9664 test ROC-AUC) with exact zero-backprop Grad-CAM inside ONNX on Cloud Run CPU.</p>
+              <div class="badges feature-pills" aria-label="Cancer Detection stack">
+                <span class="badge">PyTorch</span>
+                <span class="badge">ONNX</span>
+                <span class="badge">Grad-CAM</span>
+                <span class="badge">Cloud Run</span>
+              </div>
+              <p class="feature-evidence">Open source · Live demo · 2026</p>
+              <div class="cta-row featured-actions">
+                <a class="btn btn-primary" href="https://histo-cancer-detection-452688031786.us-central1.run.app" target="_blank" rel="noopener">Live demo</a>
+                <a class="btn btn-ghost" href="projects/histo-cancer-detection.html">Tech report</a>
+              </div>
+            </div>
+          </article>
 
           <article class="feature-card">
             <a class="feature-card-media feature-card-media-logo feature-card-media-logo-app feature-card-media-logo-clinic" href="https://hk-medical-navigator-web-cbjwhndtiq-de.a.run.app/" target="_blank" rel="noopener">
@@ -188,6 +215,8 @@
           <div class="skill-group">
             <h3>AI systems</h3>
             <div class="skill-cloud" aria-label="AI systems">
+              <span>Computer Vision</span>
+              <span>Explainable AI (Grad-CAM)</span>
               <span>RAG</span>
               <span>Safety Guardrails</span>
               <span>ML Forecasting</span>
@@ -248,6 +277,8 @@
           <div class="skill-group">
             <h3>AI</h3>
             <div class="skill-cloud" aria-label="AI skills">
+              <span>PyTorch</span>
+              <span>ONNXRuntime</span>
               <span>Google Gemini</span>
               <span>RAG</span>
               <span>LightGBM</span>

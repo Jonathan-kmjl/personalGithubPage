@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Jonathan Lee — AI Product Engineer</title>
-  <meta name="description" content="駐香港的 AI Product Engineer。已公開推出 Secret Treehole 及 StockRush，並建立兩個應用 AI 系統：香港診所導航（RAG）與皇崗口岸客流預測（LightGBM）。" />
+  <meta name="description" content="駐香港的 AI Product Engineer。已公開推出 Secret Treehole 及 StockRush，並建立三個應用 AI 系統：組織病理癌症偵測（PyTorch/ONNX Grad-CAM）、香港診所導航（RAG）與皇崗口岸客流預測（LightGBM）。" />
   <link rel="alternate" hreflang="en" href="index.html" />
   <link rel="alternate" hreflang="zh-Hant" href="zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,10 +53,10 @@
 
           <p class="lead">
             已公開推出 Secret Treehole（Web）與 StockRush（iOS）。<br />
-            另建立兩個應用 AI 系統：香港診所導航，以及皇崗口岸客流預測。
+            另建立三個應用 AI 系統：組織病理癌症偵測（ONNX Grad-CAM）、香港診所導航，以及皇崗口岸客流預測。
           </p>
 
-          <pre class="hero-term" aria-label="重點"><code><span class="term-line"><span class="term-prompt">&gt;</span> shipped_products = <span class="term-val">2</span></span><span class="term-line"><span class="term-prompt">&gt;</span> ai_systems = <span class="term-val">2</span></span><span class="term-line"><span class="term-prompt">&gt;</span> platforms = <span class="term-val">web + ios</span></span></code></pre>
+          <pre class="hero-term" aria-label="重點"><code><span class="term-line"><span class="term-prompt">&gt;</span> shipped_products = <span class="term-val">2</span></span><span class="term-line"><span class="term-prompt">&gt;</span> ai_systems = <span class="term-val">3</span></span><span class="term-line"><span class="term-prompt">&gt;</span> platforms = <span class="term-val">web + ios</span></span></code></pre>
 
           <div class="cta-row">
             <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub</a>
@@ -66,6 +66,33 @@
 
         <aside class="featured-stack" aria-label="精選作品">
           <p class="featured-label">精選作品</p>
+
+          <article class="feature-card">
+            <a class="feature-card-media feature-card-media-logo feature-card-media-logo-app" href="https://histo-cancer-detection-452688031786.us-central1.run.app" target="_blank" rel="noopener">
+              <img
+                src="assets/histo-cancer-detection.jpg"
+                alt="Histopathologic Cancer Detection"
+                width="1024"
+                height="1024"
+              />
+            </a>
+            <div class="feature-card-body">
+              <p class="feature-kicker">應用 AI · 電腦視覺</p>
+              <h2>Cancer Detection &amp; XAI</h2>
+              <p>針對 H&amp;E 病理切片偵測轉移性癌症（測試集 ROC-AUC 0.9664），並於 ONNX 內建免反向傳播 Exact Grad-CAM 部署於 Cloud Run CPU。</p>
+              <div class="badges feature-pills" aria-label="Cancer Detection 技術">
+                <span class="badge">PyTorch</span>
+                <span class="badge">ONNX</span>
+                <span class="badge">Grad-CAM</span>
+                <span class="badge">Cloud Run</span>
+              </div>
+              <p class="feature-evidence">開源 · 線上展示 · 2026</p>
+              <div class="cta-row featured-actions">
+                <a class="btn btn-primary" href="https://histo-cancer-detection-452688031786.us-central1.run.app" target="_blank" rel="noopener">線上體驗</a>
+                <a class="btn btn-ghost" href="projects/histo-cancer-detection-zh.html">技術報告</a>
+              </div>
+            </div>
+          </article>
 
           <article class="feature-card">
             <a class="feature-card-media feature-card-media-logo feature-card-media-logo-app feature-card-media-logo-clinic" href="https://hk-medical-navigator-web-cbjwhndtiq-de.a.run.app/" target="_blank" rel="noopener">
@@ -188,6 +215,8 @@
           <div class="skill-group">
             <h3>AI 系統</h3>
             <div class="skill-cloud" aria-label="AI 系統">
+              <span>電腦視覺</span>
+              <span>可解釋 AI（Grad-CAM）</span>
               <span>RAG</span>
               <span>安全護欄（Guardrails）</span>
               <span>機器學習預測</span>
@@ -248,6 +277,8 @@
           <div class="skill-group">
             <h3>AI</h3>
             <div class="skill-cloud" aria-label="AI 技能">
+              <span>PyTorch</span>
+              <span>ONNXRuntime</span>
               <span>Google Gemini</span>
               <span>RAG</span>
               <span>LightGBM</span>
