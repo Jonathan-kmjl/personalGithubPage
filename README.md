@@ -23,7 +23,8 @@ Keep existing `app-ads.txt` in that repo if AdMob still needs it — merge rathe
 ## Contents
 
 - Homepage EN (`index.html`) + Traditional Chinese / Cantonese (`zh.html`)
-- Four featured cards: two public products (Secret Treehole, StockRush) and two applied AI systems (Medical Navigator, Huanggang Forecast)
-- Case studies under `projects/` in English and Traditional Chinese. The AI pages have no screenshots.
+- Five featured cards: two public products (Secret Treehole, StockRush) and three applied AI systems (Histopathologic Cancer Detection & XAI, Medical Navigator, Huanggang Forecast)
+- Case studies and technical reports under `projects/` in English and Traditional Chinese, including:
+  - **Histopathologic Cancer Detection & Explainability** ([EN](projects/histo-cancer-detection.html) · [繁體中文](projects/histo-cancer-detection-zh.html)) — Open-source repo: [`deepLearningDemo-histoSlideCancerDetection`](https://github.com/Jonathan-kmjl/deepLearningDemo-histoSlideCancerDetection) (EfficientNet-B0 on official PCam, 0.9664 test ROC-AUC, exact zero-backprop Grad-CAM inside ONNX, Grad-CAM error analysis galleries)
 - Other private repos inform skills only — no extra project cards or private product details
-- Facts sourced from private GitHub repos + live/App Store listings — no invented metrics
+- Facts sourced from GitHub repos + live/App Store listings — no invented metrics
