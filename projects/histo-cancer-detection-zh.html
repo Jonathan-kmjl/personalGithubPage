@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>組織病理癌症偵測與可解釋性 AI — 技術報告</title>
-  <meta name="description" content="技術報告：Histopathologic Cancer Detection &amp; Explainability — 採用官方 PCam 與 EfficientNet-B0（Test ROC-AUC 0.9664），將 Exact Grad-CAM 編進 ONNX 並部署於 Google Cloud Run。Kwok Ming Jonathan Lee 作品。" />
+  <title>Cancer Detection &amp; XAI — 專案案例</title>
+  <meta name="description" content="專案案例：Cancer Detection &amp; XAI — 偵測淋巴結病理影像中的癌細胞（測試集 ROC-AUC 0.9664），並內建視覺熱力圖解釋結果，可於低成本雲端 CPU 運行。Kwok Ming Jonathan Lee 作品。" />
   <link rel="alternate" hreflang="en" href="histo-cancer-detection.html" />
   <link rel="alternate" hreflang="zh-Hant" href="histo-cancer-detection-zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
 </head>
 <body>
@@ -35,135 +35,150 @@
     <a class="back-link" href="../zh.html#projects">← 返回作品</a>
 
     <header class="case-hero">
-      <p class="eyebrow">應用 AI · 電腦視覺 · 技術報告</p>
-      <h1>Histopathologic Cancer Detection &amp; Explainability</h1>
-      <p class="summary">針對 H&amp;E 淋巴結組織病理切片的轉移性癌症偵測系統。結合 EfficientNet-B0、編入 ONNX 的免反向傳播 Exact Grad-CAM 與組織學錯誤分析，並封裝為輕量級 CPU 推論容器。</p>
+      <p class="eyebrow">應用 AI · 電腦視覺</p>
+      <h1>Cancer Detection &amp; XAI</h1>
+      <p class="summary">針對淋巴結病理切片的癌症影像篩檢示範系統。除了預測風險機率，亦會同步標出影響判斷的組織區域，並能以低成本在一般雲端 CPU 上運行。</p>
       <dl class="case-facts">
         <div>
           <dt>角色</dt>
           <dd>獨立開發</dd>
         </div>
         <div>
-          <dt>資料集</dt>
-          <dd>官方 PCam（327,680 張 · 10×）</dd>
-        </div>
-        <div>
           <dt>技術架構</dt>
-          <dd>PyTorch · EfficientNet-B0 · ONNX · FastAPI · Cloud Run</dd>
+          <dd>Python · PyTorch · ONNX · Cloud Run</dd>
         </div>
       </dl>
       <div class="case-meta">
-        <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl/deepLearningDemo-histoSlideCancerDetection" target="_blank" rel="noopener">GitHub 開源庫</a>
+        <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl/deepLearningDemo-histoSlideCancerDetection" target="_blank" rel="noopener">完整報告（GitHub）</a>
       </div>
     </header>
 
-    <aside class="key-box" aria-label="核心工程與科學決策">
-      <p class="arch-title">3 個核心工程與科學決策</p>
+    <aside class="readme-callout" aria-label="完整報告提示">
+      <p class="readme-callout-title">重要提示 · 完整技術細節</p>
+      <p>本頁以精簡方式呈現核心設計、測試表現與視覺檢查發現。如需查閱完整方法論、訓練程式、熱力圖推導及部署設定，請參閱 <a href="https://github.com/Jonathan-kmjl/deepLearningDemo-histoSlideCancerDetection" target="_blank" rel="noopener">GitHub 開源庫</a>。</p>
+    </aside>
+
+    <aside class="key-box" aria-label="關鍵設計決策">
+      <p class="arch-title">3 個核心設計決策</p>
       <ul>
-        <li><span><strong>Exact Grad-CAM 編進 ONNX（零反向傳播）</strong> — 因 EfficientNet-B0 分類頭為 Global Average Pooling → Linear(1280, 1)，正類別 Grad-CAM 可化簡為 <code>ReLU(Σ w_c · F_c)</code>。直接匯出至 ONNX 圖後，Cloud Run 純 CPU 無須安裝 PyTorch 即可單次前向同時輸出癌症機率與熱力圖。</span></li>
-        <li><span><strong>官方 PCam 與防資料洩漏設計</strong> — 採用官方 PatchCamelyon HDF5（而非移除切片資訊的 Kaggle 匿名子集），將 96×96 放大至 224×224 以取得 7×7 Grad-CAM 解析度，並於 WSI 推論腳本內建 10×（~0.97 µm/px）倍率對齊與切片 metadata 防洩漏檢查。</span></li>
-        <li><span><strong>超越單一 AUC 的可解釋性稽核</strong> — 在完整 patch 的 Grad-CAM 上疊加 PCam 中心 32×32 標籤定義框，成功揭露 Top False Positives 的結構性根因：模型其實正確辨識出邊緣腫瘤細胞巢，但因中心框內為正常組織而被標記為誤報。</span></li>
+        <li><span><strong>內建視覺化解釋</strong> — 每次預測都會同步產生熱力圖，標示模型參考的組織位置；匯出後無須龐大深度學習套件，即可於低成本 CPU 伺服器運行。</span></li>
+        <li><span><strong>採用官方資料並防洩漏</strong> — 使用官方 PatchCamelyon (PCam) 資料集並按切片嚴格切分訓練與測試，確保分數能反映面對未知切片的真實表現。</span></li>
+        <li><span><strong>透過圖像檢查真正誤差原因</strong> — 檢視高信心誤判的熱力圖後發現：許多所謂「誤報」，其實是模型正確偵測到了位於資料集中心計分框以外的真實癌細胞。</span></li>
       </ul>
     </aside>
 
     <section class="case-section">
-      <h2>一、背景與問題定義</h2>
-      <p>淋巴結全玻片影像（WSI）中的轉移性癌症偵測是計算病理學的經典基準任務。與只報告單一 AUC 分數的黑盒分類器不同，本專案將<strong>可重現性、可解釋性、病理組織學錯誤分析</strong>與<strong>低成本雲端部署</strong>視為同等重要的工程指標。</p>
-      <div class="skill-cloud" aria-label="核心目標">
-        <span>無洩漏泛化驗證</span>
-        <span>可解釋 Grad-CAM</span>
-        <span>組織學 FP/FN 稽核</span>
-        <span>零閒置成本 CPU 部署</span>
+      <h2>問題背景</h2>
+      <p>在顯微鏡病理切片中尋找轉移癌細胞既耗時又需要高度專注。如果 AI 模型只給出一個百分比數字而無法解釋原因，使用者很難信任它的判斷，也難以發現模型在哪裡容易出錯。</p>
+      <p>一個實用的示範系統需要同時兼顧三件事：</p>
+      <div class="skill-cloud" aria-label="專案核心目標">
+        <span>面對未知切片穩定準確</span>
+        <span>容易看懂的熱力圖</span>
+        <span>低成本雲端部署</span>
       </div>
-      <p><strong>免責聲明：</strong>本系統僅供作品集與研究技術展示，並非醫療器材，亦不構成任何臨床診斷建議。</p>
+      <p>本系統僅作作品集技術展示，並非醫療器材，也不得用於任何臨床診斷。</p>
     </section>
 
     <section class="case-section">
-      <h2>二、系統架構與訓練流程</h2>
+      <h2>運作方式</h2>
       <div class="arch-box">
-        <div class="flow" aria-label="系統架構流程">
-          <p class="flow-box">官方 PCam HDF5<br /><small>327,680 張（10× 倍率）</small></p>
+        <div class="flow" aria-label="系統流程">
+          <p class="flow-box">公開病理影像</p>
           <div class="flow-v" aria-hidden="true"></div>
-          <p class="flow-box">Colab Pro L4 訓練<br /><small>EfficientNet-B0 · AMP · Stain Aug</small></p>
+          <p class="flow-box">訓練視覺模型</p>
           <div class="flow-v" aria-hidden="true"></div>
-          <p class="flow-box">ONNX 匯出<br /><small>機率 + Exact Grad-CAM</small></p>
+          <p class="flow-box">分數 + 熱力圖</p>
           <div class="flow-v" aria-hidden="true"></div>
-          <p class="flow-box">Cloud Run (CPU)<br /><small>FastAPI · min=0 · &lt;500 MB</small></p>
+          <p class="flow-box">低成本網頁服務</p>
         </div>
-        <p class="arch-title">資料與工程管線</p>
+        <p class="arch-title">資料流</p>
         <ul class="arch-flow">
-          <li><strong>資料快取與低記憶體解壓：</strong>官方 PCam HDF5（262,144 訓練 / 32,768 驗證 / 32,768 測試，解壓後約 8.5 GB）透過 Linux 串流 <code>gunzip</code>（低於 10 MB RAM）解壓，並快取至同區 GCP Cloud Storage（<code>us-central1</code>），後續重開可在 20 秒內同步完成。</li>
-          <li><strong>模型與色彩增強：</strong>採用 ImageNet 預訓練 EfficientNet-B0（輸入由 96×96 放大至 224×224 以取得 7×7 空間熱力圖），搭配無損翻轉／90° 旋轉、模擬不同醫院染色差異的 H&amp;E Stain ColorJitter、AdamW（<code>lr=3e-4</code>）、CosineAnnealingLR 與 AMP 混合精度（NVIDIA L4 + High-RAM 全量載入記憶體）。</li>
-          <li><strong>輕量無伺服器部署：</strong>匯出為 ONNX（<code>model.onnx</code> + <code>model.onnx.data</code>，約 16.5 MB），單次 CPU 前向同時輸出 <code>prob</code> 與正規化 <code>cam</code>，並打包為精簡 <code>python:3.11-slim</code> 容器部署於 Cloud Run（<code>--min-instances=0 --max-instances=2 --cpu=1 --memory=1Gi</code>）。</li>
+          <li>採用官方 PatchCamelyon (PCam) 資料集的 327,680 張標註淋巴結切片影像，嚴格區分訓練集、驗證集與獨立測試集</li>
+          <li>微調輕量視覺模型（EfficientNet-B0），並加入旋轉與染色變化增強，讓模型更能適應不同醫院與掃描儀的顏色差異</li>
+          <li>將癌症機率與視覺解釋熱力圖（Grad-CAM）一起打包進單一 16.5 MB 的輕量 ONNX 模型檔案</li>
+          <li>以 FastAPI 部署於 Google Cloud Run（純 CPU），無流量時自動縮減至零，把雲端成本降到最低</li>
         </ul>
       </div>
     </section>
 
     <section class="case-section">
-      <h2>三、量化評估結果（32,768 張獨立測試影像）</h2>
+      <h2>測試結果</h2>
+      <p>模型在 <strong>32,768 張從未見過的獨立測試影像</strong>上進行評估。<strong>ROC-AUC</strong> 衡量模型區分癌症與正常組織的能力（1.0 為滿分）；<strong>F1</strong> 與 <strong>準確率 (Accuracy)</strong> 則衡量在預設 50% 門檻下的二分判斷表現。</p>
+
       <ul class="status-rail">
-        <li><strong>驗證集最佳點（Epoch 4）：</strong>ROC-AUC <strong>0.9642</strong> · F1 <strong>0.8981</strong>（Epoch 5–10 訓練 Loss 雖持續降至 0.0162，但驗證集出現輕微震盪，Best Checkpoint 機制成功在最佳點截停）。</li>
-        <li><strong>獨立測試集（32,768 張未見影像）：</strong>ROC-AUC <strong>0.9664</strong> · PR-AUC <strong>0.9714</strong> · F1 <strong>0.8695</strong> · Accuracy <strong>88.28%</strong>（預設閾值 0.5）。</li>
-        <li><strong>泛化表現診斷：</strong>測試集 ROC-AUC（0.9664）略高於驗證集（0.9642），顯示跨切片泛化力紮實、無明顯過擬合或資料洩漏。</li>
+        <li>獨立測試集的 ROC-AUC 達到 <strong>0.9664</strong>，略高於驗證集（0.9642），顯示泛化能力紮實、沒有過擬合。</li>
+        <li>在預設 50% 判斷門檻下，整體準確率達 <strong>88.28%</strong>，F1 為 <strong>0.8695</strong>。</li>
+        <li>熱力圖檢查證實，模型確實關注異常腫瘤細胞群，而非依賴染色深淺等表面捷徑。</li>
       </ul>
-    </section>
 
-    <section class="case-section">
-      <h2>四、Grad-CAM 與病理組織學錯誤分析</h2>
-      <p>下圖每欄上方為原始 H&amp;E 影像，下方為完整影像的 Grad-CAM 熱力圖疊加。<strong>白色方框</strong>標示 PCam 的中心 32×32 標籤定義區域（僅該區域內含腫瘤組織時 Ground Truth 才標為 1）。需注意 Grad-CAM 反映的是模型注意力分布，而非像素級腫瘤分割結果。</p>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>評估資料集</th>
+              <th class="num">影像數量</th>
+              <th class="num">ROC-AUC</th>
+              <th class="num">PR-AUC</th>
+              <th class="num">F1（0.5 門檻）</th>
+              <th class="num">準確率</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>驗證集（最佳回合）</td>
+              <td class="num">32,768</td>
+              <td class="num">0.9642</td>
+              <td class="num">—</td>
+              <td class="num"><strong>0.8981</strong></td>
+              <td class="num">—</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>獨立測試集</strong></td>
+              <td class="num">32,768</td>
+              <td class="num"><strong>0.9664</strong></td>
+              <td class="num"><strong>0.9714</strong></td>
+              <td class="num">0.8695</td>
+              <td class="num"><strong>88.28%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-      <h3>4.1 高信心 True Positives（模型確實學會辨識癌細胞形態）</h3>
-      <p>在 <code>#4310</code>、<code>#6898</code>、<code>#25339</code>、<code>#25330</code>、<code>#13424</code>、<code>#31224</code> 等高信心真陽性案例中，Grad-CAM 精準聚焦於<strong>細胞核大、異型性高、排列紊亂的腫瘤細胞巢</strong>，並正確忽略鄰近正常的纖維間質（例如 <code>#6898</code> 與 <code>#25330</code> 左側）。這證實模型學到的是真正的組織學形態，而非染色快捷鍵。</p>
-      <figure style="margin: 1rem 0 1.75rem;">
-        <img src="../assets/histo-cancer-detection/gallery_true_positives.png" alt="高信心 True Positives 的 Grad-CAM 與中心 32x32 標籤框對照圖" style="width:100%; border-radius:10px; border:1px solid var(--line);" />
-        <figcaption class="shot-note">獨立測試集高信心 True Positives（GT=1，P=1.000）。</figcaption>
+      <h3 class="report-subhead">視覺檢查：熱力圖揭示了什麼</h3>
+      <p>以下每張圖上方為原始組織影像，下方為模型關注區域的熱力圖。<strong>白色方框</strong>代表資料集的中心計分區——只有該框內出現癌細胞時，標準答案才會標記為陽性。</p>
+
+      <p><strong>準確命中（True Positives）：</strong>熱力圖精準落在密集的異常腫瘤細胞群上，並忽略周圍正常組織。</p>
+      <figure style="margin: 0.75rem 0 1.5rem;">
+        <img src="../assets/histo-cancer-detection/gallery_true_positives.png" alt="高信心真陽性案例的熱力圖與中心白色標籤框" style="width:100%; border-radius:10px; border:1px solid var(--line);" />
+        <figcaption class="shot-note">測試集高信心命中案例（實際：陽性，預測：100%）。</figcaption>
       </figure>
 
-      <h3>4.2 關鍵發現 — Top False Positives（GAP 與中心 32×32 規則的結構性錯位）</h3>
-      <p>幾乎所有高信心假陽性案例（<code>#8930</code>、<code>#16316</code>、<code>#28374</code>、<code>#20806</code>、<code>#28414</code>、<code>#314</code>；<code>P = 0.999–1.000</code>，<code>GT = 0</code>）的紅色高關注熱區都落在<strong>白色中心 32×32 框「外面」的邊緣角落</strong>。例如 <code>#8930</code>（左下角）與 <code>#28374</code>（右上角）明顯為腫瘤細胞群，但中心框內僅有正常淋巴球或空白脂肪（<code>#16316</code>）。</p>
-      <p><strong>根因分析：</strong>EfficientNet-B0 的 <strong>Global Average Pooling（全局平均池化）</strong>對影像每個位置賦予相同權重，而 PCam 標籤定義僅檢視中心 32×32 像素。因此許多「假陽性」其實是模型正確偵測到了邊緣癌細胞，卻因標註規則而受罰——這也直接解釋了為何 ROC-AUC 高達 0.9664，但預設 0.5 閾值下的 F1 為 0.8695。</p>
-      <figure style="margin: 1rem 0 1.75rem;">
-        <img src="../assets/histo-cancer-detection/gallery_false_positives.png" alt="Top False Positives 的 Grad-CAM 熱力區落在白色中心框外側" style="width:100%; border-radius:10px; border:1px solid var(--line);" />
-        <figcaption class="shot-note">Top False Positives（GT=0，P=0.999–1.000）：高關注熱區集中於白色中心框外側的邊緣區域。</figcaption>
+      <p><strong>關鍵發現（False Positives）：</strong>幾乎所有最嚴重的誤報，熱區都落在白色中心框<em>外面</em>的邊緣。因為模型會平均檢視整張圖，而資料集只看中心框計分，模型其實常抓到了邊緣的真實癌細胞卻被算作「答錯」——這也解釋了為何 ROC-AUC（0.9664）明顯高於預設門檻的 F1（0.8695）。</p>
+      <figure style="margin: 0.75rem 0 1.5rem;">
+        <img src="../assets/histo-cancer-detection/gallery_false_positives.png" alt="最嚴重誤報案例顯示熱力圖聚焦在中心白框外側" style="width:100%; border-radius:10px; border:1px solid var(--line);" />
+        <figcaption class="shot-note">高信心誤報案例（實際：陰性，預測：約 100%）：高關注區多位於中心框外的邊緣。</figcaption>
       </figure>
 
-      <h3>4.3 Top False Negatives（標註邊界雜訊與微轉移漏檢）</h3>
-      <p>部分極端假陰性案例屬於 CAMELYON16 粗略多邊形標註邊界造成的偽影／雜訊，例如佈滿紅血球／出血區（<code>#11281</code>、<code>#23441</code>）或中心框幾乎全為空白脂肪腔隙（<code>#21967</code>）；另一類（<code>#16782</code>、<code>#23349</code>、<code>#14467</code>）則是在密集正常淋巴球背景中夾雜少數不明顯腫瘤細胞（微轉移），可透過閾值校準與架構改進提升靈敏度。</p>
-      <figure style="margin: 1rem 0 1.25rem;">
-        <img src="../assets/histo-cancer-detection/gallery_false_negatives.png" alt="Top False Negatives 顯示出血偽影與密集淋巴球中的微轉移" style="width:100%; border-radius:10px; border:1px solid var(--line);" />
-        <figcaption class="shot-note">Top False Negatives（GT=1，P=0.000）：包含邊界偽影雜訊與微轉移漏檢案例。</figcaption>
+      <p><strong>漏檢案例（False Negatives）：</strong>最明顯的漏檢多半是邊界雜訊影像（例如中心框內幾乎全是紅血球或空白空間），或是夾雜在大量正常組織中的極微小癌細胞。</p>
+      <figure style="margin: 0.75rem 0 1.25rem;">
+        <img src="../assets/histo-cancer-detection/gallery_false_negatives.png" alt="漏檢案例顯示邊界雜訊與微小癌細胞" style="width:100%; border-radius:10px; border:1px solid var(--line);" />
+        <figcaption class="shot-note">高信心漏檢案例（實際：陽性，預測：約 0%）：包含邊界雜訊與不明顯的微小癌細胞。</figcaption>
       </figure>
-    </section>
 
-    <section class="case-section">
-      <h2>五、已知限制與下一步優化方向</h2>
-      <ul class="status-rail">
-        <li><strong>閾值最佳化與 4 向旋轉 TTA（免重訓）</strong> — 在驗證集重新校準切點並加入 Test-Time Augmentation，預期可直接將 F1／Accuracy 拉高 2–4%，並改善機率過度自信現象。</li>
-        <li><strong>中心加權池化（Center-Weighted Pooling）</strong> — 以中心偏重空間池化取代均勻 GAP（或改裁切中心 64×64 輸入），直接解決邊緣腫瘤導致的 False Positive 問題。</li>
-        <li><strong>消融對照與 WSI 全玻片疊圖</strong> — 補跑無 Stain Augmentation 的 Baseline 消融組，並以現有 <code>src/wsi_heatmap.py</code>（已內建 10× MPP 對齊與 XML Ground Truth 比較）對 1–2 張未見過的 CAMELYON16 切片產出 4 格對照圖。</li>
-      </ul>
+      <p class="report-note"><strong>已知限制與下一步：</strong>無須重新訓練，單靠調整判斷門檻與平均多角度旋轉預測，即可望將 F1／準確率提升約 2–4%。未來亦可讓模型更偏重中心區域以減少邊緣誤報，並進一步測試整張全玻片（WSI）熱力圖疊加效果。</p>
     </section>
 
     <section class="case-section">
       <h2>技術棧</h2>
       <div class="stack-split">
         <div class="skill-group">
-          <h3>深度學習與可解釋性</h3>
-          <div class="skill-cloud" aria-label="深度學習與可解釋性">
+          <h3>模型與可解釋性</h3>
+          <div class="skill-cloud" aria-label="模型與可解釋性">
+            <span>Python</span>
             <span>PyTorch</span>
             <span>EfficientNet-B0</span>
-            <span>AMP (fp16)</span>
-            <span>Exact Grad-CAM</span>
-            <span>ONNXRuntime</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>資料與病理影像</h3>
-          <div class="skill-cloud" aria-label="資料與病理影像">
-            <span>官方 PCam (HDF5)</span>
-            <span>Stain Augmentation</span>
-            <span>OpenSlide (10× WSI)</span>
-            <span>OpenCV</span>
+            <span>Grad-CAM</span>
+            <span>ONNX</span>
           </div>
         </div>
         <div class="skill-group">
@@ -171,9 +186,16 @@
           <div class="skill-cloud" aria-label="應用與雲端">
             <span>FastAPI</span>
             <span>Docker</span>
-            <span>Google Cloud Run</span>
-            <span>Cloud Storage (GCS)</span>
-            <span>Colab Pro (L4)</span>
+            <span>Cloud Run</span>
+            <span>Cloud Storage</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>資料與影像</h3>
+          <div class="skill-cloud" aria-label="資料與影像">
+            <span>官方 PCam</span>
+            <span>OpenCV</span>
+            <span>OpenSlide</span>
           </div>
         </div>
       </div>
@@ -182,9 +204,11 @@
     <section class="case-section">
       <h2>目前狀態</h2>
       <ul class="status-rail">
-        <li>原始碼已於 GitHub 開源公開（含 ONNX 模型、訓練程式與可重現部署腳本）</li>
-        <li>僅作作品集技術報告與研究展示，非臨床醫療服務</li>
+        <li>已於 GitHub 開源，內含訓練程式、匯出的 ONNX 模型與 Cloud Run 部署設定</li>
+        <li>封裝為輕量級 CPU 網頁服務（閒置時自動縮減至零）</li>
+        <li>僅作作品集研究與技術展示，並非臨床診斷工具</li>
       </ul>
+      <p class="shot-note">完整技術筆記、訓練設定與重現步驟，請參閱 <a href="https://github.com/Jonathan-kmjl/deepLearningDemo-histoSlideCancerDetection" target="_blank" rel="noopener">GitHub 開源庫</a>。</p>
     </section>
   </main>
 

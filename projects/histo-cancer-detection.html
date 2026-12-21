@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Histopathologic Cancer Detection — Technical Report</title>
-  <meta name="description" content="Technical report: Histopathologic Cancer Detection &amp; Explainability — EfficientNet-B0 on official PCam (Test ROC-AUC 0.9664), exact zero-backprop Grad-CAM inside ONNX, histological error analysis, and Cloud Run deployment. By Kwok Ming Jonathan Lee." />
+  <title>Cancer Detection &amp; XAI — Project Case Study</title>
+  <meta name="description" content="Case study: Cancer Detection &amp; XAI — detects cancer in lymph node tissue images (0.9664 test ROC-AUC) with built-in visual heatmaps on low-cost cloud CPU. By Kwok Ming Jonathan Lee." />
   <link rel="alternate" hreflang="en" href="histo-cancer-detection.html" />
   <link rel="alternate" hreflang="zh-Hant" href="histo-cancer-detection-zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
 </head>
 <body>
@@ -35,135 +35,150 @@
     <a class="back-link" href="../index.html#projects">← Back to projects</a>
 
     <header class="case-hero">
-      <p class="eyebrow">Applied AI · Computer Vision · Technical Report</p>
-      <h1>Histopathologic Cancer Detection &amp; Explainability</h1>
-      <p class="summary">End-to-end deep learning system for metastatic cancer detection in H&amp;E lymph node histopathology, pairing EfficientNet-B0 with exact zero-backprop Grad-CAM inside ONNX and histological error analysis — packaged for lightweight CPU serving.</p>
+      <p class="eyebrow">Applied AI · Computer Vision</p>
+      <h1>Cancer Detection &amp; XAI</h1>
+      <p class="summary">An image-based cancer screening demo for lymph node tissue slides. It predicts cancer risk, highlights which region drove the result, and runs cheaply on standard cloud CPUs.</p>
       <dl class="case-facts">
         <div>
           <dt>Role</dt>
           <dd>Solo Builder</dd>
         </div>
         <div>
-          <dt>Dataset</dt>
-          <dd>Official PCam (327,680 patches · 10×)</dd>
-        </div>
-        <div>
           <dt>Stack</dt>
-          <dd>PyTorch · EfficientNet-B0 · ONNX · FastAPI · Cloud Run</dd>
+          <dd>Python · PyTorch · ONNX · Cloud Run</dd>
         </div>
       </dl>
       <div class="case-meta">
-        <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl/deepLearningDemo-histoSlideCancerDetection" target="_blank" rel="noopener">GitHub repository</a>
+        <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl/deepLearningDemo-histoSlideCancerDetection" target="_blank" rel="noopener">Full Report (GitHub Repo)</a>
       </div>
     </header>
 
+    <aside class="readme-callout" aria-label="Full report reference">
+      <p class="readme-callout-title">Important · Full Technical Details</p>
+      <p>This page highlights the key design choices, results, and visual checks for a quick overview. For the complete methodology, training code, heatmap math, and deployment setup, please refer to the <a href="https://github.com/Jonathan-kmjl/deepLearningDemo-histoSlideCancerDetection" target="_blank" rel="noopener">GitHub repository</a>.</p>
+    </aside>
+
     <aside class="key-box" aria-label="Key design decisions">
-      <p class="arch-title">3 key engineering &amp; scientific decisions</p>
+      <p class="arch-title">3 key design decisions</p>
       <ul>
-        <li><span><strong>Exact Grad-CAM inside ONNX (zero backprop)</strong> — Because EfficientNet-B0 uses a Global Average Pooling → Linear(1280, 1) head, positive-class Grad-CAM simplifies to <code>ReLU(Σ w_c · F_c)</code>. Exporting it inside the ONNX graph serves both probability and heatmap on Cloud Run CPU without PyTorch.</span></li>
-        <li><span><strong>Official PCam + Leakage Safeguards</strong> — Uses official PatchCamelyon HDF5 splits (not Kaggle's anonymized subset), resizes 96×96 → 224×224 for 7×7 Grad-CAM resolution, and aligns WSI inference dynamically to 10× (~0.97 µm/px) with automated slide-metadata leakage checks.</span></li>
-        <li><span><strong>Explainability beyond aggregate AUC</strong> — Overlaying PCam's center 32×32 label-definition box onto full-patch Grad-CAM exposed an architectural root cause behind top false positives (peripheral tumor nests detected outside the center label window).</span></li>
+        <li><span><strong>Visual explanations built in</strong> — Alongside every score, the model produces a heatmap showing which part of the tissue it looked at, and exports cleanly to run on low-cost CPUs with no heavy AI framework needed.</span></li>
+        <li><span><strong>Clean, official test data</strong> — Trained on the official PatchCamelyon (PCam) dataset with separate slide splits and leakage checks, so test scores reflect real performance on unseen slides.</span></li>
+        <li><span><strong>Checking mistakes visually</strong> — Reviewing the model’s biggest errors with heatmaps uncovered a real root cause: many “false positives” were actually tumor cells spotted outside the dataset’s center scoring box.</span></li>
       </ul>
     </aside>
 
     <section class="case-section">
-      <h2>1. Background &amp; problem framing</h2>
-      <p>Metastatic cancer detection in lymph node Whole Slide Images (WSIs) is a foundational computational pathology benchmark. Rather than building an opaque CNN classifier that reports a single AUC score, this project treats explainability, scientific rigor, and low-cost production deployment as first-class engineering requirements.</p>
-      <div class="skill-cloud" aria-label="Core project goals">
-        <span>High generalization (no leakage)</span>
-        <span>Interpretable Grad-CAM</span>
-        <span>Histological FP/FN audit</span>
-        <span>Scale-to-zero CPU serving</span>
+      <h2>Problem</h2>
+      <p>Spotting spreading cancer cells in microscope tissue slides is slow, repetitive work. A standard AI model that only outputs a single percentage score is hard to trust — reviewers need to see <em>where</em> the model is looking and understand when it gets things wrong.</p>
+      <p>A practical demo needs to balance three things:</p>
+      <div class="skill-cloud" aria-label="What the project aims to deliver">
+        <span>Reliable on unseen slides</span>
+        <span>Easy-to-read heatmaps</span>
+        <span>Low-cost cloud hosting</span>
       </div>
-      <p><strong>Disclaimer:</strong> This system is a portfolio research demonstration only — not a medical device or clinical diagnostic tool.</p>
+      <p>This project is a portfolio demonstration only — not a medical device and never used for clinical diagnosis.</p>
     </section>
 
     <section class="case-section">
-      <h2>2. System architecture &amp; training pipeline</h2>
+      <h2>How it works</h2>
       <div class="arch-box">
         <div class="flow" aria-label="Architecture flow">
-          <p class="flow-box">Official PCam HDF5<br /><small>327,680 patches (10×)</small></p>
+          <p class="flow-box">Public tissue images</p>
           <div class="flow-v" aria-hidden="true"></div>
-          <p class="flow-box">Colab Pro L4 Training<br /><small>EfficientNet-B0 · AMP · Stain Aug</small></p>
+          <p class="flow-box">Train vision model</p>
           <div class="flow-v" aria-hidden="true"></div>
-          <p class="flow-box">ONNX Export<br /><small>prob + exact Grad-CAM</small></p>
+          <p class="flow-box">Score + heatmap</p>
           <div class="flow-v" aria-hidden="true"></div>
-          <p class="flow-box">Cloud Run (CPU)<br /><small>FastAPI · min=0 · &lt;500 MB</small></p>
+          <p class="flow-box">Low-cost web API</p>
         </div>
-        <p class="arch-title">Data &amp; engineering pipeline</p>
+        <p class="arch-title">Data flow</p>
         <ul class="arch-flow">
-          <li><strong>Dataset caching:</strong> Official PCam HDF5 splits (262,144 train / 32,768 val / 32,768 test, ~8.5 GB uncompressed) downloaded via streaming <code>gunzip</code> and cached in GCP Cloud Storage (<code>us-central1</code>) for 20-second reuse.</li>
-          <li><strong>Model &amp; augmentation:</strong> Pretrained EfficientNet-B0 resized 96×96 → 224×224 (for ImageNet scale &amp; 7×7 spatial CAM maps), trained with lossless flips/90° rotations, H&amp;E stain-simulating ColorJitter, AdamW (<code>lr=3e-4</code>), CosineAnnealingLR, and mixed precision (AMP) with RAM preloading on NVIDIA L4.</li>
-          <li><strong>Deployment optimization:</strong> Exported to ONNX (<code>model.onnx</code> + <code>model.onnx.data</code>, ~16.5 MB) outputting both <code>prob</code> and normalized <code>cam</code> in a single CPU forward pass, served via FastAPI in a slim <code>python:3.11-slim</code> container with <code>min-instances=0</code> and <code>max-instances=2</code>.</li>
+          <li>Uses 327,680 labeled lymph node tissue patches from the official PatchCamelyon (PCam) dataset, split cleanly into training, validation, and unseen test sets</li>
+          <li>Fine-tunes a compact vision model (EfficientNet-B0) with rotation and stain-color variation so it handles differences across labs and scanners</li>
+          <li>Packages both the cancer probability and the visual explanation heatmap (Grad-CAM) into a single lightweight 16.5 MB ONNX model file</li>
+          <li>Deploys as a FastAPI service on Google Cloud Run (CPU only) that scales down to zero when idle to keep hosting costs minimal</li>
         </ul>
       </div>
     </section>
 
     <section class="case-section">
-      <h2>3. Benchmark results (32,768 independent test patches)</h2>
+      <h2>What the tests showed</h2>
+      <p>The model was evaluated on <strong>32,768 unseen test images</strong> that were kept completely separate during training. <strong>ROC-AUC</strong> measures how well the model separates cancer from normal tissue (1.0 is perfect); <strong>F1</strong> and <strong>Accuracy</strong> measure yes/no decisions at the default 50% cutoff.</p>
+
       <ul class="status-rail">
-        <li><strong>Validation Best (Epoch 4):</strong> ROC-AUC <strong>0.9642</strong> · F1 <strong>0.8981</strong> (selected automatically before mild overfitting in Epochs 5–10 where train loss dropped to 0.0162).</li>
-        <li><strong>Test Set (32,768 unseen patches):</strong> ROC-AUC <strong>0.9664</strong> · PR-AUC <strong>0.9714</strong> · F1 <strong>0.8695</strong> · Accuracy <strong>88.28%</strong> (at default threshold 0.5).</li>
-        <li><strong>Generalization signal:</strong> Test ROC-AUC (0.9664) exceeds Validation (0.9642), confirming strong cross-slide generalization with zero overfitting or leakage.</li>
+        <li>On unseen test images, ROC-AUC reached <strong>0.9664</strong> — slightly higher than validation (0.9642), showing strong generalization without overfitting.</li>
+        <li>At the default 50% cutoff, the model achieved <strong>88.28% accuracy</strong> and <strong>0.8695 F1</strong> across all 32,768 test patches.</li>
+        <li>Visual heatmap checks confirmed the model focuses on abnormal tumor cell clusters rather than slide-staining shortcuts.</li>
       </ul>
-    </section>
 
-    <section class="case-section">
-      <h2>4. Grad-CAM &amp; histological error analysis</h2>
-      <p>Each panel shows the input H&amp;E patch (top) and full-patch Grad-CAM overlay (bottom). The <strong>white box</strong> marks PCam's center 32×32 label-definition region — ground truth is positive if tumor tissue appears inside that box. Grad-CAM visualizes model attention and is not a pixel-level tumor segmentation mask.</p>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Evaluation Split</th>
+              <th class="num">Images</th>
+              <th class="num">ROC-AUC</th>
+              <th class="num">PR-AUC</th>
+              <th class="num">F1 (0.5 cutoff)</th>
+              <th class="num">Accuracy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Validation (best epoch)</td>
+              <td class="num">32,768</td>
+              <td class="num">0.9642</td>
+              <td class="num">—</td>
+              <td class="num"><strong>0.8981</strong></td>
+              <td class="num">—</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>Unseen Test Set</strong></td>
+              <td class="num">32,768</td>
+              <td class="num"><strong>0.9664</strong></td>
+              <td class="num"><strong>0.9714</strong></td>
+              <td class="num">0.8695</td>
+              <td class="num"><strong>88.28%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-      <h3>4.1 High-confidence true positives</h3>
-      <p>In high-confidence true positives (<code>#4310</code>, <code>#6898</code>, <code>#25339</code>, <code>#25330</code>, <code>#13424</code>, <code>#31224</code>), Grad-CAM consistently focuses on pleomorphic tumor nests with enlarged, atypical nuclei while ignoring adjacent benign stroma (e.g., left side of <code>#6898</code> and <code>#25330</code>). This confirms the model learned authentic cytomorphology rather than staining shortcuts.</p>
-      <figure style="margin: 1rem 0 1.75rem;">
-        <img src="../assets/histo-cancer-detection/gallery_true_positives.png" alt="High-confidence True Positives with Grad-CAM and center 32x32 label box" style="width:100%; border-radius:10px; border:1px solid var(--line);" />
-        <figcaption class="shot-note">Top true positives from the 32,768-patch test set (GT=1, P=1.000).</figcaption>
+      <h3 class="report-subhead">Visual Check: What the Heatmaps Revealed</h3>
+      <p>Each image below shows the original tissue patch on top and the model’s attention heatmap underneath. The <strong>white box</strong> marks the center zone that determines the official label — a patch counts as positive only if cancer appears inside that box.</p>
+
+      <p><strong>Clear hits (True Positives):</strong> The heatmap consistently lights up directly on dense tumor cell clusters and ignores surrounding healthy tissue.</p>
+      <figure style="margin: 0.75rem 0 1.5rem;">
+        <img src="../assets/histo-cancer-detection/gallery_true_positives.png" alt="High-confidence true positives with heatmap overlays and center white label box" style="width:100%; border-radius:10px; border:1px solid var(--line);" />
+        <figcaption class="shot-note">High-confidence true positives from the test set (actual: cancer, predicted: 100%).</figcaption>
       </figure>
 
-      <h3>4.2 Key discovery — top false positives (GAP vs. center-box mismatch)</h3>
-      <p>Nearly every top-confidence false positive (<code>#8930</code>, <code>#16316</code>, <code>#28374</code>, <code>#20806</code>, <code>#28414</code>, <code>#314</code>; <code>P = 0.999–1.000</code>, <code>GT = 0</code>) exhibits peak Grad-CAM heat <strong>outside</strong> the white center 32×32 box. For example, <code>#8930</code> (bottom-left) and <code>#28374</code> (top-right) highlight real peripheral tumor clusters while the center box holds only normal lymphocytes or blank adipose space (<code>#16316</code>).</p>
-      <p><strong>Root cause:</strong> Global Average Pooling (GAP) treats all spatial locations equally, whereas PCam labels depend solely on the central 32×32 pixels. Many penalized "false positives" are therefore accurate peripheral cancer detections — directly explaining the gap between the high ROC-AUC (0.9664) and default-threshold F1 (0.8695).</p>
-      <figure style="margin: 1rem 0 1.75rem;">
-        <img src="../assets/histo-cancer-detection/gallery_false_positives.png" alt="Top False Positives showing Grad-CAM activation outside the center 32x32 box" style="width:100%; border-radius:10px; border:1px solid var(--line);" />
-        <figcaption class="shot-note">Top false positives (GT=0, P=0.999–1.000): peak activation lies on peripheral regions outside the white center box.</figcaption>
+      <p><strong>Surprising finding (False Positives):</strong> Almost every top false alarm lights up <em>outside</em> the white center box. Because the model scans the whole image equally while the dataset label only checks the center, it often caught real tumor cells near the edges and got marked “wrong” — explaining why ROC-AUC (0.9664) is noticeably higher than F1 (0.8695).</p>
+      <figure style="margin: 0.75rem 0 1.5rem;">
+        <img src="../assets/histo-cancer-detection/gallery_false_positives.png" alt="Top false positives showing heatmap attention outside the center white label box" style="width:100%; border-radius:10px; border:1px solid var(--line);" />
+        <figcaption class="shot-note">Top false positives (actual: negative, predicted: ~100%): peak heat sits on the edges, outside the center box.</figcaption>
       </figure>
 
-      <h3>4.3 Top false negatives (label noise &amp; subtle micrometastases)</h3>
-      <p>Several extreme false negatives represent coarse polygon boundary artifacts — patches dominated by hemorrhage/red blood cells (<code>#11281</code>, <code>#23441</code>) or nearly empty adipose cavities inside the center box (<code>#21967</code>). Others (<code>#16782</code>, <code>#23349</code>, <code>#14467</code>) reflect sparse, subtle tumor cells embedded within dense normal lymphoid tissue, where sensitivity can be improved via threshold calibration and architecture updates.</p>
-      <figure style="margin: 1rem 0 1.25rem;">
-        <img src="../assets/histo-cancer-detection/gallery_false_negatives.png" alt="Top False Negatives showing hemorrhage artifacts and subtle tumor cells" style="width:100%; border-radius:10px; border:1px solid var(--line);" />
-        <figcaption class="shot-note">Top false negatives (GT=1, P=0.000): a mix of boundary/artifact noise and subtle micrometastases.</figcaption>
+      <p><strong>Missed cases (False Negatives):</strong> Most extreme misses were either messy edge patches (mostly red blood cells or blank space inside the center box) or very small, subtle cancer cells surrounded by normal tissue.</p>
+      <figure style="margin: 0.75rem 0 1.25rem;">
+        <img src="../assets/histo-cancer-detection/gallery_false_negatives.png" alt="Top false negatives showing messy boundary cases and subtle tumor cells" style="width:100%; border-radius:10px; border:1px solid var(--line);" />
+        <figcaption class="shot-note">Top false negatives (actual: cancer, predicted: ~0%): a mix of noisy edge patches and subtle cancer cells.</figcaption>
       </figure>
-    </section>
 
-    <section class="case-section">
-      <h2>5. Known limits &amp; roadmap</h2>
-      <ul class="status-rail">
-        <li><strong>Threshold tuning &amp; 4-way rotation TTA</strong> — Training-free upgrade expected to lift F1/Accuracy by 2–4% and improve probability calibration without changing weights.</li>
-        <li><strong>Center-weighted pooling</strong> — Replace unweighted GAP with a center-biased spatial pooling layer (or tighter 64×64 crop) to resolve peripheral-tumor false positives.</li>
-        <li><strong>Ablation &amp; WSI overlay</strong> — Complete the no-stain-augmentation baseline comparison and run <code>src/wsi_heatmap.py</code> (already implemented with 10× MPP alignment &amp; XML ground truth comparison) on 1–2 unseen CAMELYON16 test slides.</li>
-      </ul>
+      <p class="report-note"><strong>Known limits &amp; next steps:</strong> Tuning the decision cutoff and averaging rotated views could boost F1/accuracy by roughly 2–4% without retraining. Future updates can also weight the model toward the center box (to reduce edge false alarms) and test full-slide heatmaps on unseen whole slides.</p>
     </section>
 
     <section class="case-section">
       <h2>Tech stack</h2>
       <div class="stack-split">
         <div class="skill-group">
-          <h3>Deep Learning &amp; XAI</h3>
-          <div class="skill-cloud" aria-label="Deep Learning and XAI">
+          <h3>Model &amp; XAI</h3>
+          <div class="skill-cloud" aria-label="Model and XAI">
+            <span>Python</span>
             <span>PyTorch</span>
             <span>EfficientNet-B0</span>
-            <span>AMP (fp16)</span>
-            <span>Exact Grad-CAM</span>
-            <span>ONNXRuntime</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>Data &amp; Pathology</h3>
-          <div class="skill-cloud" aria-label="Data and Pathology">
-            <span>Official PCam (HDF5)</span>
-            <span>Stain Augmentation</span>
-            <span>OpenSlide (10× WSI)</span>
-            <span>OpenCV</span>
+            <span>Grad-CAM</span>
+            <span>ONNX</span>
           </div>
         </div>
         <div class="skill-group">
@@ -171,9 +186,16 @@
           <div class="skill-cloud" aria-label="App and Cloud">
             <span>FastAPI</span>
             <span>Docker</span>
-            <span>Google Cloud Run</span>
-            <span>Cloud Storage (GCS)</span>
-            <span>Colab Pro (L4)</span>
+            <span>Cloud Run</span>
+            <span>Cloud Storage</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Data &amp; Imaging</h3>
+          <div class="skill-cloud" aria-label="Data and Imaging">
+            <span>Official PCam</span>
+            <span>OpenCV</span>
+            <span>OpenSlide</span>
           </div>
         </div>
       </div>
@@ -182,9 +204,11 @@
     <section class="case-section">
       <h2>Current status</h2>
       <ul class="status-rail">
-        <li>Public open-source repository on GitHub (includes exported ONNX model, training code, and reproducible Cloud Run setup)</li>
-        <li>Portfolio technical report &amp; research artifact — not for clinical use</li>
+        <li>Open-source repository on GitHub with training code, exported ONNX model, and Cloud Run setup</li>
+        <li>Packaged as a lightweight CPU web service (scales to zero when idle)</li>
+        <li>Portfolio research demonstration only — not a clinical diagnostic tool</li>
       </ul>
+      <p class="shot-note">For full technical notes, training configuration, and reproduction steps, please refer to the <a href="https://github.com/Jonathan-kmjl/deepLearningDemo-histoSlideCancerDetection" target="_blank" rel="noopener">GitHub repository</a>.</p>
     </section>
   </main>
 
