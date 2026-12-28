@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Huanggang Forecast — 專案案例</title>
-  <meta name="description" content="專案案例：Huanggang Forecast — 預測香港 24 小時陸路口岸皇崗未來 1 至 3 日客流量，並提供預測區間供人手排班參考。Kwok Ming Jonathan Lee 作品。" />
+  <title>Huanggang Forecast — 項目案例</title>
+  <meta name="description" content="項目案例：Huanggang Forecast — 預測香港 24 小時陸路口岸皇崗未來 1 至 3 日客流量，並提供預測區間供人手排班參考。Kwok Ming Jonathan Lee 作品。" />
   <link rel="alternate" hreflang="en" href="huanggang-forecast.html" />
   <link rel="alternate" hreflang="zh-Hant" href="huanggang-forecast-zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -54,22 +54,22 @@
     </header>
 
     <aside class="readme-callout" aria-label="完整報告提示">
-      <p class="readme-callout-title">重要提示 · 完整技術報告</p>
-      <p>本頁重點呈現核心設計與已驗證的模型效能數據表。如需查閱完整建模細節、數據來源對照、SHAP 可解釋性圖表及可重現的評估指令，請務必參閱 <a href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast/blob/main/README.md" target="_blank" rel="noopener">GitHub README</a>。</p>
+      <p class="readme-callout-title">提示 · 完整技術報告</p>
+      <p>本頁重點介紹核心設計及已驗證的模型表現數據表。如需查閱完整建模細節、數據來源對照、SHAP 可解釋性圖表及重現評估的指令，請參閱 <a href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast/blob/main/README.md" target="_blank" rel="noopener">GitHub README</a>。</p>
     </aside>
 
-    <aside class="key-box" aria-label="關鍵設計決策">
-      <p class="arch-title">3 個核心設計決策</p>
+    <aside class="key-box" aria-label="主要技術設計">
+      <p class="arch-title">3 個主要設計決策</p>
       <ul>
-        <li><span><strong>對照現場基準</strong> — 所有模型皆與「上星期同日」比較，對照前線營運實際採用的做法，而非只看實驗室指標。</span></li>
-        <li><span><strong>每日獨立預測</strong> — 第 1、2、3 日各自建立獨立模型，避免將前一天的預測誤差滾雪球帶往後兩天。</span></li>
-        <li><span><strong>提供區間而非單一數字</strong> — 同時輸出 80% 與 90% 預測區間，方便以中間值安排常規更表，並以上限為繁忙日預留備援人手。</span></li>
+        <li><span><strong>對照實際運作基準</strong> — 所有模型均與「上星期同日」比較，貼合前線營運的實際參考方式，而不只是看單純的技術指標。</span></li>
+        <li><span><strong>每日獨立預測</strong> — 第 1、2、3 日分別建立獨立模型，避免將前一天的預測誤差累積至後兩日。</span></li>
+        <li><span><strong>提供區間而非單一數字</strong> — 同時輸出 80% 及 90% 預測區間，方便以中位值安排常規更表，並以上限為繁忙日子預留額外人手。</span></li>
       </ul>
     </aside>
 
     <section class="case-section">
       <h2>問題背景</h2>
-      <p>福田和羅湖口岸夜間關閉後，皇崗仍然 24 小時通關，深夜跨境人流因此集中於此。2026 年 10 月重建後的新聯檢大樓啟用，每日客流量更倍增至過往的兩倍多。</p>
+      <p>福田和羅湖口岸夜間關閉後，皇崗仍然 24 小時通關，深夜跨境人流因此集中於此。2026 年 10 月重建後的新聯檢大樓啟用，每日客流量更增至過往的兩倍多。</p>
       <p>前線排班與穿梭巴士調度需要的不只是昨日數字：</p>
       <div class="skill-cloud" aria-label="預測用途">
         <span>未來 1–3 日</span>
@@ -91,19 +91,19 @@
           <div class="flow-v" aria-hidden="true"></div>
           <p class="flow-box">排班用的區間</p>
         </div>
-        <p class="arch-title">資料流</p>
+        <p class="arch-title">數據流</p>
         <ul class="arch-flow">
-          <li>整合香港政府公開數據：入境處每日人次、天文台天氣與熱帶氣旋警告、香港與內地假期、鄰近口岸流量及匯率</li>
-          <li>所有輸入特徵均嚴格按時間平移，確保模型只會看到預測日之前已知的資料（並以自動化測試防止資料洩漏）</li>
+          <li>整合香港政府公開數據：入境處每日人次、天文台天氣及熱帶氣旋警告、香港與內地假期、鄰近口岸流量及匯率</li>
+          <li>所有輸入特徵均嚴格按時間平移，確保模型只使用預測日之前已知的數據（並以自動化測試防止數據洩漏）</li>
           <li>以 LightGBM 分別預測未來三日相對「上星期同日」的客流變化</li>
-          <li>為每組點預測加上經過驗證的預測區間，方便團隊參考上限預留額外人手與加班車</li>
+          <li>為每組預測值加上經過驗證的預測區間，方便團隊參考上限預留額外人手及加班車</li>
         </ul>
       </div>
     </section>
 
     <section class="case-section">
-      <h2>模型效能報告</h2>
-      <p>以下所有指標均在嚴格按時間順序切分的獨立驗證集上測得（確保零未來資訊洩漏）。<strong>WMAPE</strong> 為按客流量加權的百分比誤差；<strong>MASE &lt; 1</strong> 代表平均誤差優於「上星期同日」基準。</p>
+      <h2>模型表現報告</h2>
+      <p>以下所有指標均在嚴格按時間順序劃分的獨立驗證數據集上測試得出（確保沒有未來數據洩漏）。<strong>WMAPE</strong> 為按客流量加權的百分比誤差；<strong>MASE &lt; 1</strong> 代表平均誤差優於「上星期同日」基準。</p>
 
       <ul class="status-rail">
         <li>次日預測誤差低於 5%（入境 4.76%、出境 4.26%），較「上星期同日」基準（6.92% 與 6.98%）改善約 31%–39%。</li>
@@ -328,7 +328,7 @@
     </section>
 
     <section class="case-section">
-      <h2>技術棧</h2>
+      <h2>使用技術</h2>
       <div class="stack-split">
         <div class="skill-group">
           <h3>模型</h3>
@@ -345,8 +345,8 @@
           </div>
         </div>
         <div class="skill-group">
-          <h3>資料</h3>
-          <div class="skill-cloud" aria-label="資料">
+          <h3>數據來源</h3>
+          <div class="skill-cloud" aria-label="數據來源">
             <span>入境處</span>
             <span>天文台</span>
             <span>假期</span>

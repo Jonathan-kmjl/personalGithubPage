@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Medical Navigator — 專案案例</title>
-  <meta name="description" content="專案案例：Medical Navigator — 根據香港官方健康指引與公開診所名錄提供中英雙語診所導航，急症情況自動轉介急症室。Kwok Ming Jonathan Lee 作品。" />
+  <title>Medical Navigator — 項目案例</title>
+  <meta name="description" content="項目案例：Medical Navigator — 根據香港官方健康指引與公開診所名錄提供中英雙語診所導航，急症情況自動轉介急症室。Kwok Ming Jonathan Lee 作品。" />
   <link rel="alternate" hreflang="en" href="medical-navigator.html" />
   <link rel="alternate" hreflang="zh-Hant" href="medical-navigator-zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,18 +53,18 @@
       </div>
     </header>
 
-    <aside class="key-box" aria-label="關鍵設計決策">
-      <p class="arch-title">3 個核心設計決策</p>
+    <aside class="key-box" aria-label="主要設計決策">
+      <p class="arch-title">3 個主要設計決策</p>
       <ul>
         <li><span><strong>緊貼官方指引</strong> — 回答只根據已發布的香港官方健康文章並核對出處，不依賴模型記憶。</span></li>
         <li><span><strong>急症安全優先</strong> — 偵測到明顯急症症狀時，會跳過診所搜尋並即時轉介醫院管理局急症室及 999。</span></li>
-        <li><span><strong>診所來自公開名錄</strong> — 診所名單透過結構化資料庫查詢產生，而非由 AI 生成，確保不會虛構診所或地址。</span></li>
+        <li><span><strong>診所來自公開名錄</strong> — 診所名單透過結構化資料庫查詢產生，而不是由 AI 生成，確保不會虛構診所或地址。</span></li>
       </ul>
     </aside>
 
     <section class="case-section">
       <h2>問題背景</h2>
-      <p>市民查詢「應該看哪一科」時，一般 AI 聊天工具往往只給出籠統回覆，既沒有可靠出處，也沒有附近真實診所。</p>
+      <p>市民查詢「應該看哪一科」時，一般 AI 聊天工具往往只給出籠統回覆，既沒有可靠出處，亦沒有附近真實診所的資料。</p>
       <p>實用的求診導航需要同時做到三件事：</p>
       <div class="skill-cloud" aria-label="實用回答需要做到的事">
         <span>依據官方指引</span>
@@ -86,7 +86,7 @@
           <div class="flow-v" aria-hidden="true"></div>
           <p class="flow-box">附出處的短答</p>
         </div>
-        <p class="arch-title">資料流</p>
+        <p class="arch-title">數據流</p>
         <ul class="arch-flow">
           <li>支援英文及繁體中文（包含廣東話口語）提問，並自動整理症狀重點與所在地區</li>
           <li>在建議診所前先檢查急症警示；一旦命中即跳過後續流程，直接轉介醫院管理局急症室及 999</li>
@@ -107,7 +107,7 @@
     </section>
 
     <section class="case-section">
-      <h2>技術棧</h2>
+      <h2>使用技術</h2>
       <div class="stack-split">
         <div class="skill-group">
           <h3>應用與雲端</h3>
@@ -126,8 +126,8 @@
           </div>
         </div>
         <div class="skill-group">
-          <h3>資料</h3>
-          <div class="skill-cloud" aria-label="資料">
+          <h3>數據來源</h3>
+          <div class="skill-cloud" aria-label="數據來源">
             <span>SQLite</span>
             <span>衞生防護中心文章</span>
             <span>公開診所紀錄</span>

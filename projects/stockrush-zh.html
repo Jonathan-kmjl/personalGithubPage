@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>StockRush — 專案案例</title>
-  <meta name="description" content="專案案例：StockRush — 私人投資日誌、目標追蹤與群組排行榜。Expo、Firestore、Apple IAP，Kwok Ming Jonathan Lee 作品。" />
+  <title>StockRush — 項目案例</title>
+  <meta name="description" content="項目案例：StockRush — 私人投資日誌、目標追蹤與群組排行榜。Expo、Firestore、Apple IAP，Kwok Ming Jonathan Lee 作品。" />
   <link rel="alternate" hreflang="en" href="stockrush.html" />
   <link rel="alternate" hreflang="zh-Hant" href="stockrush-zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,7 +41,7 @@
       <dl class="case-facts">
         <div>
           <dt>角色</dt>
-          <dd>獨立開發者（Solo Builder）</dd>
+          <dd>獨立開發</dd>
         </div>
         <div>
           <dt>技術架構</dt>
@@ -54,27 +54,27 @@
       </div>
     </header>
 
-    <aside class="key-box" aria-label="關鍵設計決策">
-      <p class="arch-title">3 個核心設計決策</p>
+    <aside class="key-box" aria-label="主要設計決策">
+      <p class="arch-title">3 個主要設計決策</p>
       <ul>
-        <li><span><strong>私人日誌，共享成果（Private Journal, Shared Results）</strong>：個人交易日誌維持私密，同時讓群組成員比較績效表現。</span></li>
-        <li><span><strong>不公開帳戶規模的競賽（Compete Without Revealing Portfolio Size）</strong>：排行榜支援多種績效指標，同時保護個人資產隱私。</span></li>
-        <li><span><strong>彈性計分區間（Flexible Performance Windows）</strong>：由群組自訂評分期間，無須受限於固定賽季。</span></li>
+        <li><span><strong>私人日誌，共享成果（Private Journal, Shared Results）</strong>：個人交易日誌保持私密，同時讓群組成員比較績效表現。</span></li>
+        <li><span><strong>不公開帳戶規模的競賽（Compete Without Revealing Portfolio Size）</strong>：排行榜支援多種表現指標，同時保障個人資產私隱。</span></li>
+        <li><span><strong>彈性計分期（Flexible Performance Windows）</strong>：由群組自行設定評分期間，不必受限於固定賽季。</span></li>
       </ul>
     </aside>
 
     <section class="case-section">
       <h2>問題背景</h2>
-      <p>多數券商 App 擅長下單成交，卻難以幫助使用者維持長期的投資紀律。</p>
-      <p>新手投資人需要的不只是交易帳本，而是一套整合以下要素的工作流程：</p>
-      <div class="skill-cloud" aria-label="工作流程">
+      <p>多數券商 App 專注於下單交易，卻較難幫助用戶維持長期的投資紀律。</p>
+      <p>新手投資者需要的不只是交易紀錄，而是一套結合以下元素的工具：</p>
+      <div class="skill-cloud" aria-label="使用流程">
         <span>決策紀錄</span>
         <span>目標追蹤</span>
         <span>私人群組</span>
         <span>群組排行榜</span>
       </div>
-      <p>因此，StockRush 將投資日誌、目標追蹤與群組排行榜整合為單一流程，而不只是另一個券商介面。</p>
-      <p>StockRush 不介入下單交易，而是專注於記錄每次決策、追蹤長期目標，並透過私人群組與自願分享的排行榜培養投資紀律。</p>
+      <p>因此，StockRush 將投資日誌、目標追蹤與群組排行榜整合在同一個流程內，而不是另一個券商介面。</p>
+      <p>StockRush 不涉及落盤交易，而是專注於記錄每次決策、追蹤長期目標，並透過私人群組及自願分享的排行榜培養投資紀律。</p>
     </section>
 
     <section class="case-section">
@@ -102,7 +102,7 @@
           <div class="flow-v" aria-hidden="true"></div>
           <p class="flow-box">Apple IAP</p>
         </div>
-        <p class="arch-title">資料流</p>
+        <p class="arch-title">數據流</p>
         <ul class="arch-flow">
           <li>Log 記錄交易、Goals 追蹤目標、Overview 檢視投資表現與統計資料、Board 顯示排行榜與競賽結果、Settings 管理群組與計分區間</li>
           <li>手機端負責本地 FIFO 交易配對與分析，並將交易紀錄寫入 Firestore</li>
@@ -115,25 +115,25 @@
     </section>
 
     <section class="case-section">
-      <h2>關鍵工程決策</h2>
+      <h2>主要技術決策</h2>
       <div class="decide-grid">
         <article class="decide-card">
-          <h3>排行榜如何保護帳戶隱私？</h3>
+          <h3>排行榜如何保障帳戶私隱？</h3>
           <p><span class="decide-k">決策</span> 排行榜可按收益率、勝率或已實現現金盈虧排名；現金盈虧預設關閉，帳戶規模不會公開</p>
-          <p><span class="decide-k">原因</span> 現金盈虧需由成員主動開啟分享，讓參與者無需暴露資金規模也能加入群組比較。</p>
-          <p><span class="decide-k">取捨</span> 預設少了金額展示，但讓更多人願意加入群組。</p>
+          <p><span class="decide-k">原因</span> 現金盈虧需由成員主動開啟分享，讓參與者無需透露資金規模也能加入群組比較。</p>
+          <p><span class="decide-k">取捨</span> 預設不顯示金額，但能讓更多用戶願意加入群組。</p>
         </article>
         <article class="decide-card">
-          <h3>為何採用彈性的計分區間？</h3>
-          <p><span class="decide-k">決策</span> 預設 30 天計分區間，群主可自行設定開始與結束日期</p>
-          <p><span class="decide-k">原因</span> 群組可自行定義評分期間，而非依賴固定賽季制度。</p>
-          <p><span class="decide-k">取捨</span> 公開排行榜需由伺服器依指定期間內的已平倉交易重新計算。</p>
+          <h3>為何採用彈性的計分期？</h3>
+          <p><span class="decide-k">決策</span> 預設 30 天計分期，群主可自行設定開始與結束日期</p>
+          <p><span class="decide-k">原因</span> 群組可自行定義評分期間，而不是依賴固定賽季制度。</p>
+          <p><span class="decide-k">取捨</span> 公開排行榜需由伺服器根據指定期間內已平倉的交易重新計算。</p>
         </article>
         <article class="decide-card">
-          <h3>為何不串接券商 API？</h3>
-          <p><span class="decide-k">決策</span> 手動紀錄交易，不串接券商 API</p>
-          <p><span class="decide-k">原因</span> 產品的核心價值在於培養紀律而非交易執行；若串接券商 API，將大幅改變法規遵循與產品定位。</p>
-          <p><span class="decide-k">取捨</span> 使用者需手動輸入成交紀錄，系統不提供即時報價或自動匯入功能。</p>
+          <h3>為何不連接券商 API？</h3>
+          <p><span class="decide-k">決策</span> 手動記錄交易，不連接券商 API</p>
+          <p><span class="decide-k">原因</span> 產品的核心在於培養投資紀律而非執行交易；若連接券商 API，將大幅改變合規要求與產品定位。</p>
+          <p><span class="decide-k">取捨</span> 用戶需手動輸入成交紀錄，系統不提供即時報價或自動匯入功能。</p>
         </article>
       </div>
     </section>
@@ -176,27 +176,27 @@
     </section>
 
     <section class="case-section">
-      <h2>工程挑戰</h2>
+      <h2>技術挑戰</h2>
       <div class="challenge-grid">
         <article>
           <h3>FIFO 批次配對</h3>
-          <p><span class="decide-k">問題</span> 可編輯的未平倉部位容易破壞傳統平均成本計算，且公開排行榜不能直接信任客戶端上傳的盈虧數據。</p>
-          <p><span class="decide-k">解法</span> 手機端負責確定性 FIFO 配對並附單元測試；公開排行榜則由伺服器端根據交易紀錄重新計算與驗證。</p>
+          <p><span class="decide-k">問題</span> 可編輯的未平倉部位容易影響傳統平均成本計算，且公開排行榜不能直接信任用戶端上傳的盈虧數據。</p>
+          <p><span class="decide-k">解法</span> 手機端負責確定性 FIFO 配對並附單元測試；公開排行榜則由伺服器端根據交易紀錄重新計算及驗證。</p>
         </article>
         <article>
-          <h3>權限控管</h3>
+          <h3>權限管理</h3>
           <p><span class="decide-k">問題</span> 試用結束後須鎖定主要功能分頁，同時保留恢復購買入口。</p>
           <p><span class="decide-k">解法</span> 鎖定 Overview／Log／Goals／Board；Settings 與恢復購買功能保持開放。</p>
         </article>
         <article>
           <h3>平台付款政策</h3>
-          <p><span class="decide-k">問題</span> iOS 數位商品依規定不可使用 Stripe Checkout。</p>
-          <p><span class="decide-k">解法</span> iOS 端採用 Apple IAP，Stripe 僅用於非 iOS 平台，並搭配伺服器端試用權限控管。</p>
+          <p><span class="decide-k">問題</span> iOS 數碼商品按規定不可使用 Stripe Checkout。</p>
+          <p><span class="decide-k">解法</span> iOS 端採用 Apple IAP，Stripe 僅用於非 iOS 平台，並配合伺服器端試用權限管理。</p>
         </article>
         <article>
           <h3>排行榜計分</h3>
-          <p><span class="decide-k">問題</span> Board 排行榜需要只計算指定計分區間內的已平倉交易。</p>
-          <p><span class="decide-k">解法</span> 群組儲存群主設定的區間日期，並在區間結束後支援切換至新的計分區間。</p>
+          <p><span class="decide-k">問題</span> Board 排行榜需要只計算指定計分期內已平倉的交易。</p>
+          <p><span class="decide-k">解法</span> 群組儲存群主設定的期間日期，並在期間結束後支援切換至新的計分期。</p>
         </article>
       </div>
     </section>
@@ -230,7 +230,7 @@
     </section>
 
     <section class="case-section">
-      <h2>技術棧</h2>
+      <h2>使用技術</h2>
       <div class="stack-split">
         <div class="skill-group">
           <h3>App</h3>
@@ -254,15 +254,15 @@
           </div>
         </div>
         <div class="skill-group">
-          <h3>金流</h3>
-          <div class="skill-cloud" aria-label="金流">
+          <h3>付款系統</h3>
+          <div class="skill-cloud" aria-label="付款系統">
             <span>Apple IAP</span>
             <span>Stripe</span>
           </div>
         </div>
         <div class="skill-group">
-          <h3>建置與發佈</h3>
-          <div class="skill-cloud" aria-label="建置與發佈">
+          <h3>構建及發佈</h3>
+          <div class="skill-cloud" aria-label="構建及發佈">
             <span>EAS</span>
             <span>Fastlane</span>
           </div>
