@@ -2,7 +2,7 @@
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var paused = false, raf = null, tick = 0;
-  var COLORS = ["96,165,250", "59,130,246", "129,140,248", "167,139,250", "224,231,255"];
+  var COLORS = ["37,99,235", "29,78,216", "96,165,250", "30,64,175", "191,219,254"];
   var zh = (document.documentElement.lang || "").toLowerCase().indexOf("zh") === 0;
   var pauseText = zh ? "暫停動畫" : "Pause animation";
   var resumeText = zh ? "繼續動畫" : "Resume animation";

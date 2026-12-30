@@ -322,10 +322,7 @@ html[lang="zh-Hant"] .brand-tag {
 }
 
 .hero .name-last {
-  background: linear-gradient(120deg, #2563eb 0%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #1e3a8a;
 }
 
 .role {
