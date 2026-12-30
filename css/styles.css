@@ -279,6 +279,10 @@ html[lang="zh-Hant"] .brand-tag {
     gap: 1.75rem;
     align-items: start;
   }
+
+  .hero-copy {
+    padding-top: 20px;
+  }
 }
 
 .identity {
@@ -333,7 +337,7 @@ html[lang="zh-Hant"] .brand-tag {
 }
 
 .tagline {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.75rem;
   color: #111827;
   font-size: 1.0625rem;
   font-weight: 600;
@@ -343,12 +347,12 @@ html[lang="zh-Hant"] .brand-tag {
 }
 
 .lead {
-  margin: 0 0 0.55rem;
+  margin: 0 0 1rem;
   max-width: 34rem;
-  color: #111827;
+  color: #334155;
   font-size: 1.02rem;
-  font-weight: 500;
-  line-height: 1.5;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 .hero-proof {
@@ -371,7 +375,7 @@ html[lang="zh-Hant"] .brand-tag {
 }
 
 .hero-term {
-  margin: 0 0 0.6rem;
+  margin: 1rem 0 0.6rem;
   max-width: 34rem;
   padding: 0.55rem 0.8rem;
   border: 1px solid var(--line);
@@ -918,6 +922,13 @@ html[lang="zh-Hant"] .skill-group h3 {
   display: grid;
   gap: 1.25rem;
   grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .skill-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .expertise-list {
