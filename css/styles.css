@@ -276,20 +276,22 @@ html[lang="zh-Hant"] .brand-tag {
 @media (min-width: 900px) {
   .hero-grid {
     grid-template-columns: minmax(16rem, 0.92fr) minmax(0, 1.2fr);
-    gap: 1.75rem;
+    gap: 2.5rem;
     align-items: start;
   }
 
   .hero-copy {
-    padding-top: 20px;
+    position: sticky;
+    top: 5.5rem;
+    padding-top: 2.25rem;
   }
 }
 
 .identity {
   display: flex;
-  gap: 0.75rem;
+  gap: 1rem;
   align-items: center;
-  margin-bottom: 0.45rem;
+  margin-bottom: 1.5rem;
 }
 
 .avatar {
@@ -330,29 +332,29 @@ html[lang="zh-Hant"] .brand-tag {
 }
 
 .role {
-  margin: 0.15rem 0 0;
+  margin: 0.25rem 0 0;
   font-size: clamp(1rem, 1.8vw, 1.15rem);
   font-weight: 600;
   color: var(--leaf);
 }
 
 .tagline {
-  margin: 0 0 0.75rem;
+  margin: 0 0 1.25rem;
   color: #111827;
   font-size: 1.0625rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  line-height: 1.5;
+  line-height: 1.65;
   max-width: 34rem;
 }
 
 .lead {
-  margin: 0 0 1rem;
+  margin: 0 0 1.75rem;
   max-width: 34rem;
-  color: #334155;
+  color: #020617;
   font-size: 1.02rem;
-  font-weight: 400;
-  line-height: 1.6;
+  font-weight: 600;
+  line-height: 1.75;
 }
 
 .hero-proof {
@@ -375,16 +377,16 @@ html[lang="zh-Hant"] .brand-tag {
 }
 
 .hero-term {
-  margin: 1rem 0 0.6rem;
+  margin: 0 0 1rem;
   max-width: 34rem;
-  padding: 0.55rem 0.8rem;
+  padding: 1rem 1.25rem;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #18181b;
   color: #e4e4e7;
   font-family: var(--font-mono);
   font-size: 0.86rem;
-  line-height: 1.55;
+  line-height: 1.85;
   overflow-x: auto;
   box-shadow: var(--shadow);
 }
