@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Jonathan Lee — AI Product Engineer</title>
-  <meta name="description" content="駐香港的 AI Product Engineer。已公開推出 Secret Treehole 及 StockRush，並完成三個應用 AI 項目：組織病理影像癌細胞辨識（PyTorch / ONNX / Grad-CAM）、香港診所導航（RAG）及皇崗口岸客流預測（LightGBM）。" />
+  <meta name="description" content="駐香港的 AI Product Engineer。已正式推出 Secret Treehole（Web）及 StockRush（iOS），並開發三個 AI 技術展示項目及一款 WebGPU 3D 海上求生遊戲。" />
   <link rel="alternate" hreflang="en" href="index.html" />
   <link rel="alternate" hreflang="zh-Hant" href="zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,19 +50,14 @@
             </div>
           </div>
 
-          <p class="tagline">具備科學、醫療及商業營運背景，現專注開發實用 AI 系統、網頁產品與手機應用。</p>
+          <p class="tagline">具備生物醫學、醫療及商業工作背景，現專注開發 AI 應用系統、網頁及手機應用程式。</p>
 
           <p class="lead">
-            已公開推出 Secret Treehole（Web）及 StockRush（iOS）。<br />
-            另完成三個應用 AI 項目：組織病理影像癌細胞辨識（EfficientNet-B0 / Grad-CAM）、香港診所導航，以及皇崗口岸客流預測。
+            已正式推出 Secret Treehole（Web）及 StockRush（iOS）。<br />
+            並開發三個 AI 技術展示項目（病理影像癌細胞辨識、香港診所導航及皇崗口岸客流預測），以及一款即時 WebGPU 3D 海上求生遊戲。
           </p>
 
-          <pre class="hero-term" aria-label="重點"><code><span class="term-line"><span class="term-prompt">&gt;</span> shipped_products = <span class="term-val">2</span></span><span class="term-line"><span class="term-prompt">&gt;</span> ai_systems = <span class="term-val">3</span></span><span class="term-line"><span class="term-prompt">&gt;</span> platforms = <span class="term-val">web + ios</span></span></code></pre>
-
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn btn-ghost" href="mailto:jonathan22222001428337@gmail.com">Email</a>
-          </div>
+          <pre class="hero-term" aria-label="重點"><code><span class="term-line"><span class="term-prompt">&gt;</span> shipped_products = <span class="term-val">2</span></span><span class="term-line"><span class="term-prompt">&gt;</span> ai_demos = <span class="term-val">3</span></span><span class="term-line"><span class="term-prompt">&gt;</span> interactive_3d = <span class="term-val">1</span></span><span class="term-line"><span class="term-prompt">&gt;</span> platforms = <span class="term-val">web + ios</span></span></code></pre>
         </div>
 
         <aside class="featured-stack" aria-label="精選作品">
@@ -80,17 +75,17 @@
             <div class="feature-card-body">
               <p class="feature-kicker">深度學習 · 電腦視覺</p>
               <h2>Cancer Detection &amp; XAI</h2>
-              <p>利用 EfficientNet-B0 分析淋巴結病理影像中的癌細胞（測試數據集 ROC-AUC 0.9664），並透過 Grad-CAM 熱力圖分析模型預測。</p>
+              <p>使用 EfficientNet-B0 辨識淋巴結病理影像中的癌細胞轉移，在測試數據集取得 ROC-AUC 0.9664，並利用 Grad-CAM 熱力圖輔助解釋模型的預測結果。</p>
               <div class="badges feature-pills" aria-label="Cancer Detection 技術">
                 <span class="badge">Python</span>
                 <span class="badge">PyTorch</span>
                 <span class="badge">ONNX</span>
                 <span class="badge">Deep Learning</span>
               </div>
-              <p class="feature-evidence">開源 · 2026</p>
+              <p class="feature-evidence">AI Demo · 2026</p>
               <div class="cta-row featured-actions">
-                <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl/deepLearningDemo-histoSlideCancerDetection" target="_blank" rel="noopener">GitHub 原始碼</a>
-                <a class="btn btn-ghost" href="projects/histo-cancer-detection-zh.html">了解更多</a>
+                <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl/deepLearningDemo-histoSlideCancerDetection" target="_blank" rel="noopener">查看 GitHub</a>
+                <a class="btn btn-ghost" href="projects/histo-cancer-detection-zh.html">了解項目</a>
               </div>
             </div>
           </article>
@@ -107,7 +102,7 @@
             <div class="feature-card-body">
               <p class="feature-kicker">應用 AI · RAG</p>
               <h2>Medical Navigator</h2>
-              <p>根據香港官方健康指引為市民配對合適診所，遇到急症症狀時即時轉介急症室。</p>
+              <p>結合 RAG 技術與香港官方健康資訊，協助尋找合適的醫療服務，並在識別到潛在急症症狀時建議前往急症室。</p>
               <div class="badges feature-pills" aria-label="Medical Navigator 技術">
                 <span class="badge">Python</span>
                 <span class="badge">React</span>
@@ -115,10 +110,10 @@
                 <span class="badge">GCP</span>
                 <span class="badge">RAG</span>
               </div>
-              <p class="feature-evidence">線上展示 · 2026</p>
+              <p class="feature-evidence">AI Demo · 2026</p>
               <div class="cta-row featured-actions">
-                <a class="btn btn-primary" href="https://hk-medical-navigator-web-cbjwhndtiq-de.a.run.app/" target="_blank" rel="noopener">線上體驗</a>
-                <a class="btn btn-ghost" href="projects/medical-navigator-zh.html">了解更多</a>
+                <a class="btn btn-primary" href="https://hk-medical-navigator-web-cbjwhndtiq-de.a.run.app/" target="_blank" rel="noopener">試用 Demo</a>
+                <a class="btn btn-ghost" href="projects/medical-navigator-zh.html">了解項目</a>
               </div>
             </div>
           </article>
@@ -135,16 +130,16 @@
             <div class="feature-card-body">
               <p class="feature-kicker">應用 AI · 機器學習預測</p>
               <h2>Huanggang Forecast</h2>
-              <p>預測皇崗口岸未來 1 至 3 日出入境人次，並提供預測區間供排班與接駁巴士調度參考。</p>
+              <p>利用機器學習預測皇崗口岸未來 1 至 3 日的出入境人次，並提供預測區間，展示模型在跨境交通及人手調配規劃上的潛在應用。</p>
               <div class="badges feature-pills" aria-label="Huanggang Forecast 技術">
                 <span class="badge">Python</span>
                 <span class="badge">FastAPI</span>
                 <span class="badge">Machine Learning</span>
               </div>
-              <p class="feature-evidence">可運行系統 · 2026</p>
+              <p class="feature-evidence">ML Demo · 2026</p>
               <div class="cta-row featured-actions">
-                <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast" target="_blank" rel="noopener">GitHub 原始碼</a>
-                <a class="btn btn-ghost" href="projects/huanggang-forecast-zh.html">了解更多</a>
+                <a class="btn btn-primary" href="https://github.com/Jonathan-kmjl/huanggang-passenger-forecast" target="_blank" rel="noopener">查看 GitHub</a>
+                <a class="btn btn-ghost" href="projects/huanggang-forecast-zh.html">了解項目</a>
               </div>
             </div>
           </article>
@@ -161,7 +156,7 @@
             <div class="feature-card-body">
               <p class="feature-kicker">Web App</p>
               <h2>Secret Treehole</h2>
-              <p>結合 AI 對話、反思日誌與行動規劃的個人成長系統。</p>
+              <p>一款結合 AI 對話、個人反思日誌及行動目標規劃的網頁應用程式，協助使用者整理想法及追蹤個人成長。</p>
               <div class="badges feature-pills" aria-label="Secret Treehole 技術">
                 <span class="badge">TypeScript</span>
                 <span class="badge">React</span>
@@ -169,10 +164,10 @@
                 <span class="badge">GCP</span>
                 <span class="badge">Web App</span>
               </div>
-              <p class="feature-evidence">公開推出 · 2026</p>
+              <p class="feature-evidence">已正式推出 · 2026</p>
               <div class="cta-row featured-actions">
-                <a class="btn btn-primary" href="https://secret-treehole.com/" target="_blank" rel="noopener">線上體驗</a>
-                <a class="btn btn-ghost" href="projects/secret-treehole-zh.html">了解更多</a>
+                <a class="btn btn-primary" href="https://secret-treehole.com/" target="_blank" rel="noopener">開啟應用</a>
+                <a class="btn btn-ghost" href="projects/secret-treehole-zh.html">了解項目</a>
               </div>
             </div>
           </article>
@@ -189,17 +184,44 @@
             <div class="feature-card-body">
               <p class="feature-kicker">iOS App</p>
               <h2>StockRush</h2>
-              <p>結合私人投資日誌、目標追蹤與群組排行榜，協助養成投資紀律。</p>
+              <p>一款結合個人投資紀錄、目標追蹤及群組排行榜的 iOS 應用程式，讓使用者記錄投資表現、追蹤目標及參與群組挑戰。</p>
               <div class="badges feature-pills" aria-label="StockRush 技術">
                 <span class="badge">TypeScript</span>
                 <span class="badge">React Native</span>
                 <span class="badge">Firebase</span>
                 <span class="badge">iOS App</span>
               </div>
-              <p class="feature-evidence">公開推出 · 2026</p>
+              <p class="feature-evidence">已上架 App Store · 2026</p>
               <div class="cta-row featured-actions">
-                <a class="btn btn-primary" href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store</a>
-                <a class="btn btn-ghost" href="projects/stockrush-zh.html">了解更多</a>
+                <a class="btn btn-primary" href="https://apps.apple.com/us/app/stockrush/id6806779020" target="_blank" rel="noopener">App Store 下載</a>
+                <a class="btn btn-ghost" href="projects/stockrush-zh.html">了解項目</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <a class="feature-card-media feature-card-media-logo feature-card-media-logo-app feature-card-media-logo-ocean" href="https://storm-survival-keep-afloat.jonathan22222001428337.workers.dev/" target="_blank" rel="noopener">
+              <img
+                src="assets/storm-survival.jpg"
+                alt="Storm Survival: Keep Afloat"
+                width="1024"
+                height="1024"
+              />
+            </a>
+            <div class="feature-card-body">
+              <p class="feature-kicker">3D 圖形 · 即時模擬</p>
+              <h2>Storm Survival: Keep Afloat</h2>
+              <p>可直接在瀏覽器試玩的即時 3D 海上求生遊戲，採用 3 層 WebGPU FFT 海浪、CPU–GPU 同步浮力物理，以及 10 點船體接觸水花與音效。</p>
+              <div class="badges feature-pills" aria-label="Storm Survival 技術">
+                <span class="badge">TypeScript</span>
+                <span class="badge">Three.js</span>
+                <span class="badge">WebGPU</span>
+                <span class="badge">Vite</span>
+              </div>
+              <p class="feature-evidence">3D Demo · 2026</p>
+              <div class="cta-row featured-actions">
+                <a class="btn btn-primary" href="https://storm-survival-keep-afloat.jonathan22222001428337.workers.dev/" target="_blank" rel="noopener">試玩 Demo</a>
+                <a class="btn btn-ghost" href="projects/storm-survival-zh.html">了解項目</a>
               </div>
             </div>
           </article>
@@ -211,7 +233,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>核心技術能力</h2>
-          <p>在已上線產品及應用 AI 項目中實際採用的架構與技術。</p>
+          <p>在已推出產品及技術展示項目中實際採用的架構與技術。</p>
         </div>
         <div class="skill-groups reveal">
           <div class="skill-group">
@@ -250,7 +272,7 @@
     <section class="section" id="skills">
       <div class="wrap">
         <div class="section-head">
-          <h2>使用技術</h2>
+          <h2>技術與工具</h2>
           <p>實際採用的程式語言、框架及雲端服務（系統架構請參閱上一節）。</p>
         </div>
         <div class="skill-groups reveal">
@@ -286,19 +308,18 @@
             </div>
           </div>
           <div class="skill-group">
-            <h3>AI</h3>
-            <div class="skill-cloud" aria-label="AI 技能">
+            <h3>AI &amp; Integrations</h3>
+            <div class="skill-cloud" aria-label="AI 與整合技能">
               <span>PyTorch</span>
               <span>ONNXRuntime</span>
               <span>Google Gemini</span>
               <span>RAG</span>
               <span>LightGBM</span>
+              <span>Machine Learning</span>
+              <span>Deep Learning</span>
               <span>MCP</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <h3>Integrations</h3>
-            <div class="skill-cloud" aria-label="整合技能">
+              <span>Cursor</span>
+              <span>Antigravity</span>
               <span>Stripe</span>
               <span>Apple IAP</span>
               <span>Twilio</span>
@@ -308,6 +329,8 @@
           <div class="skill-group">
             <h3>Cloud</h3>
             <div class="skill-cloud" aria-label="Cloud 技能">
+              <span>GCP</span>
+              <span>Azure</span>
               <span>Cloud Run</span>
               <span>Docker</span>
               <span>Firebase Hosting</span>
@@ -325,11 +348,11 @@
             <h2>關於</h2>
           </div>
           <p class="about-text">
-            我的背景橫跨科學、醫療及商業營運，其後轉向軟件與 AI 產品開發。現駐香港，能獨立完成產品由構思、設計、開發到部署上線的整個流程。
+            我具備生物醫學、醫療及商業工作背景，現專注於軟件開發與 AI 應用。<br /><br />曾獨立完成網頁及 iOS 應用程式的設計、開發及部署上線，同時持續探索 AI 技術在醫療及日常生活中的應用。
           </p>
           <p class="path-label">職涯路徑</p>
           <ol class="path-rail" aria-label="職涯路徑">
-            <li>科學</li>
+            <li>生物醫學</li>
             <li>醫療</li>
             <li>商業</li>
             <li>軟件工程</li>
@@ -338,8 +361,8 @@
           <p class="about-note">另有部分商業項目受保密協議限制，不便公開展示。</p>
         </div>
         <aside class="contact-block" id="contact">
-          <h2>歡迎聯絡交流。</h2>
-          <p class="contact-lede">現正尋找香港地區的 Junior AI Developer、Junior Software Engineer 或 AI Product Engineer 職位。</p>
+          <h2>歡迎聯絡</h2>
+          <p class="contact-lede">現正尋求香港的 Junior AI Developer、Junior Software Engineer 或 AI Product Engineer 職位機會。</p>
           <div class="cta-row contact-actions">
             <a class="btn btn-primary" href="mailto:jonathan22222001428337@gmail.com">Email</a>
             <a class="btn btn-ghost" href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub</a>
@@ -354,7 +377,7 @@
       <p>© <span id="year"></span> Kwok Ming Jonathan Lee</p>
       <p>
         <a href="https://github.com/Jonathan-kmjl" target="_blank" rel="noopener">GitHub</a>
-        · 現正尋找香港 Junior AI Developer、Junior Software Engineer 與 AI Product Engineer 職位機會。
+        · 現正尋求香港的 Junior AI Developer、Junior Software Engineer 或 AI Product Engineer 職位機會。
       </p>
     </div>
   </footer>

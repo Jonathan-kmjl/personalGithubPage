@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Storm Survival: Keep Afloat — 項目案例</title>
+  <meta name="description" content="項目案例：Storm Survival: Keep Afloat — 以 Three.js（WebGPU FFT 海浪 / WebGL2 後備）、TypeScript 與浮力物理開發的即時 3D 海上求生遊戲。Kwok Ming Jonathan Lee 作品。" />
+  <link rel="alternate" hreflang="en" href="storm-survival.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="storm-survival-zh.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../zh.html"><span class="brand-name"><span class="brand-first">Jonathan</span> <span class="brand-last">Lee</span></span><span class="brand-sep" aria-hidden="true">·</span><span class="brand-tag">作品集</span></a>
+      <nav aria-label="主要導覽">
+        <ul class="nav-links">
+          <li><a href="../zh.html#projects">作品</a></li>
+          <li><a href="../zh.html#ai">能力</a></li>
+          <li><a href="../zh.html#skills">技術</a></li>
+          <li><a href="../zh.html#contact">聯絡</a></li>
+          <li class="lang-switch" aria-label="語言">
+            <a href="storm-survival.html" lang="en">EN</a>
+            <span class="lang-current" aria-current="page">繁</span>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="case wrap">
+    <a class="back-link" href="../zh.html#projects">← 返回作品</a>
+
+    <header class="case-hero">
+      <p class="eyebrow">3D 圖形 · 即時模擬</p>
+      <h1>Storm Survival: Keep Afloat</h1>
+      <p class="summary">可直接在瀏覽器試玩的即時 3D 海上求生遊戲——結合 3 層 WebGPU FFT 海浪、CPU–GPU 同步浮力物理、10 點船身接觸水花與即時音效，並經 1,500 次自動化平衡模擬與效能剖析驗證。</p>
+      <dl class="case-facts">
+        <div>
+          <dt>角色</dt>
+          <dd>獨立開發</dd>
+        </div>
+        <div>
+          <dt>技術棧</dt>
+          <dd>TypeScript · Three.js · WebGPU · Vite · Vitest</dd>
+        </div>
+      </dl>
+      <div class="case-meta">
+        <a class="btn btn-primary" href="https://storm-survival-keep-afloat.jonathan22222001428337.workers.dev/" target="_blank" rel="noopener">試玩 Demo</a>
+      </div>
+    </header>
+
+    <aside class="key-box" aria-label="主要工程決策">
+      <p class="arch-title">3 個核心工程設計</p>
+      <ul>
+        <li><span><strong>CPU–GPU 浮力同步</strong> — 平行讀取多層海浪高度，配合 5 步水平位移反演與雙緩衝時間導數預測，在保留真實船體重量與慣性的前提下，讓船身精準貼合 GPU FFT 海浪。</span></li>
+        <li><span><strong>不可逆入水與控船取捨</strong> — 湧入船艙的積水不會自動排走，會持續降低船隻穩定度與轉向靈敏度；收帆雖可減少橫風傾側力矩，但會令船速下降，從而削弱舵效。</span></li>
+        <li><span><strong>量化測試與效能定位</strong> — 通過 45 項 Vitest 單元測試、1,500 組固定隨機種子模擬，以及受控的瀏覽器 GPU/CPU Profiling，確認 HiDPI 像素填充率（fill-rate）為主要效能樽頸。</span></li>
+      </ul>
+    </aside>
+
+    <section class="case-section">
+      <h2>遊戲概念與生存規則</h2>
+      <p>開航前可選擇三種固定海況難度（<strong>Easy：Long Swell</strong>、<strong>Normal：Gale</strong>、<strong>Hard：Tempest</strong>）。各難度皆設自然陣風、風浪夾角與可預期的行進<strong>浪群（Swell Sets）</strong>（<code>形成 → 接近 → 衝擊 → 消退</code>），不會隨時間強行無限加難。</p>
+      <div class="skill-cloud" aria-label="核心機制">
+        <span>漸進式舵角 (±30°)</span>
+        <span>四段帆面控制 (0–100%)</span>
+        <span>不可逆入水</span>
+        <span>無自動扶正</span>
+        <span>Web Audio 風暴音效</span>
+      </div>
+      <p>轉向迎浪並收帆可以截停<em>新</em>海水湧入（HUD 會顯示已停止入水），但原有艙底積水會一直累積，直至入水達 100% 沉船（僅於重新開始時重設）。</p>
+    </section>
+
+    <section class="case-section">
+      <h2>技術架構</h2>
+      <div class="arch-box">
+        <div class="flow" aria-label="系統流程">
+          <p class="flow-box">3 層 JONSWAP FFT 海浪</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">位移反演 + 前瞻預測</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">Froude–Krylov 浮力計算</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">10 點接觸特效與音效</p>
+        </div>
+        <p class="arch-title">模擬與渲染流程</p>
+        <ul class="arch-flow">
+          <li><strong>程序化 FFT 海浪</strong> — 基於修訂版 <code>vendor/seed-ocean/</code>，透過 WebGPU compute shaders 在細分同心圓 clipmap 網格上即時運算 3 層 JONSWAP 頻譜（<code>220 m</code>、<code>47 m</code>、<code>9.5 m</code>）；若瀏覽器不支援 WebGPU，會自動切換至 WebGL2 Gerstner 海浪後備方案</li>
+          <li><strong>CPU–GPU 波高同步</strong> — 平行回讀 <code>Cascade 0 + Cascade 1</code> 並進行雙線性插值，搭配 5 步水平位移反演（誤差 <code>≤ 0.02 m</code> 即提早收斂）及雙緩衝時間導數預測（<code>gain = 0.65</code>，內置時間戳、數據過期及極值保護機制）</li>
+          <li><strong>船體接觸與光影氣氛</strong> — 在 10 個船身偵測點計算浸水深度與撞擊速度，驅動船舷泡沫、4×4 TSL 光照水花序列圖（flipbook）、水滴粒子與即時撞浪音效，並採用 <code>ambientCG DaySkyHDRI068A</code> 2K EXR 建立風暴天空與 PBR 環境反射</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>驗證與效能報告</h2>
+      <p>以下數據全部來自項目的可重現測試套件、無介面（headless）平衡模擬器及瀏覽器 <code>?perf=1</code> 效能分析工具（多分鐘 WebGPU 穩定性測試維持 <code>0</code> console errors；單元測試 <code>45/45</code> 全部通過）。</p>
+
+      <h3 class="report-subhead">1. CPU–GPU 波高同步準確度</h3>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>優化項目</th>
+              <th class="num">優化前 MAE</th>
+              <th class="num">優化後 MAE</th>
+              <th class="num">優化前 P95</th>
+              <th class="num">優化後 P95</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight">
+              <td>5 步水平位移反演（空間誤差）</td>
+              <td class="num">25.1 cm</td>
+              <td class="num"><strong>2.0 cm</strong></td>
+              <td class="num">100.5 cm</td>
+              <td class="num"><strong>7.2 cm</strong></td>
+            </tr>
+            <tr class="row-highlight">
+              <td>雙緩衝時間導數預測（Hard Tempest 時間誤差）</td>
+              <td class="num">0.543 m</td>
+              <td class="num"><strong>0.279 m</strong></td>
+              <td class="num">1.329 m</td>
+              <td class="num"><strong>0.708 m</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="report-note">前瞻預測在不改動船體質量與慣性的情況下，將 Hard Tempest 場景的 CPU–GPU 誤差大幅降低約 49%。</p>
+
+      <h3 class="report-subhead">2. 瀏覽器 GPU/CPU 效能分析（Normal · Gale，972×925，WebGPU FFT）</h3>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>測試組合</th>
+              <th class="num">平均 FPS</th>
+              <th class="num">P5 FPS</th>
+              <th class="num">每幀耗時</th>
+              <th class="num">CPU 渲染</th>
+              <th class="num">Draw Calls</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>基準（HiDPI）</td>
+              <td class="num">36.8</td>
+              <td class="num">30.0</td>
+              <td class="num">27.2 ms</td>
+              <td class="num">3.97 ms</td>
+              <td class="num">674</td>
+            </tr>
+            <tr>
+              <td>關閉船燈光源（PointLights）</td>
+              <td class="num">39.6</td>
+              <td class="num">34.2</td>
+              <td class="num">25.3 ms</td>
+              <td class="num">3.73 ms</td>
+              <td class="num">713</td>
+            </tr>
+            <tr>
+              <td>關閉粒子特效</td>
+              <td class="num">37.0</td>
+              <td class="num">29.9</td>
+              <td class="num">27.0 ms</td>
+              <td class="num">3.93 ms</td>
+              <td class="num">671</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>鎖定 DPR 1.0（預設標準畫質）</strong></td>
+              <td class="num"><strong>54.3</strong></td>
+              <td class="num"><strong>39.8</strong></td>
+              <td class="num"><strong>18.4 ms</strong></td>
+              <td class="num"><strong>3.14 ms</strong></td>
+              <td class="num">992</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="report-note"><strong>樽頸診斷：</strong>HiDPI 下 GPU fragment fill-rate 約佔整體影格耗時 85%。因此預設採用 DPR <code>1.0</code>（FPS 提升 17.5），並保留 <code>?quality=high</code> 讓用戶切換至高畫質模式。</p>
+
+      <h3 class="report-subhead">3. 確定性難度平衡矩陣（1,500 次模擬：3 × 5 × 100 種子）</h3>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>難度</th>
+              <th>策略</th>
+              <th class="num">存活中位數</th>
+              <th class="num">平均最大傾角</th>
+              <th class="num">平均入水</th>
+              <th class="num">翻船 / 沉沒</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Easy</td>
+              <td><code>passive</code> / <code>unsafe</code> / <code>human_like</code></td>
+              <td class="num">360.0 s</td>
+              <td class="num">16.6° / 25.0° / 4.8°</td>
+              <td class="num">0.0%</td>
+              <td class="num">0% / 0%</td>
+            </tr>
+            <tr>
+              <td>Normal</td>
+              <td><code>unsafe</code>（橫浪）</td>
+              <td class="num"><strong>43.8 s</strong></td>
+              <td class="num">49.3°</td>
+              <td class="num">99.9%</td>
+              <td class="num">6% / 94%</td>
+            </tr>
+            <tr>
+              <td>Normal</td>
+              <td><code>human_like</code></td>
+              <td class="num">360.0 s</td>
+              <td class="num">16.7°</td>
+              <td class="num">0.0%</td>
+              <td class="num">0% / 0%</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>Hard</td>
+              <td><code>unsafe</code>（橫浪）</td>
+              <td class="num"><strong>6.5 s</strong></td>
+              <td class="num">63.7°</td>
+              <td class="num">59.3%</td>
+              <td class="num">100% / 0%</td>
+            </tr>
+            <tr>
+              <td>Hard</td>
+              <td><code>passive</code></td>
+              <td class="num">360.0 s</td>
+              <td class="num">38.6°</td>
+              <td class="num">51.5%</td>
+              <td class="num">4% / 41%</td>
+            </tr>
+            <tr>
+              <td>Hard</td>
+              <td><code>human_like</code></td>
+              <td class="num">360.0 s</td>
+              <td class="num">34.4°</td>
+              <td class="num">13.7%</td>
+              <td class="num">0% / 0%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="report-note"><strong>模擬追查發現：</strong>透過追蹤 <code>seed=12012</code> 證實部分無操作（<code>Hard passive</code>）船隻能撐足 6 分鐘，並非海浪互相抵消，而是熬過首波浪群後被 <code>broachTorque</code> 推至穩定的 180° 順浪平衡狀態。</p>
+    </section>
+
+    <section class="case-section">
+      <h2>技術與工具</h2>
+      <div class="stack-split">
+        <div class="skill-group">
+          <h3>圖形渲染</h3>
+          <div class="skill-cloud" aria-label="圖形渲染">
+            <span>Three.js</span>
+            <span>WebGPU</span>
+            <span>WebGL2</span>
+            <span>TSL Shaders</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>物理模擬</h3>
+          <div class="skill-cloud" aria-label="物理模擬">
+            <span>TypeScript</span>
+            <span>浮力物理</span>
+            <span>Web Audio</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>工具與驗證</h3>
+          <div class="skill-cloud" aria-label="工具與驗證">
+            <span>Vite</span>
+            <span>Vitest</span>
+            <span>Blender</span>
+            <span>Cloudflare</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>已知限制與致謝</h2>
+      <ul class="status-rail">
+        <li>高度場（heightfield）FFT 海浪無法呈現 3D 翻捲浪管；陡峭浪峰改以柔和圓化及白沫效果處理</li>
+        <li>暫未啟用船艙內部排除海水的 stencil mask，在 Hard Tempest 極端俯衝時浪面或會短暫穿過甲板，隨後由浮力與慣性自然恢復</li>
+        <li>100% 前端靜態部署（約 1.13 MB JS + 12 KB CSS + 17 MB 靜態資源，包括 <code>ship.glb</code> 及 2K HDR EXR）</li>
+      </ul>
+      <p class="shot-note">採用修訂版 <a href="https://github.com/reed-soul/SeedOcean" target="_blank" rel="noopener">SeedOcean</a> (MIT)、<a href="https://ambientcg.com/view?id=DaySkyHDRI068A" target="_blank" rel="noopener">ambientCG DaySkyHDRI068A</a> (CC0) 及 Poly Haven <code>ship_pinnace</code> (CC0)。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year"></span> Kwok Ming Jonathan Lee</p>
+      <p><a href="../zh.html">返回首頁</a></p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

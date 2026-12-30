@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Medical Navigator — Project Case Study</title>
-  <meta name="description" content="Case study: Medical Navigator — a bilingual Hong Kong clinic guide grounded in official health notes and a public clinic directory, with automatic A&amp;E referral for emergencies. By Kwok Ming Jonathan Lee." />
+  <meta name="description" content="Case study: Medical Navigator — a bilingual Hong Kong clinic guide grounded in official health notes and a public clinic directory, with A&amp;E / 999 guidance for potential emergencies. By Kwok Ming Jonathan Lee." />
   <link rel="alternate" hreflang="en" href="medical-navigator.html" />
   <link rel="alternate" hreflang="zh-Hant" href="medical-navigator-zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -89,7 +89,7 @@
         <p class="arch-title">Data flow</p>
         <ul class="arch-flow">
           <li>Accepts questions in English or Traditional Chinese (including Cantonese phrasing) and extracts key symptoms and district</li>
-          <li>Checks for emergency red flags before suggesting any clinic; a match routes straight to Hospital Authority A&amp;E and 999</li>
+          <li>Checks for emergency red flags before suggesting any clinic; a match prompts the user to seek Hospital Authority A&amp;E care or call 999</li>
           <li>Otherwise searches official Centre for Health Protection (CHP) health articles and queries public clinic records by district and specialty</li>
           <li>Returns a concise bilingual summary with verified citations, backed by fail-closed safety checks that block diagnoses or medication advice</li>
         </ul>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Storm Survival: Keep Afloat — Project Case Study</title>
+  <meta name="description" content="Case study: Storm Survival: Keep Afloat — a real-time 3D maritime survival game powered by Three.js (WebGPU FFT ocean / WebGL2 fallback), TypeScript, and buoyancy-driven physics. By Kwok Ming Jonathan Lee." />
+  <link rel="alternate" hreflang="en" href="storm-survival.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="storm-survival-zh.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-name"><span class="brand-first">Jonathan</span> <span class="brand-last">Lee</span></span><span class="brand-sep" aria-hidden="true">·</span><span class="brand-tag">Portfolio</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#ai">Capabilities</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+          <li class="lang-switch" aria-label="Language">
+            <span class="lang-current" aria-current="page">EN</span>
+            <a href="storm-survival-zh.html" lang="zh-Hant">繁</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="case wrap">
+    <a class="back-link" href="../index.html#projects">← Back to projects</a>
+
+    <header class="case-hero">
+      <p class="eyebrow">3D Graphics · Real-Time Simulation</p>
+      <h1>Storm Survival: Keep Afloat</h1>
+      <p class="summary">A real-time 3D maritime survival game running entirely in the browser — featuring a 3-cascade WebGPU FFT ocean, CPU–GPU synchronized buoyancy physics, 10-point hull–water contact acoustics and splashes, and deterministic 1,500-seed balance testing.</p>
+      <dl class="case-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>Solo Builder</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>TypeScript · Three.js · WebGPU · Vite · Vitest</dd>
+        </div>
+      </dl>
+      <div class="case-meta">
+        <a class="btn btn-primary" href="https://storm-survival-keep-afloat.jonathan22222001428337.workers.dev/" target="_blank" rel="noopener">Live Demo</a>
+      </div>
+    </header>
+
+    <aside class="key-box" aria-label="Key design decisions">
+      <p class="arch-title">3 key engineering decisions</p>
+      <ul>
+        <li><span><strong>Synchronized CPU–GPU buoyancy</strong> — Uses parallel multi-cascade readback, safeguarded 5-step horizontal displacement inversion, and dual-buffer time-derivative prediction so the ship rides GPU FFT waves accurately without losing real mass or inertia.</span></li>
+        <li><span><strong>Irreversible flooding &amp; steerageway trade-off</strong> — Water taken on never drains automatically, permanently lowering metacentric stability and rudder response. Fully reefing sails cuts crosswind heeling torque but gradually bleeds forward steerageway.</span></li>
+        <li><span><strong>Measured performance &amp; balance</strong> — Validated across 45 deterministic Vitest unit tests, a 1,500-seed headless balance simulator, and controlled browser GPU/CPU profiling that identified HiDPI fill-rate as the primary bottleneck.</span></li>
+      </ul>
+    </aside>
+
+    <section class="case-section">
+      <h2>Concept &amp; Survival Rules</h2>
+      <p>Players choose one of three fixed-band sea states (<strong>Easy: Long Swell</strong>, <strong>Normal: Gale</strong>, or <strong>Hard: Tempest</strong>) with natural wind gusts, wind–swell cross-angles, and predictable travelling <strong>Swell Sets</strong> (<code>formation → approach → impact → decay</code>) without forced auto-escalation.</p>
+      <div class="skill-cloud" aria-label="Core mechanics">
+        <span>Progressive rudder helm (±30°)</span>
+        <span>4-tier sail trim (0–100%)</span>
+        <span>Irreversible flooding</span>
+        <span>No artificial auto-righting</span>
+        <span>Web Audio storm soundscape</span>
+      </div>
+      <p>Turning bow-into-waves and reefing sails halts <em>new</em> water ingress, while existing bilge water remains until 100% sinks the ship (reset only on Restart).</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Technical Architecture</h2>
+      <div class="arch-box">
+        <div class="flow" aria-label="Architecture flow">
+          <p class="flow-box">3-cascade JONSWAP FFT ocean</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">Inversion + lead prediction</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">Froude–Krylov buoyancy</p>
+          <div class="flow-v" aria-hidden="true"></div>
+          <p class="flow-box">10-point contact FX &amp; audio</p>
+        </div>
+        <p class="arch-title">Simulation &amp; rendering pipeline</p>
+        <ul class="arch-flow">
+          <li><strong>Procedural FFT ocean</strong> — Patched <code>vendor/seed-ocean/</code> computes 3 JONSWAP cascades (<code>220 m</code>, <code>47 m</code>, <code>9.5 m</code>) in WebGPU compute shaders over a subdivided concentric clipmap mesh, with automatic WebGL2 Gerstner fallback</li>
+          <li><strong>CPU–GPU wave sync</strong> — Parallel <code>Cascade 0 + Cascade 1</code> readback with bilinear interpolation, 5-step horizontal displacement inversion (early exit at <code>≤ 0.02 m</code>), and dual-buffer local time-derivative prediction (<code>gain = 0.65</code> with staleness and clamp guards)</li>
+          <li><strong>Hull contact &amp; atmosphere</strong> — Evaluates immersion depth and impact velocity at 10 hull points to drive collar foam, a 4×4 TSL-lit splash flipbook, ballistic droplets, and procedural hull-slam acoustics under an <code>ambientCG DaySkyHDRI068A</code> 2K EXR storm skydome</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Verification &amp; Performance Report</h2>
+      <p>All metrics below come from the project’s reproducible test suites, headless balance simulator, and browser <code>?perf=1</code> profiling harness (<code>0</code> console errors across multi-minute WebGPU soak tests; <code>45/45</code> unit tests passing).</p>
+
+      <h3 class="report-subhead">1. CPU–GPU Wave Synchronization Accuracy</h3>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Optimization Stage</th>
+              <th class="num">Before MAE</th>
+              <th class="num">After MAE</th>
+              <th class="num">Before P95</th>
+              <th class="num">After P95</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight">
+              <td>5-step horizontal displacement inversion (spatial)</td>
+              <td class="num">25.1 cm</td>
+              <td class="num"><strong>2.0 cm</strong></td>
+              <td class="num">100.5 cm</td>
+              <td class="num"><strong>7.2 cm</strong></td>
+            </tr>
+            <tr class="row-highlight">
+              <td>Dual-buffer time-derivative prediction (Hard Tempest temporal)</td>
+              <td class="num">0.543 m</td>
+              <td class="num"><strong>0.279 m</strong></td>
+              <td class="num">1.329 m</td>
+              <td class="num"><strong>0.708 m</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="report-note">Temporal lead prediction cuts Hard Tempest CPU–GPU error by ~49% while preserving physical hull mass and inertia.</p>
+
+      <h3 class="report-subhead">2. Browser GPU/CPU Profiling (Normal · Gale, 972×925, WebGPU FFT)</h3>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Variant</th>
+              <th class="num">Avg FPS</th>
+              <th class="num">P5 FPS</th>
+              <th class="num">Frame Time</th>
+              <th class="num">CPU Render</th>
+              <th class="num">Draw Calls</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Baseline (HiDPI)</td>
+              <td class="num">36.8</td>
+              <td class="num">30.0</td>
+              <td class="num">27.2 ms</td>
+              <td class="num">3.97 ms</td>
+              <td class="num">674</td>
+            </tr>
+            <tr>
+              <td>Ship PointLights off</td>
+              <td class="num">39.6</td>
+              <td class="num">34.2</td>
+              <td class="num">25.3 ms</td>
+              <td class="num">3.73 ms</td>
+              <td class="num">713</td>
+            </tr>
+            <tr>
+              <td>Particles off</td>
+              <td class="num">37.0</td>
+              <td class="num">29.9</td>
+              <td class="num">27.0 ms</td>
+              <td class="num">3.93 ms</td>
+              <td class="num">671</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>DPR locked to 1.0 (Standard default)</strong></td>
+              <td class="num"><strong>54.3</strong></td>
+              <td class="num"><strong>39.8</strong></td>
+              <td class="num"><strong>18.4 ms</strong></td>
+              <td class="num"><strong>3.14 ms</strong></td>
+              <td class="num">992</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="report-note"><strong>Bottleneck finding:</strong> GPU fragment fill-rate at HiDPI accounted for ~85% of frame time. Locking DPR to <code>1.0</code> became the Standard default (+17.5 FPS), with optional <code>?quality=high</code> for HiDPI visuals.</p>
+
+      <h3 class="report-subhead">3. Deterministic Balance Matrix (1,500 Runs: 3 × 5 × 100 Seeds)</h3>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Difficulty</th>
+              <th>Strategy</th>
+              <th class="num">Median Survival</th>
+              <th class="num">Avg Max Roll</th>
+              <th class="num">Avg Flood</th>
+              <th class="num">Capsize / Sink</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Easy</td>
+              <td><code>passive</code> / <code>unsafe</code> / <code>human_like</code></td>
+              <td class="num">360.0 s</td>
+              <td class="num">16.6° / 25.0° / 4.8°</td>
+              <td class="num">0.0%</td>
+              <td class="num">0% / 0%</td>
+            </tr>
+            <tr>
+              <td>Normal</td>
+              <td><code>unsafe</code> (broadside)</td>
+              <td class="num"><strong>43.8 s</strong></td>
+              <td class="num">49.3°</td>
+              <td class="num">99.9%</td>
+              <td class="num">6% / 94%</td>
+            </tr>
+            <tr>
+              <td>Normal</td>
+              <td><code>human_like</code></td>
+              <td class="num">360.0 s</td>
+              <td class="num">16.7°</td>
+              <td class="num">0.0%</td>
+              <td class="num">0% / 0%</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>Hard</td>
+              <td><code>unsafe</code> (broadside)</td>
+              <td class="num"><strong>6.5 s</strong></td>
+              <td class="num">63.7°</td>
+              <td class="num">59.3%</td>
+              <td class="num">100% / 0%</td>
+            </tr>
+            <tr>
+              <td>Hard</td>
+              <td><code>passive</code></td>
+              <td class="num">360.0 s</td>
+              <td class="num">38.6°</td>
+              <td class="num">51.5%</td>
+              <td class="num">4% / 41%</td>
+            </tr>
+            <tr>
+              <td>Hard</td>
+              <td><code>human_like</code></td>
+              <td class="num">360.0 s</td>
+              <td class="num">34.4°</td>
+              <td class="num">13.7%</td>
+              <td class="num">0% / 0%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="report-note"><strong>Audit insight:</strong> Tracing <code>seed=12012</code> proved why unsteered <code>Hard passive</code> ships sometimes survive 6 minutes — ships surviving the initial Swell Set get weathervaned past 90° into a stable 180° downwind equilibrium of <code>broachTorque</code>, rather than waves canceling out.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Tech stack</h2>
+      <div class="stack-split">
+        <div class="skill-group">
+          <h3>Rendering</h3>
+          <div class="skill-cloud" aria-label="Rendering">
+            <span>Three.js</span>
+            <span>WebGPU</span>
+            <span>WebGL2</span>
+            <span>TSL Shaders</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Simulation</h3>
+          <div class="skill-cloud" aria-label="Simulation">
+            <span>TypeScript</span>
+            <span>Buoyancy Physics</span>
+            <span>Web Audio</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Tooling &amp; QA</h3>
+          <div class="skill-cloud" aria-label="Tooling and QA">
+            <span>Vite</span>
+            <span>Vitest</span>
+            <span>Blender</span>
+            <span>Cloudflare</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Known Limitations &amp; Credits</h2>
+      <ul class="status-rail">
+        <li>Heightfield FFT waves cannot overturn into 3D curling tubes; steep crests use soft rounding and matte whitewater shading</li>
+        <li>No interior water-exclusion stencil mask is enabled, so extreme Hard Tempest plunges can momentarily clip the deck before buoyancy recovers</li>
+        <li>100% client-side static bundle (~1.13 MB JS + ~12 KB CSS + ~17 MB static assets including <code>ship.glb</code> and 2K HDR EXR)</li>
+      </ul>
+      <p class="shot-note">Built on patched <a href="https://github.com/reed-soul/SeedOcean" target="_blank" rel="noopener">SeedOcean</a> (MIT), <a href="https://ambientcg.com/view?id=DaySkyHDRI068A" target="_blank" rel="noopener">ambientCG DaySkyHDRI068A</a> (CC0), and Poly Haven <code>ship_pinnace</code> (CC0).</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year"></span> Kwok Ming Jonathan Lee</p>
+      <p><a href="../index.html">Back to homepage</a></p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

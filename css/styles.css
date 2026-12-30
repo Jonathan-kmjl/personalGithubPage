@@ -666,6 +666,10 @@ html[lang="zh-Hant"] .section-head p {
   background: linear-gradient(165deg, #e7eef6 0%, #d5e0ee 100%);
 }
 
+.feature-card-media-logo-ocean {
+  background: linear-gradient(165deg, #e6f0f4 0%, #cfe0ea 100%);
+}
+
 .feature-card-body {
   display: flex;
   flex-direction: column;

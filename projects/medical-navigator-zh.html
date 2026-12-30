@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Medical Navigator — 項目案例</title>
-  <meta name="description" content="項目案例：Medical Navigator — 根據香港官方健康指引與公開診所名錄提供中英雙語診所導航，急症情況自動轉介急症室。Kwok Ming Jonathan Lee 作品。" />
+  <meta name="description" content="項目案例：Medical Navigator — 根據香港官方健康指引與公開診所名錄提供中英雙語診所導航，並在識別到潛在急症症狀時提供前往急症室或致電 999 的就醫建議。Kwok Ming Jonathan Lee 作品。" />
   <link rel="alternate" hreflang="en" href="medical-navigator.html" />
   <link rel="alternate" hreflang="zh-Hant" href="medical-navigator-zh.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,7 +49,7 @@
         </div>
       </dl>
       <div class="case-meta">
-        <a class="btn btn-primary" href="https://hk-medical-navigator-web-cbjwhndtiq-de.a.run.app/" target="_blank" rel="noopener">線上體驗</a>
+        <a class="btn btn-primary" href="https://hk-medical-navigator-web-cbjwhndtiq-de.a.run.app/" target="_blank" rel="noopener">試用 Demo</a>
       </div>
     </header>
 
@@ -57,7 +57,7 @@
       <p class="arch-title">3 個主要設計決策</p>
       <ul>
         <li><span><strong>緊貼官方指引</strong> — 回答只根據已發布的香港官方健康文章並核對出處，不依賴模型記憶。</span></li>
-        <li><span><strong>急症安全優先</strong> — 偵測到明顯急症症狀時，會跳過診所搜尋並即時轉介醫院管理局急症室及 999。</span></li>
+        <li><span><strong>急症安全優先</strong> — 偵測到明顯急症症狀時，會跳過診所搜尋並即時提示前往醫院管理局急症室或致電 999。</span></li>
         <li><span><strong>診所來自公開名錄</strong> — 診所名單透過結構化資料庫查詢產生，而不是由 AI 生成，確保不會虛構診所或地址。</span></li>
       </ul>
     </aside>
@@ -89,7 +89,7 @@
         <p class="arch-title">數據流</p>
         <ul class="arch-flow">
           <li>支援英文及繁體中文（包含廣東話口語）提問，並自動整理症狀重點與所在地區</li>
-          <li>在建議診所前先檢查急症警示；一旦命中即跳過後續流程，直接轉介醫院管理局急症室及 999</li>
+          <li>在建議診所前先檢查急症警示；一旦命中即跳過後續流程，直接提示前往醫院管理局急症室或致電 999</li>
           <li>一般情況則檢索衞生防護中心（CHP）健康文章，並按地區與專科查詢香港公開診所名錄</li>
           <li>輸出簡明的中英雙語摘要及經核對的出處連結，並設有多層安全護欄，自動攔截診斷或用藥建議</li>
         </ul>
@@ -107,7 +107,7 @@
     </section>
 
     <section class="case-section">
-      <h2>使用技術</h2>
+      <h2>技術與工具</h2>
       <div class="stack-split">
         <div class="skill-group">
           <h3>應用與雲端</h3>
@@ -146,7 +146,7 @@
     <section class="case-section">
       <h2>目前狀態</h2>
       <ul class="status-rail">
-        <li>已部署於 Cloud Run，提供線上展示</li>
+        <li>已部署於 Cloud Run，提供 AI Demo 線上試用</li>
         <li>支援英文與繁體中文回答</li>
         <li>僅作作品集技術展示，並非公開醫療服務</li>
       </ul>
